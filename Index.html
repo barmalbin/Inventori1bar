@@ -1,1 +1,1587 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>מלאי משפחת מארבי</title>
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="מלאי מארבי">
+    <meta name="theme-color" content="#fff1f5">
 
+    <!-- פונט עברי מודרני וקריא Rubik -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* משתני עיצוב בגווני ורוד רך ומודרני */
+        :root {
+            --bg-top: #fff1f5;
+            --bg-bottom: #fce7f3;
+            --card-bg: #ffffff;
+            --border: #fbcfe8;
+            --border-soft: #fce7f3;
+            --primary: #db2777;
+            --primary-dark: #be185d;
+            --text-main: #1f2937;
+            --text-muted: #6b7280;
+            --ok-bg: #dcfce7;
+            --ok-text: #15803d;
+            --ok-border: #bbf7d0;
+            --out-bg: #ffe4e6;
+            --out-text: #be123c;
+            --out-border: #fecdd3;
+            --shadow-sm: 0 2px 8px rgba(219, 39, 119, 0.08);
+            --shadow-md: 0 6px 20px rgba(219, 39, 119, 0.12);
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            direction: rtl;
+            text-align: right;
+            font-family: 'Rubik', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+            background-attachment: fixed;
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            overflow-x: hidden;
+            overscroll-behavior-y: none;
+        }
+
+        button, input, select {
+            font-family: inherit;
+        }
+
+        /* כותרת עליונה דביקה */
+        .app-header {
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            background: rgba(255, 241, 245, 0.94);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: max(10px, env(safe-area-inset-top)) 12px 10px;
+            text-align: center;
+        }
+
+        .app-header h1 {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: -0.2px;
+        }
+
+        .app-header p {
+            margin: 2px 0 0;
+            font-size: 11px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* אזור תוכן ראשי */
+        .app-main {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 10px 10px calc(76px + env(safe-area-inset-bottom));
+        }
+
+        .page {
+            display: block;
+        }
+
+        .page.hidden {
+            display: none !important;
+        }
+
+        /* שורת חיפוש והוספה בעמוד מלאי */
+        .toolbar {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .search-wrap {
+            position: relative;
+            flex: 1;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 9px 32px 9px 10px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--card-bg);
+            font-size: 13px;
+            color: var(--text-main);
+            box-shadow: var(--shadow-sm);
+            outline: none;
+        }
+
+        .search-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(219, 39, 119, 0.16);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #f472b6;
+            font-size: 13px;
+            pointer-events: none;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #ffffff;
+            border: none;
+            border-radius: 12px;
+            padding: 9px 13px;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+            cursor: pointer;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.12s ease, background 0.15s ease;
+        }
+
+        .btn-primary:active {
+            transform: scale(0.96);
+            background: var(--primary-dark);
+        }
+
+        /* רמז גלילה אופקית */
+        .swipe-hint {
+            font-size: 11px;
+            color: var(--primary-dark);
+            margin: 0 2px 6px;
+            font-weight: 500;
+            opacity: 0.85;
+        }
+
+        /* עמודות אופקיות כמו טבלת אקסל / קנבן */
+        .excel-board {
+            display: flex;
+            flex-direction: row;
+            align-items: flex-start;
+            gap: 10px;
+            overflow-x: auto;
+            overflow-y: hidden;
+            padding: 2px 2px 14px;
+            -webkit-overflow-scrolling: touch;
+            scroll-snap-type: x proximity;
+        }
+
+        .excel-board::-webkit-scrollbar {
+            height: 6px;
+        }
+
+        .excel-board::-webkit-scrollbar-thumb {
+            background: #f9a8d4;
+            border-radius: 99px;
+        }
+
+        .cat-column {
+            min-width: 215px;
+            max-width: 235px;
+            flex-shrink: 0;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+            scroll-snap-align: start;
+        }
+
+        .cat-col-header {
+            background: linear-gradient(180deg, #fdf2f8 0%, #fce7f3 100%);
+            border-bottom: 1px solid var(--border);
+            padding: 9px 11px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+        }
+
+        .cat-col-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin: 0;
+        }
+
+        .cat-col-count {
+            background: #ffffff;
+            color: var(--primary);
+            border: 1px solid var(--border);
+            border-radius: 99px;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 7px;
+            flex-shrink: 0;
+        }
+
+        .cat-col-list {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .inv-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 8px 10px;
+            border-bottom: 1px solid var(--border-soft);
+        }
+
+        .inv-row:last-child {
+            border-bottom: none;
+        }
+
+        .inv-name {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-main);
+            flex: 1;
+            min-width: 0;
+            word-break: break-word;
+            line-height: 1.25;
+        }
+
+        .inv-name.is-out {
+            color: var(--out-text);
+            font-weight: 600;
+        }
+
+        /* כפתור סטטוס מילה אחת בלבד: יש / אין */
+        .stock-pill {
+            flex-shrink: 0;
+            min-width: 48px;
+            padding: 5px 10px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: transform 0.1s ease;
+        }
+
+        .stock-pill:active {
+            transform: scale(0.93);
+        }
+
+        .stock-pill.has {
+            background: var(--ok-bg);
+            color: var(--ok-text);
+            border-color: var(--ok-border);
+        }
+
+        .stock-pill.out {
+            background: var(--out-bg);
+            color: var(--out-text);
+            border-color: var(--out-border);
+        }
+
+        .empty-col {
+            padding: 16px 12px;
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* טופס הוספת מצרך */
+        .add-form-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 12px;
+            margin-bottom: 10px;
+            box-shadow: var(--shadow-sm);
+            display: none;
+        }
+
+        .add-form-card.open {
+            display: block;
+        }
+
+        .add-form-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .add-form-head h2 {
+            margin: 0;
+            font-size: 13px;
+            color: var(--primary-dark);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 8px;
+            margin-bottom: 8px;
+        }
+
+        .field {
+            width: 100%;
+            padding: 8px 10px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: #fdf2f8;
+            font-size: 12px;
+            color: var(--text-main);
+            outline: none;
+        }
+
+        .field:focus {
+            border-color: var(--primary);
+            background: #ffffff;
+        }
+
+        /* עמוד 2: רשימת קניות */
+        .summary-bar {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 9px 12px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: var(--shadow-sm);
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .summary-badge {
+            background: var(--primary);
+            color: #ffffff;
+            border-radius: 99px;
+            padding: 2px 10px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .store-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            margin-bottom: 10px;
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+        }
+
+        .store-header {
+            background: #fdf2f8;
+            border-bottom: 1px solid var(--border-soft);
+            padding: 9px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .store-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .store-title {
+            margin: 0;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .store-count {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            color: var(--primary);
+            border-radius: 99px;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 1px 7px;
+        }
+
+        .btn-copy {
+            background: var(--primary);
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            padding: 6px 10px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .btn-copy:disabled {
+            background: #e5e7eb;
+            color: #9ca3af;
+            cursor: not-allowed;
+        }
+
+        .shop-list {
+            list-style: none;
+            margin: 0;
+            padding: 4px 10px;
+        }
+
+        .shop-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            padding: 8px 2px;
+            border-bottom: 1px solid var(--border-soft);
+        }
+
+        .shop-row:last-child {
+            border-bottom: none;
+        }
+
+        .shop-check-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex: 1;
+            min-width: 0;
+            background: none;
+            border: none;
+            padding: 0;
+            text-align: right;
+            cursor: pointer;
+        }
+
+        .check-circle {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 2px solid #f472b6;
+            flex-shrink: 0;
+            background: #ffffff;
+        }
+
+        .shop-item-name {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-main);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .shop-controls {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            flex-shrink: 0;
+        }
+
+        .mini-select {
+            border: 1px solid var(--border);
+            background: #fdf2f8;
+            color: var(--text-main);
+            border-radius: 8px;
+            padding: 4px 5px;
+            font-size: 11px;
+            font-weight: 600;
+            outline: none;
+        }
+
+        /* עמוד 3: הגדרות */
+        .settings-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 13px;
+            margin-bottom: 10px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .settings-card h2 {
+            margin: 0 0 8px;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .settings-text {
+            margin: 0;
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .chip-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .cat-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: #fdf2f8;
+            border: 1px solid var(--border);
+            color: var(--primary-dark);
+            border-radius: 99px;
+            padding: 4px 10px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .chip-del {
+            background: none;
+            border: none;
+            color: #f43f5e;
+            font-size: 14px;
+            font-weight: 700;
+            padding: 0 2px;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+        .stack {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .row-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .label-sm {
+            display: block;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 3px;
+        }
+
+        .btn-soft {
+            border-radius: 11px;
+            padding: 9px 12px;
+            font-size: 12px;
+            font-weight: 700;
+            border: 1px solid transparent;
+            cursor: pointer;
+            text-align: center;
+            width: 100%;
+        }
+
+        .btn-dark { background: #1f2937; color: #ffffff; }
+        .btn-pink { background: #fce7f3; color: var(--primary-dark); border-color: var(--border); }
+        .btn-green { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+        .btn-blue { background: #f0f9ff; color: #0369a1; border-color: #bae6fd; }
+        .btn-red { background: #fff1f2; color: #be123c; border-color: #fecdd3; }
+
+        .gh-status {
+            margin: 6px 0 0;
+            font-size: 11px;
+            font-weight: 600;
+            text-align: center;
+            padding: 6px 10px;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .gh-status.ok { display: block; background: #ecfdf5; color: #047857; }
+        .gh-status.err { display: block; background: #fff1f2; color: #be123c; }
+
+        .manage-items-list {
+            max-height: 220px;
+            overflow-y: auto;
+            border: 1px solid var(--border-soft);
+            border-radius: 12px;
+            margin-top: 6px;
+        }
+
+        .manage-item-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 7px 10px;
+            border-bottom: 1px solid var(--border-soft);
+            font-size: 12px;
+        }
+
+        .manage-item-row:last-child {
+            border-bottom: none;
+        }
+
+        /* סרגל ניווט תחתון */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 30;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-top: 1px solid var(--border);
+            box-shadow: 0 -4px 18px rgba(219, 39, 119, 0.08);
+            padding: 6px 0 max(6px, env(safe-area-inset-bottom));
+        }
+
+        .nav-grid {
+            max-width: 540px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .nav-btn {
+            background: none;
+            border: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            color: #9ca3af;
+            font-size: 11px;
+            font-weight: 500;
+            padding: 3px 0;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .nav-btn.active {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .nav-icon-wrap {
+            position: relative;
+            font-size: 19px;
+            line-height: 1;
+        }
+
+        .nav-badge {
+            position: absolute;
+            top: -5px;
+            left: -10px;
+            background: var(--primary);
+            color: #ffffff;
+            font-size: 9px;
+            font-weight: 700;
+            min-width: 16px;
+            height: 16px;
+            border-radius: 99px;
+            padding: 0 4px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-badge.show {
+            display: flex;
+        }
+
+        /* טוסט הודעות */
+        .toast {
+            position: fixed;
+            top: 16px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-20px);
+            background: #111827;
+            color: #ffffff;
+            padding: 8px 16px;
+            border-radius: 99px;
+            font-size: 12px;
+            font-weight: 600;
+            box-shadow: var(--shadow-md);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+            z-index: 60;
+            white-space: nowrap;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* מודל אישור */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(17, 24, 39, 0.42);
+            backdrop-filter: blur(3px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 70;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-box {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 18px;
+            width: 100%;
+            max-width: 310px;
+            text-align: center;
+            box-shadow: var(--shadow-md);
+        }
+
+        .modal-box h3 {
+            margin: 0 0 6px;
+            font-size: 16px;
+            color: var(--text-main);
+        }
+
+        .modal-box p {
+            margin: 0 0 16px;
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body dir="rtl">
+
+    <!-- הודעת טוסט -->
+    <div id="toast" class="toast"></div>
+
+    <!-- מודל אישור מותאם אישית -->
+    <div id="confirm-modal" class="modal-backdrop">
+        <div class="modal-box">
+            <h3 id="confirm-title">אישור פעולה</h3>
+            <p id="confirm-desc"></p>
+            <div class="row-2">
+                <button type="button" id="confirm-cancel" class="btn-soft btn-pink">ביטול</button>
+                <button type="button" id="confirm-ok" class="btn-soft btn-primary">אישור</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- כותרת ראשית -->
+    <header class="app-header">
+        <h1>מלאי משפחת מארבי</h1>
+        <p id="header-subtitle">מלאי המצרכים שיש בבית</p>
+    </header>
+
+    <!-- תוכן -->
+    <main class="app-main">
+
+        <!-- עמוד 1: מלאי (עמודות אקסל אופקיות) -->
+        <section id="page-inventory" class="page">
+            <div class="toolbar">
+                <div class="search-wrap">
+                    <span class="search-icon">🔍</span>
+                    <input type="search" id="search-input" class="search-input" placeholder="חיפוש מצרך...">
+                </div>
+                <button type="button" id="toggle-add-btn" class="btn-primary">+ הוסף מצרך</button>
+            </div>
+
+            <!-- טופס הוספת מצרך -->
+            <form id="add-item-form" class="add-form-card">
+                <div class="add-form-head">
+                    <h2>הוספת מצרך חדש</h2>
+                    <button type="button" id="close-add-btn" class="chip-del" aria-label="סגירה">×</button>
+                </div>
+                <input type="text" id="new-item-name" class="field" required placeholder="שם המצרך (לדוגמה: אבוקדו, חלב)">
+                <div class="form-grid">
+                    <select id="new-item-category" class="field" required></select>
+                    <select id="new-item-store" class="field">
+                        <option value="סופר">סופר</option>
+                        <option value="ירקן">ירקן</option>
+                        <option value="סופר פארם">סופר פארם</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-soft btn-primary">שמור במלאי</button>
+            </form>
+
+            <p class="swipe-hint">← החליקי הצידה למעבר בין הקטגוריות</p>
+            <div id="excel-board" class="excel-board"></div>
+        </section>
+
+        <!-- עמוד 2: רשימת קניות -->
+        <section id="page-shopping" class="page hidden">
+            <div class="summary-bar">
+                <span>סה״כ פריטים לקנייה</span>
+                <span id="shopping-total-badge" class="summary-badge">0</span>
+            </div>
+            <div id="shopping-container"></div>
+        </section>
+
+        <!-- עמוד 3: הגדרות וגיבוי -->
+        <section id="page-settings" class="page hidden">
+            <div class="settings-card">
+                <h2>📱 הוספה למסך הבית באייפון</h2>
+                <p class="settings-text">
+                    פתחי את האתר ב-<strong>Safari</strong> ← לחצי על כפתור <strong>שתף</strong> למטה ← בחרי <strong>״הוספה למסך הבית״</strong>.
+                </p>
+            </div>
+
+            <div class="settings-card">
+                <h2>🏷️ ניהול קטגוריות</h2>
+                <form id="add-cat-form" style="display:flex; gap:6px;">
+                    <input type="text" id="new-cat-name" class="field" required placeholder="שם קטגוריה חדשה...">
+                    <button type="submit" class="btn-primary">הוסף</button>
+                </form>
+                <div id="settings-cats" class="chip-wrap"></div>
+            </div>
+
+            <div class="settings-card">
+                <h2>🧺 ניהול ומחיקת מצרכים</h2>
+                <p class="settings-text">ניתן למחוק כאן מצרך קיים מהמלאי:</p>
+                <div id="manage-items-list" class="manage-items-list"></div>
+            </div>
+
+            <div class="settings-card stack">
+                <h2 style="margin-bottom:2px;">☁️ סנכרון מול GitHub</h2>
+                <div>
+                    <label class="label-sm" for="gh-repo">Repository (owner/repo)</label>
+                    <input type="text" id="gh-repo" class="field" dir="ltr" placeholder="username/home-inventory">
+                </div>
+                <div class="row-2">
+                    <div>
+                        <label class="label-sm" for="gh-branch">Branch</label>
+                        <input type="text" id="gh-branch" class="field" dir="ltr" value="main">
+                    </div>
+                    <div>
+                        <label class="label-sm" for="gh-path">File Path</label>
+                        <input type="text" id="gh-path" class="field" dir="ltr" value="inventory.json">
+                    </div>
+                </div>
+                <div>
+                    <label class="label-sm" for="gh-token">Personal Access Token</label>
+                    <input type="password" id="gh-token" class="field" dir="ltr" placeholder="ghp_xxxxxxxxxxxx">
+                </div>
+                <div class="row-2">
+                    <button type="button" id="gh-save-btn" class="btn-soft btn-dark">שמור ל-GitHub</button>
+                    <button type="button" id="gh-load-btn" class="btn-soft btn-pink">טען מ-GitHub</button>
+                </div>
+                <p id="gh-status" class="gh-status"></p>
+            </div>
+
+            <div class="settings-card stack">
+                <h2 style="margin-bottom:2px;">💾 גיבוי ושחזור מקומי</h2>
+                <button type="button" id="export-btn" class="btn-soft btn-green">ייצוא גיבוי (JSON)</button>
+                <label class="btn-soft btn-blue" style="display:block;">
+                    ייבוא גיבוי (JSON)
+                    <input type="file" id="import-input" accept=".json,application/json" style="display:none;">
+                </label>
+                <button type="button" id="reset-btn" class="btn-soft btn-red">איפוס לנתוני ברירת מחדל</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- סרגל ניווט תחתון -->
+    <nav class="bottom-nav" dir="rtl">
+        <div class="nav-grid">
+            <button type="button" class="nav-btn active" data-tab="inventory" id="nav-inventory">
+                <span class="nav-icon-wrap">📦</span>
+                <span>מלאי</span>
+            </button>
+            <button type="button" class="nav-btn" data-tab="shopping" id="nav-shopping">
+                <span class="nav-icon-wrap">
+                    🛒
+                    <span id="nav-badge" class="nav-badge">0</span>
+                </span>
+                <span>קניות</span>
+            </button>
+            <button type="button" class="nav-btn" data-tab="settings" id="nav-settings">
+                <span class="nav-icon-wrap">⚙️</span>
+                <span>הגדרות</span>
+            </button>
+        </div>
+    </nav>
+
+    <script>
+        (function () {
+            'use strict';
+
+            const STORAGE_KEY = 'maravi_inventory_excel_v1';
+            const GH_KEY = 'maravi_github_cfg_v1';
+            const STORES = ['סופר', 'ירקן', 'סופר פארם'];
+            const STORE_ICONS = {
+                'סופר': '🛒',
+                'ירקן': '🥬',
+                'סופר פארם': '🧴'
+            };
+
+            const DEFAULT_CATEGORIES = [
+                'מוצרי חלב',
+                'ירקות ופירות',
+                'מזווה ויבשים',
+                'ניקיון ופארם',
+                'מקפיא'
+            ];
+
+            const DEFAULT_ITEMS = [
+                { id: '1', name: 'ביצים', category: 'מוצרי חלב', inStock: true, qty: 1, store: 'סופר' },
+                { id: '2', name: 'גבינה לבנה', category: 'מוצרי חלב', inStock: true, qty: 1, store: 'סופר' },
+                { id: '3', name: 'חלב', category: 'מוצרי חלב', inStock: true, qty: 2, store: 'סופר' },
+                { id: '4', name: 'חמאה', category: 'מוצרי חלב', inStock: true, qty: 1, store: 'סופר' },
+                { id: '5', name: 'יוגורט', category: 'מוצרי חלב', inStock: true, qty: 4, store: 'סופר' },
+                { id: '6', name: 'קוטג׳', category: 'מוצרי חלב', inStock: true, qty: 2, store: 'סופר' },
+
+                { id: '7', name: 'בננות', category: 'ירקות ופירות', inStock: true, qty: 4, store: 'ירקן' },
+                { id: '8', name: 'בצל', category: 'ירקות ופירות', inStock: true, qty: 3, store: 'ירקן' },
+                { id: '9', name: 'לימון', category: 'ירקות ופירות', inStock: true, qty: 3, store: 'ירקן' },
+                { id: '10', name: 'מלפפונים', category: 'ירקות ופירות', inStock: true, qty: 5, store: 'ירקן' },
+                { id: '11', name: 'עגבניות', category: 'ירקות ופירות', inStock: true, qty: 5, store: 'ירקן' },
+                { id: '12', name: 'תפוחים', category: 'ירקות ופירות', inStock: true, qty: 4, store: 'ירקן' },
+
+                { id: '13', name: 'אורז', category: 'מזווה ויבשים', inStock: true, qty: 1, store: 'סופר' },
+                { id: '14', name: 'טונה', category: 'מזווה ויבשים', inStock: true, qty: 2, store: 'סופר' },
+                { id: '15', name: 'פסטה', category: 'מזווה ויבשים', inStock: true, qty: 2, store: 'סופר' },
+                { id: '16', name: 'קמח', category: 'מזווה ויבשים', inStock: true, qty: 1, store: 'סופר' },
+                { id: '17', name: 'רוטב עגבניות', category: 'מזווה ויבשים', inStock: true, qty: 2, store: 'סופר' },
+                { id: '18', name: 'שמן זית', category: 'מזווה ויבשים', inStock: true, qty: 1, store: 'סופר' },
+
+                { id: '19', name: 'מרכך כביסה', category: 'ניקיון ופארם', inStock: true, qty: 1, store: 'סופר פארם' },
+                { id: '20', name: 'משחת שיניים', category: 'ניקיון ופארם', inStock: true, qty: 1, store: 'סופר פארם' },
+                { id: '21', name: 'נייר טואלט', category: 'ניקיון ופארם', inStock: true, qty: 1, store: 'סופר פארם' },
+                { id: '22', name: 'סבון כלים', category: 'ניקיון ופארם', inStock: true, qty: 1, store: 'סופר פארם' },
+                { id: '23', name: 'שמפו', category: 'ניקיון ופארם', inStock: true, qty: 1, store: 'סופר פארם' },
+
+                { id: '24', name: 'אפונה קפואה', category: 'מקפיא', inStock: true, qty: 1, store: 'סופר' },
+                { id: '25', name: 'בורקס קפוא', category: 'מקפיא', inStock: true, qty: 1, store: 'סופר' },
+                { id: '26', name: 'שניצל', category: 'מקפיא', inStock: true, qty: 1, store: 'סופר' },
+                { id: '27', name: 'תירס קפוא', category: 'מקפיא', inStock: true, qty: 1, store: 'סופר' }
+            ];
+
+            let state = { categories: [], items: [] };
+            let searchQuery = '';
+            let confirmCb = null;
+            let toastTimer = null;
+
+            function esc(str) {
+                return String(str)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;');
+            }
+
+            function clampQty(val) {
+                const n = parseInt(val, 10);
+                if (isNaN(n) || n < 1) return 1;
+                if (n > 20) return 20;
+                return n;
+            }
+
+            function normalizeItem(raw) {
+                return {
+                    id: String(raw.id || ('i_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6))),
+                    name: String(raw.name || '').trim(),
+                    category: String(raw.category || DEFAULT_CATEGORIES[0]),
+                    inStock: Boolean(raw.inStock),
+                    qty: clampQty(raw.qty),
+                    store: STORES.includes(raw.store) ? raw.store : 'סופר'
+                };
+            }
+
+            function showToast(msg) {
+                const el = document.getElementById('toast');
+                el.textContent = msg;
+                el.classList.add('show');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(function () {
+                    el.classList.remove('show');
+                }, 2000);
+            }
+
+            function openConfirm(title, desc, onOk) {
+                document.getElementById('confirm-title').textContent = title;
+                document.getElementById('confirm-desc').textContent = desc;
+                confirmCb = onOk;
+                document.getElementById('confirm-modal').classList.add('open');
+            }
+
+            function closeConfirm() {
+                document.getElementById('confirm-modal').classList.remove('open');
+                confirmCb = null;
+            }
+
+            function loadState() {
+                try {
+                    const raw = localStorage.getItem(STORAGE_KEY);
+                    if (raw) {
+                        const parsed = JSON.parse(raw);
+                        if (Array.isArray(parsed.categories) && Array.isArray(parsed.items)) {
+                            state.categories = parsed.categories.slice();
+                            state.items = parsed.items.map(normalizeItem).filter(function (i) { return i.name.length > 0; });
+                            return;
+                        }
+                    }
+                } catch (e) {}
+                state = {
+                    categories: DEFAULT_CATEGORIES.slice(),
+                    items: DEFAULT_ITEMS.map(normalizeItem)
+                };
+                saveState();
+            }
+
+            function saveState() {
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                } catch (e) {}
+                updateBadges();
+            }
+
+            function loadGhConfig() {
+                try {
+                    const raw = localStorage.getItem(GH_KEY);
+                    if (!raw) return;
+                    const cfg = JSON.parse(raw);
+                    if (cfg.repo) document.getElementById('gh-repo').value = cfg.repo;
+                    if (cfg.branch) document.getElementById('gh-branch').value = cfg.branch;
+                    if (cfg.path) document.getElementById('gh-path').value = cfg.path;
+                    if (cfg.token) document.getElementById('gh-token').value = cfg.token;
+                } catch (e) {}
+            }
+
+            function saveGhConfig() {
+                const cfg = {
+                    repo: document.getElementById('gh-repo').value.trim(),
+                    branch: document.getElementById('gh-branch').value.trim() || 'main',
+                    path: document.getElementById('gh-path').value.trim() || 'inventory.json',
+                    token: document.getElementById('gh-token').value.trim()
+                };
+                try {
+                    localStorage.setItem(GH_KEY, JSON.stringify(cfg));
+                } catch (e) {}
+                return cfg;
+            }
+
+            function updateBadges() {
+                const count = state.items.filter(function (i) { return !i.inStock; }).length;
+                const badge = document.getElementById('nav-badge');
+                const total = document.getElementById('shopping-total-badge');
+                badge.textContent = String(count);
+                badge.classList.toggle('show', count > 0);
+                total.textContent = String(count);
+            }
+
+            function switchTab(tab) {
+                ['inventory', 'shopping', 'settings'].forEach(function (t) {
+                    document.getElementById('page-' + t).classList.toggle('hidden', t !== tab);
+                    document.getElementById('nav-' + t).classList.toggle('active', t === tab);
+                });
+                const sub = document.getElementById('header-subtitle');
+                if (tab === 'inventory') sub.textContent = 'מלאי המצרכים שיש בבית';
+                if (tab === 'shopping') sub.textContent = 'רשימת קניות לפי חנויות';
+                if (tab === 'settings') sub.textContent = 'הגדרות, גיבוי וסנכרון';
+                window.scrollTo(0, 0);
+                renderAll();
+            }
+
+            function buildQtyOptions(selected) {
+                const q = clampQty(selected);
+                let out = '';
+                for (let i = 1; i <= 20; i++) {
+                    out += '<option value="' + i + '"' + (i === q ? ' selected' : '') + '>' + i + ' יח׳</option>';
+                }
+                return out;
+            }
+
+            function renderCategorySelect() {
+                const sel = document.getElementById('new-item-category');
+                sel.innerHTML = state.categories.map(function (c) {
+                    return '<option value="' + esc(c) + '">' + esc(c) + '</option>';
+                }).join('');
+            }
+
+            function renderInventoryBoard() {
+                const board = document.getElementById('excel-board');
+                const q = searchQuery.trim().toLowerCase();
+
+                const html = state.categories.map(function (cat) {
+                    const items = state.items
+                        .filter(function (item) {
+                            if (item.category !== cat) return false;
+                            if (!q) return true;
+                            return item.name.toLowerCase().includes(q) || cat.toLowerCase().includes(q);
+                        })
+                        .sort(function (a, b) {
+                            return a.name.localeCompare(b.name, 'he');
+                        });
+
+                    if (q && items.length === 0) return '';
+
+                    const rowsHtml = items.length === 0
+                        ? '<div class="empty-col">אין מצרכים בקטגוריה זו</div>'
+                        : items.map(function (item) {
+                            const pillCls = item.inStock ? 'has' : 'out';
+                            const pillTxt = item.inStock ? 'יש' : 'אין';
+                            const nameCls = item.inStock ? 'inv-name' : 'inv-name is-out';
+                            return (
+                                '<div class="inv-row">' +
+                                    '<span class="' + nameCls + '">' + esc(item.name) + '</span>' +
+                                    '<button type="button" class="stock-pill ' + pillCls + '" data-action="toggle-stock" data-id="' + esc(item.id) + '">' +
+                                        pillTxt +
+                                    '</button>' +
+                                '</div>'
+                            );
+                        }).join('');
+
+                    return (
+                        '<div class="cat-column">' +
+                            '<div class="cat-col-header">' +
+                                '<h2 class="cat-col-title">' + esc(cat) + '</h2>' +
+                                '<span class="cat-col-count">' + items.length + '</span>' +
+                            '</div>' +
+                            '<div class="cat-col-list">' + rowsHtml + '</div>' +
+                        '</div>'
+                    );
+                }).join('');
+
+                board.innerHTML = html || '<div class="cat-column"><div class="empty-col">לא נמצאו מצרכים התואמים לחיפוש</div></div>';
+            }
+
+            function renderShoppingPage() {
+                const container = document.getElementById('shopping-container');
+                container.innerHTML = STORES.map(function (store) {
+                    const items = state.items
+                        .filter(function (i) { return !i.inStock && i.store === store; })
+                        .sort(function (a, b) { return a.name.localeCompare(b.name, 'he'); });
+
+                    const listHtml = items.length === 0
+                        ? '<div class="empty-col">אין פריטים חסרים ברשימה זו</div>'
+                        : '<ul class="shop-list">' + items.map(function (item) {
+                            return (
+                                '<li class="shop-row">' +
+                                    '<button type="button" class="shop-check-btn" data-action="mark-bought" data-id="' + esc(item.id) + '">' +
+                                        '<span class="check-circle"></span>' +
+                                        '<span class="shop-item-name">' + esc(item.name) + '</span>' +
+                                    '</button>' +
+                                    '<div class="shop-controls">' +
+                                        '<select class="mini-select" data-action="change-qty" data-id="' + esc(item.id) + '" aria-label="כמות">' +
+                                            buildQtyOptions(item.qty) +
+                                        '</select>' +
+                                        '<select class="mini-select" data-action="change-store" data-id="' + esc(item.id) + '" aria-label="חנות">' +
+                                            STORES.map(function (st) {
+                                                return '<option value="' + esc(st) + '"' + (item.store === st ? ' selected' : '') + '>' + esc(st) + '</option>';
+                                            }).join('') +
+                                        '</select>' +
+                                    '</div>' +
+                                '</li>'
+                            );
+                        }).join('') + '</ul>';
+
+                    return (
+                        '<div class="store-card">' +
+                            '<div class="store-header">' +
+                                '<div class="store-title-wrap">' +
+                                    '<span>' + STORE_ICONS[store] + '</span>' +
+                                    '<h3 class="store-title">' + esc(store) + '</h3>' +
+                                    '<span class="store-count">' + items.length + '</span>' +
+                                '</div>' +
+                                '<button type="button" class="btn-copy" data-action="copy-store" data-store="' + esc(store) + '"' + (items.length === 0 ? ' disabled' : '') + '>' +
+                                    'העתק רשימה' +
+                                '</button>' +
+                            '</div>' +
+                            listHtml +
+                        '</div>'
+                    );
+                }).join('');
+            }
+
+            function renderSettingsPage() {
+                document.getElementById('settings-cats').innerHTML = state.categories.map(function (cat) {
+                    return (
+                        '<span class="cat-chip">' +
+                            '<span>' + esc(cat) + '</span>' +
+                            '<button type="button" class="chip-del" data-action="del-cat" data-category="' + esc(cat) + '" aria-label="מחיקה">×</button>' +
+                        '</span>'
+                    );
+                }).join('');
+
+                const sortedItems = state.items.slice().sort(function (a, b) {
+                    return a.name.localeCompare(b.name, 'he');
+                });
+                document.getElementById('manage-items-list').innerHTML = sortedItems.length === 0
+                    ? '<div class="empty-col">אין מצרכים</div>'
+                    : sortedItems.map(function (item) {
+                        return (
+                            '<div class="manage-item-row">' +
+                                '<span><strong>' + esc(item.name) + '</strong> · <span style="color:#6b7280">' + esc(item.category) + '</span></span>' +
+                                '<button type="button" class="chip-del" data-action="del-item" data-id="' + esc(item.id) + '" aria-label="מחיקת מצרך">×</button>' +
+                            '</div>'
+                        );
+                    }).join('');
+            }
+
+            function renderAll() {
+                updateBadges();
+                renderCategorySelect();
+                renderInventoryBoard();
+                renderShoppingPage();
+                renderSettingsPage();
+            }
+
+            function copyStoreList(store) {
+                const items = state.items
+                    .filter(function (i) { return !i.inStock && i.store === store; })
+                    .sort(function (a, b) { return a.name.localeCompare(b.name, 'he'); });
+                if (items.length === 0) return;
+
+                const text = items.map(function (i) {
+                    return i.name + ' - ' + clampQty(i.qty) + " יח'";
+                }).join('\n');
+
+                function fallback() {
+                    const ta = document.createElement('textarea');
+                    ta.value = text;
+                    ta.setAttribute('readonly', '');
+                    ta.style.position = 'fixed';
+                    ta.style.opacity = '0';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    let ok = false;
+                    try { ok = document.execCommand('copy'); } catch (e) {}
+                    document.body.removeChild(ta);
+                    showToast(ok ? 'הרשימה הועתקה ללוח!' : 'שגיאה בהעתקה');
+                }
+
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text).then(function () {
+                        showToast('הרשימה הועתקה ללוח!');
+                    }).catch(fallback);
+                } else {
+                    fallback();
+                }
+            }
+
+            function exportBackup() {
+                const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'maravi-inventory-' + new Date().toISOString().slice(0, 10) + '.json';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showToast('הגיבוי הורד בהצלחה');
+            }
+
+            function importBackup(file) {
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    try {
+                        const parsed = JSON.parse(String(e.target.result));
+                        if (!Array.isArray(parsed.categories) || !Array.isArray(parsed.items)) {
+                            showToast('קובץ לא תקין');
+                            return;
+                        }
+                        state = {
+                            categories: parsed.categories.slice(),
+                            items: parsed.items.map(normalizeItem).filter(function (i) { return i.name.length > 0; })
+                        };
+                        saveState();
+                        renderAll();
+                        showToast('הגיבוי שוחזר בהצלחה!');
+                    } catch (err) {
+                        showToast('שגיאה בקריאת הקובץ');
+                    }
+                };
+                reader.readAsText(file);
+            }
+
+            function utf8ToBase64(str) {
+                const bytes = new TextEncoder().encode(str);
+                let bin = '';
+                for (let i = 0; i < bytes.length; i++) {
+                    bin += String.fromCharCode(bytes[i]);
+                }
+                return btoa(bin);
+            }
+
+            function base64ToUtf8(b64) {
+                const bin = atob(b64.replace(/\s/g, ''));
+                const bytes = new Uint8Array(bin.length);
+                for (let i = 0; i < bin.length; i++) {
+                    bytes[i] = bin.charCodeAt(i);
+                }
+                return new TextDecoder().decode(bytes);
+            }
+
+            function setGhStatus(msg, isErr) {
+                const el = document.getElementById('gh-status');
+                el.textContent = msg;
+                el.className = 'gh-status ' + (isErr ? 'err' : 'ok');
+            }
+
+            async function saveToGitHub() {
+                const cfg = saveGhConfig();
+                if (!cfg.repo || !cfg.token) {
+                    setGhStatus('נא למלא Repository ו-Personal Access Token', true);
+                    return;
+                }
+                setGhStatus('שומר ל-GitHub...', false);
+                const url = 'https://api.github.com/repos/' + cfg.repo + '/contents/' + cfg.path;
+                const headers = {
+                    'Authorization': 'Bearer ' + cfg.token,
+                    'Accept': 'application/vnd.github+json',
+                    'Content-Type': 'application/json'
+                };
+                try {
+                    let sha = null;
+                    const getRes = await fetch(url + '?ref=' + encodeURIComponent(cfg.branch), { headers: headers });
+                    if (getRes.ok) {
+                        const existing = await getRes.json();
+                        sha = existing.sha;
+                    }
+                    const payload = {
+                        message: 'עדכון מלאי משפחת מארבי',
+                        content: utf8ToBase64(JSON.stringify(state, null, 2)),
+                        branch: cfg.branch
+                    };
+                    if (sha) payload.sha = sha;
+                    const putRes = await fetch(url, {
+                        method: 'PUT',
+                        headers: headers,
+                        body: JSON.stringify(payload)
+                    });
+                    if (!putRes.ok) {
+                        const err = await putRes.json().catch(function () { return {}; });
+                        throw new Error(err.message || ('HTTP ' + putRes.status));
+                    }
+                    setGhStatus('נשמר בהצלחה ב-GitHub!', false);
+                    showToast('נשמר ל-GitHub');
+                } catch (err) {
+                    setGhStatus('שגיאה בשמירה: ' + err.message, true);
+                }
+            }
+
+            async function loadFromGitHub() {
+                const cfg = saveGhConfig();
+                if (!cfg.repo || !cfg.token) {
+                    setGhStatus('נא למלא Repository ו-Personal Access Token', true);
+                    return;
+                }
+                setGhStatus('טוען מ-GitHub...', false);
+                const url = 'https://api.github.com/repos/' + cfg.repo + '/contents/' + cfg.path + '?ref=' + encodeURIComponent(cfg.branch);
+                const headers = {
+                    'Authorization': 'Bearer ' + cfg.token,
+                    'Accept': 'application/vnd.github+json'
+                };
+                try {
+                    const res = await fetch(url, { headers: headers });
+                    if (!res.ok) {
+                        const err = await res.json().catch(function () { return {}; });
+                        throw new Error(err.message || ('HTTP ' + res.status));
+                    }
+                    const data = await res.json();
+                    const parsed = JSON.parse(base64ToUtf8(data.content));
+                    if (!Array.isArray(parsed.categories) || !Array.isArray(parsed.items)) {
+                        throw new Error('מבנה הקובץ אינו תקין');
+                    }
+                    state = {
+                        categories: parsed.categories.slice(),
+                        items: parsed.items.map(normalizeItem).filter(function (i) { return i.name.length > 0; })
+                    };
+                    saveState();
+                    renderAll();
+                    setGhStatus('המלאי נטען בהצלחה מ-GitHub!', false);
+                    showToast('נטען מ-GitHub');
+                } catch (err) {
+                    setGhStatus('שגיאה בטעינה: ' + err.message, true);
+                }
+            }
+
+            function bindEvents() {
+                document.querySelectorAll('.nav-btn').forEach(function (btn) {
+                    btn.addEventListener('click', function () {
+                        switchTab(btn.getAttribute('data-tab'));
+                    });
+                });
+
+                document.getElementById('confirm-cancel').addEventListener('click', closeConfirm);
+                document.getElementById('confirm-ok').addEventListener('click', function () {
+                    const cb = confirmCb;
+                    closeConfirm();
+                    if (cb) cb();
+                });
+
+                document.getElementById('search-input').addEventListener('input', function (e) {
+                    searchQuery = e.target.value;
+                    renderInventoryBoard();
+                });
+
+                const addForm = document.getElementById('add-item-form');
+                document.getElementById('toggle-add-btn').addEventListener('click', function () {
+                    addForm.classList.toggle('open');
+                    if (addForm.classList.contains('open')) {
+                        renderCategorySelect();
+                        document.getElementById('new-item-name').focus();
+                    }
+                });
+                document.getElementById('close-add-btn').addEventListener('click', function () {
+                    addForm.classList.remove('open');
+                    addForm.reset();
+                });
+
+                addForm.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    const name = document.getElementById('new-item-name').value.trim();
+                    const category = document.getElementById('new-item-category').value;
+                    const store = document.getElementById('new-item-store').value;
+                    if (!name) return;
+                    state.items.push(normalizeItem({
+                        id: 'i_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                        name: name,
+                        category: category,
+                        inStock: true,
+                        qty: 1,
+                        store: store
+                    }));
+                    saveState();
+                    addForm.reset();
+                    addForm.classList.remove('open');
+                    renderAll();
+                    showToast('"' + name + '" נוסף למלאי');
+                });
+
+                document.getElementById('add-cat-form').addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    const input = document.getElementById('new-cat-name');
+                    const name = input.value.trim();
+                    if (!name) return;
+                    if (state.categories.includes(name)) {
+                        showToast('הקטגוריה כבר קיימת');
+                        return;
+                    }
+                    state.categories.push(name);
+                    input.value = '';
+                    saveState();
+                    renderAll();
+                    showToast('קטגוריה נוספה!');
+                });
+
+                document.getElementById('export-btn').addEventListener('click', exportBackup);
+                document.getElementById('import-input').addEventListener('change', function (e) {
+                    importBackup(e.target.files[0]);
+                    e.target.value = '';
+                });
+                document.getElementById('reset-btn').addEventListener('click', function () {
+                    openConfirm('איפוס נתונים', 'להחזיר את כל הרשימה לנתוני ברירת המחדל?', function () {
+                        state = {
+                            categories: DEFAULT_CATEGORIES.slice(),
+                            items: DEFAULT_ITEMS.map(normalizeItem)
+                        };
+                        saveState();
+                        renderAll();
+                        showToast('הנתונים אופסו');
+                    });
+                });
+
+                document.getElementById('gh-save-btn').addEventListener('click', saveToGitHub);
+                document.getElementById('gh-load-btn').addEventListener('click', loadFromGitHub);
+
+                // Event Delegation ללחיצות
+                document.addEventListener('click', function (e) {
+                    const target = e.target.closest('[data-action]');
+                    if (!target) return;
+                    const action = target.getAttribute('data-action');
+                    const id = target.getAttribute('data-id');
+
+                    if (action === 'toggle-stock') {
+                        const item = state.items.find(function (i) { return i.id === id; });
+                        if (!item) return;
+                        item.inStock = !item.inStock;
+                        if (!item.inStock) {
+                            item.qty = clampQty(item.qty);
+                            showToast('נוסף ל' + item.store);
+                        }
+                        saveState();
+                        renderInventoryBoard();
+                        renderShoppingPage();
+                    } else if (action === 'mark-bought') {
+                        const item = state.items.find(function (i) { return i.id === id; });
+                        if (!item) return;
+                        item.inStock = true;
+                        saveState();
+                        renderShoppingPage();
+                        renderInventoryBoard();
+                        showToast(item.name + ' חזר למלאי!');
+                    } else if (action === 'copy-store') {
+                        copyStoreList(target.getAttribute('data-store'));
+                    } else if (action === 'del-cat') {
+                        const cat = target.getAttribute('data-category');
+                        openConfirm('מחיקת קטגוריה', 'למחוק את הקטגוריה "' + cat + '"?', function () {
+                            state.categories = state.categories.filter(function (c) { return c !== cat; });
+                            saveState();
+                            renderAll();
+                            showToast('הקטגוריה נמחקה');
+                        });
+                    } else if (action === 'del-item') {
+                        const item = state.items.find(function (i) { return i.id === id; });
+                        if (!item) return;
+                        openConfirm('מחיקת מצרך', 'למחוק את "' + item.name + '" מהמלאי?', function () {
+                            state.items = state.items.filter(function (i) { return i.id !== id; });
+                            saveState();
+                            renderAll();
+                            showToast('המצרך נמחק');
+                        });
+                    }
+                });
+
+                // Event Delegation לשינויי select בעמוד הקניות
+                document.addEventListener('change', function (e) {
+                    const target = e.target;
+                    const action = target.getAttribute('data-action');
+                    if (!action) return;
+                    const id = target.getAttribute('data-id');
+                    const item = state.items.find(function (i) { return i.id === id; });
+                    if (!item) return;
+
+                    if (action === 'change-qty') {
+                        item.qty = clampQty(target.value);
+                        saveState();
+                    } else if (action === 'change-store') {
+                        if (STORES.includes(target.value)) {
+                            item.store = target.value;
+                            saveState();
+                            renderShoppingPage();
+                            showToast('הועבר ל' + item.store);
+                        }
+                    }
+                });
+            }
+
+            loadState();
+            loadGhConfig();
+            bindEvents();
+            renderAll();
+        })();
+    </script>
+</body>
+</html>
