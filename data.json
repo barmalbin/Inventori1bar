@@ -2,7 +2,6 @@
   "categories": [
     "מוצרי חלב",
     "ירקות ופירות",
-    "מזווה ויבשים",
     "מקפיא",
     "שתיה חמה",
     "אפיה",
@@ -14,7 +13,7 @@
     "תבלינים",
     "מגירת בקבוקים",
     "מגירת חטיפים",
-    "פסטות"
+    "מגירת מזווה"
   ],
   "items": [
     {
@@ -117,23 +116,25 @@
     {
       "id": "13",
       "name": "אורז",
-      "category": "מזווה ויבשים",
+      "category": "מגירת מזווה",
       "inStock": true,
       "qty": 1,
-      "store": "סופר"
+      "store": "סופר",
+      "stockQty": ""
     },
     {
       "id": "14",
       "name": "טונה",
-      "category": "מזווה ויבשים",
+      "category": "מגירת מזווה",
       "inStock": true,
       "qty": 2,
-      "store": "סופר"
+      "store": "סופר",
+      "stockQty": ""
     },
     {
       "id": "15",
       "name": "פסטה",
-      "category": "פסטות",
+      "category": "מגירת מזווה",
       "inStock": true,
       "qty": 2,
       "store": "סופר",
@@ -151,10 +152,11 @@
     {
       "id": "17",
       "name": "רוטב עגבניות",
-      "category": "מזווה ויבשים",
+      "category": "מגירת מזווה",
       "inStock": true,
       "qty": 2,
-      "store": "סופר"
+      "store": "סופר",
+      "stockQty": ""
     },
     {
       "id": "18",
@@ -175,11 +177,12 @@
     },
     {
       "id": "20",
-      "name": "משחת שיניים",
+      "name": "משחת שיניים קולגייט",
       "category": "פארם",
       "inStock": true,
       "qty": 1,
-      "store": "סופר"
+      "store": "סופר",
+      "stockQty": ""
     },
     {
       "id": "21",
@@ -273,18 +276,20 @@
     {
       "id": "1798266952447",
       "name": "קטשופ",
-      "category": "מזווה ויבשים",
+      "category": "מגירת מזווה",
       "store": "סופר",
       "inStock": true,
-      "qty": 1
+      "qty": 1,
+      "stockQty": ""
     },
     {
       "id": "1798266960202",
       "name": "מיונז",
-      "category": "מזווה ויבשים",
+      "category": "מגירת מזווה",
       "store": "סופר",
       "inStock": true,
-      "qty": 1
+      "qty": 1,
+      "stockQty": ""
     },
     {
       "id": "1798276173792",
@@ -361,7 +366,7 @@
     {
       "id": "1798276223799",
       "name": "לחם אחיד פרוס",
-      "category": "מזווה ויבשים",
+      "category": "מגירת מזווה",
       "store": "סופר",
       "inStock": true,
       "stockQty": "",
@@ -370,7 +375,7 @@
     {
       "id": "1798276241533",
       "name": "פיתות",
-      "category": "מזווה ויבשים",
+      "category": "מגירת מזווה",
       "store": "סופר",
       "inStock": true,
       "stockQty": "",
@@ -379,7 +384,7 @@
     {
       "id": "1798276245435",
       "name": "לחמניות",
-      "category": "מזווה ויבשים",
+      "category": "מגירת מזווה",
       "store": "סופר",
       "inStock": true,
       "stockQty": "",
@@ -541,7 +546,7 @@
     {
       "id": "1798276374887",
       "name": "פתיתים",
-      "category": "מזווה ויבשים",
+      "category": "מגירת מזווה",
       "store": "סופר",
       "inStock": true,
       "stockQty": "",
@@ -550,7 +555,7 @@
     {
       "id": "1798276378904",
       "name": "קוסקוס",
-      "category": "מזווה ויבשים",
+      "category": "מגירת מזווה",
       "store": "סופר",
       "inStock": true,
       "stockQty": "",
@@ -649,7 +654,7 @@
     {
       "id": "1798276438664",
       "name": "רסק עגבניות",
-      "category": "מזווה ויבשים",
+      "category": "מגירת מזווה",
       "store": "סופר",
       "inStock": true,
       "stockQty": "",
@@ -658,7 +663,7 @@
     {
       "id": "1798276442726",
       "name": "טחינה",
-      "category": "מזווה ויבשים",
+      "category": "מגירת מזווה",
       "store": "סופר",
       "inStock": true,
       "stockQty": "",
@@ -676,7 +681,7 @@
     {
       "id": "1798276450775",
       "name": "מייפל טבעי",
-      "category": "מזווה ויבשים",
+      "category": "מגירת מזווה",
       "store": "סופר",
       "inStock": true,
       "stockQty": "",
@@ -685,7 +690,7 @@
     {
       "id": "1798276463362",
       "name": "שיבולת שועל",
-      "category": "מזווה ויבשים",
+      "category": "מגירת מזווה",
       "store": "סופר",
       "inStock": true,
       "stockQty": "",
@@ -694,7 +699,7 @@
     {
       "id": "1798276467228",
       "name": "קורנפלקס צהוב",
-      "category": "מזווה ויבשים",
+      "category": "מגירת מזווה",
       "store": "סופר",
       "inStock": true,
       "stockQty": "",
@@ -703,7 +708,7 @@
     {
       "id": "1798276471136",
       "name": "צ'יריוס",
-      "category": "מזווה ויבשים",
+      "category": "מגירת מזווה",
       "store": "סופר",
       "inStock": true,
       "stockQty": "",
@@ -730,7 +735,7 @@
     {
       "id": "1798276487371",
       "name": "פירורי לחם",
-      "category": "מזווה ויבשים",
+      "category": "מגירת מזווה",
       "store": "סופר",
       "inStock": true,
       "stockQty": "",
@@ -739,7 +744,7 @@
     {
       "id": "1798276491356",
       "name": "גרעיני תירס",
-      "category": "מזווה ויבשים",
+      "category": "מגירת מזווה",
       "store": "סופר",
       "inStock": true,
       "stockQty": "",
@@ -748,7 +753,7 @@
     {
       "id": "1798276495563",
       "name": "זיתים ירוקים מגולענים",
-      "category": "מזווה ויבשים",
+      "category": "מגירת מזווה",
       "store": "סופר",
       "inStock": true,
       "stockQty": "",
@@ -775,7 +780,7 @@
     {
       "id": "1798276522842",
       "name": "אגוזים ושקדים",
-      "category": "מזווה ויבשים",
+      "category": "מגירת מזווה",
       "store": "סופר",
       "inStock": true,
       "stockQty": "",
@@ -845,15 +850,6 @@
       "qty": 1
     },
     {
-      "id": "1798276577038",
-      "name": "מטרנה",
-      "category": "פארם",
-      "store": "סופר",
-      "inStock": true,
-      "stockQty": "",
-      "qty": 1
-    },
-    {
       "id": "1798276584776",
       "name": "סמוצ'י פירות",
       "category": "מגירת חטיפים",
@@ -873,8 +869,8 @@
     },
     {
       "id": "1798276615303",
-      "name": "מגבונים לחים",
-      "category": "ניקיון",
+      "name": "מגבוני שופרסל",
+      "category": "פארם",
       "store": "סופר פארם",
       "inStock": true,
       "stockQty": "",
@@ -883,7 +879,7 @@
     {
       "id": "1798276625544",
       "name": "מגבונים לאסלה",
-      "category": "ניקיון",
+      "category": "פארם",
       "store": "סופר פארם",
       "inStock": true,
       "stockQty": "",
@@ -1171,7 +1167,7 @@
     {
       "id": "1798277877319",
       "name": "פסטה צדפים קטנים",
-      "category": "פסטות",
+      "category": "מגירת מזווה",
       "store": "סופר",
       "inStock": true,
       "stockQty": "",
@@ -1180,7 +1176,7 @@
     {
       "id": "1798277880766",
       "name": "פסטה ספגטי",
-      "category": "פסטות",
+      "category": "מגירת מזווה",
       "store": "סופר",
       "inStock": true,
       "stockQty": "",
@@ -1189,7 +1185,7 @@
     {
       "id": "1798277884435",
       "name": "פסטה צדפים גדולים",
-      "category": "פסטות",
+      "category": "מגירת מזווה",
       "store": "סופר",
       "inStock": true,
       "stockQty": "",
@@ -1198,7 +1194,7 @@
     {
       "id": "1798277888361",
       "name": "פסטה ריגטוני קצר",
-      "category": "פסטות",
+      "category": "מגירת מזווה",
       "store": "סופר",
       "inStock": true,
       "stockQty": "",
@@ -1207,7 +1203,7 @@
     {
       "id": "1798277892277",
       "name": "פסטה לינגוויני",
-      "category": "פסטות",
+      "category": "מגירת מזווה",
       "store": "סופר",
       "inStock": true,
       "stockQty": "",
@@ -1361,6 +1357,69 @@
       "id": "1798279704571",
       "name": "פיתות מיני",
       "category": "מקפיא",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798280717643",
+      "name": "אבקת כביסה מקסימה 6 ק\"ג",
+      "category": "כביסה",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798280721133",
+      "name": "וניש מסיר כתמים לכביסה צבעונית",
+      "category": "כביסה",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798280724618",
+      "name": "וניש מסיר כתמים לכביסה לבנה",
+      "category": "כביסה",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798280727747",
+      "name": "דזיטול",
+      "category": "כביסה",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798280749799",
+      "name": "משחת שיניים סנסודיין",
+      "category": "פארם",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798280753288",
+      "name": "משחת שיניים 6+",
+      "category": "פארם",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798280756859",
+      "name": "משחת שיניים 2-6",
+      "category": "פארם",
       "store": "סופר",
       "inStock": true,
       "stockQty": "",
