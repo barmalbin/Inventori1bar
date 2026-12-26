@@ -119,11 +119,12 @@
       scroll-snap-type: x proximity;
       padding-bottom: 12px;
       -webkit-overflow-scrolling: touch;
+      align-items: flex-start;
     }
 
     .cat-column {
-      flex: 0 0 78vw;
-      max-width: 290px;
+      flex: 0 0 82vw;
+      max-width: 310px;
       scroll-snap-align: start;
       background: var(--card);
       border: 1px solid var(--border);
@@ -152,61 +153,93 @@
       color: var(--muted);
     }
 
+    .item-block {
+      border-bottom: 1px solid #f7e8ee;
+    }
+
+    .item-block:last-child { border-bottom: none; }
+
     .item-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      padding: 7px 8px;
-      border-bottom: 1px solid #f7e8ee;
+      padding: 8px 10px;
     }
-
-    .item-row:last-child { border-bottom: none; }
 
     .item-name-wrap {
       flex: 1;
       min-width: 0;
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 6px;
       cursor: pointer;
     }
 
     .item-name {
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 500;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .edit-btn {
-      background: none;
-      border: none;
-      padding: 2px 4px;
-      font-size: 12px;
-      cursor: pointer;
-      color: var(--muted);
+    .qty-badge {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 6px;
       flex-shrink: 0;
     }
 
-    .status-btn {
-      min-width: 48px;
-      min-height: 26px;
-      padding: 4px 8px;
+    .list-btn {
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 8px;
       border-radius: 8px;
       border: none;
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 700;
       cursor: pointer;
       flex-shrink: 0;
-      text-align: center;
+      white-space: nowrap;
     }
 
-    .status-qty { background: var(--ok-bg); color: var(--ok-text); }
-    .status-empty { background: transparent; color: var(--muted); }
-    .status-out { background: var(--out-bg); color: var(--out-text); }
+    .list-btn-add {
+      background: var(--accent-soft);
+      color: #a83762;
+    }
+
+    .list-btn-in {
+      background: var(--out-bg);
+      color: var(--out-text);
+    }
+
+    /* Inline Accordion Editor */
+    .inline-editor {
+      background: #fff7fa;
+      border-top: 1px dashed var(--border);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .inline-editor input,
+    .inline-editor select {
+      width: 100%;
+      font-size: 12.5px;
+      padding: 6px 8px;
+    }
+
+    .inline-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-top: 2px;
+    }
 
     /* Shopping Page */
     .shop-card {
@@ -362,7 +395,7 @@
     .nav-btn.active { color: var(--accent); }
     .nav-icon { font-size: 18px; line-height: 1; }
 
-    /* Modal */
+    /* Add Item Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -392,7 +425,7 @@
     }
 
     .label {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 600;
       color: var(--muted);
       margin-bottom: 2px;
@@ -488,10 +521,10 @@
     </button>
   </nav>
 
-  <!-- Add / Edit Item Modal -->
+  <!-- Add New Item Modal -->
   <div id="item-modal-backdrop" class="modal-backdrop">
     <div class="modal">
-      <h3 id="modal-title">הוספת פריט חדש</h3>
+      <h3>הוספת פריט חדש</h3>
       <div class="stack">
         <div>
           <label class="label">שם הפריט</label>
@@ -511,17 +544,11 @@
         </div>
         <div>
           <label class="label">כמות במלאי (השאירי ריק כדי שלא יהיה כתוב כלום)</label>
-          <div class="row" style="align-items:center;">
-            <input type="number" id="modal-stock-qty" min="0" inputmode="numeric" placeholder="למשל: 2" style="flex:1;" />
-            <button type="button" class="btn btn-danger" id="modal-add-list-btn">הוסף לרשימה</button>
-          </div>
+          <input type="number" id="modal-stock-qty" min="0" inputmode="numeric" placeholder="למשל: 2" style="width:100%;" />
         </div>
-        <div class="row" style="margin-top:6px; justify-content:space-between;">
-          <div class="row">
-            <button class="btn" id="modal-save-btn">שמור</button>
-            <button class="btn btn-soft" id="modal-cancel-btn">ביטול</button>
-          </div>
-          <button class="btn btn-danger" id="modal-delete-btn" style="display:none;">מחק</button>
+        <div class="row" style="margin-top:6px;">
+          <button class="btn" id="modal-save-btn">הוסף</button>
+          <button class="btn btn-soft" id="modal-cancel-btn">ביטול</button>
         </div>
       </div>
     </div>
@@ -547,7 +574,7 @@
     };
 
     let state = loadState();
-    let editingItemId = null;
+    let expandedItemId = null;
 
     function loadState() {
       try {
@@ -610,7 +637,7 @@
       });
     });
 
-    // Render Inventory (Excel horizontal columns)
+    // Render Inventory (Excel horizontal columns + inline accordion editor)
     function renderInventory() {
       const board = document.getElementById('excel-board');
       const query = document.getElementById('search-input').value.trim().toLowerCase();
@@ -623,25 +650,56 @@
 
         const rowsHtml = items.length
           ? items.map(it => {
-              let badgeClass = 'status-empty';
-              let badgeText = '';
-              if (!it.inStock) {
-                badgeClass = 'status-out';
-                badgeText = 'ברשימה';
-              } else if (it.stockQty !== undefined && it.stockQty !== null && String(it.stockQty).trim() !== '') {
-                badgeClass = 'status-qty';
-                badgeText = escapeHtml(String(it.stockQty).trim());
-              }
+              const hasQty = it.inStock && it.stockQty !== undefined && it.stockQty !== null && String(it.stockQty).trim() !== '';
+              const isExpanded = expandedItemId === it.id;
+
+              const catOptions = state.categories
+                .map(c => `<option value="${escapeHtml(c)}" ${c === it.category ? 'selected' : ''}>${escapeHtml(c)}</option>`)
+                .join('');
+              const storeOptions = STORES
+                .map(s => `<option value="${escapeHtml(s)}" ${s === it.store ? 'selected' : ''}>${escapeHtml(s)}</option>`)
+                .join('');
+
+              const editorHtml = isExpanded ? `
+                <div class="inline-editor" data-editor-id="${escapeHtml(it.id)}">
+                  <div>
+                    <label class="label">שם הפריט</label>
+                    <input type="text" class="ed-name" value="${escapeHtml(it.name)}" />
+                  </div>
+                  <div>
+                    <label class="label">קטגוריה</label>
+                    <select class="ed-cat">${catOptions}</select>
+                  </div>
+                  <div>
+                    <label class="label">חנות</label>
+                    <select class="ed-store">${storeOptions}</select>
+                  </div>
+                  <div>
+                    <label class="label">כמות במלאי (השאירי ריק ללא תצוגה)</label>
+                    <input type="number" class="ed-stock-qty" min="0" inputmode="numeric" placeholder="למשל: 2" value="${escapeHtml(it.stockQty ?? '')}" />
+                  </div>
+                  <div class="inline-actions">
+                    <div class="row">
+                      <button class="btn" data-action="save-inline" data-id="${escapeHtml(it.id)}">שמור</button>
+                      <button class="btn btn-soft" data-action="close-inline">סגור</button>
+                    </div>
+                    <button class="btn btn-danger" data-action="delete-inline" data-id="${escapeHtml(it.id)}">מחק</button>
+                  </div>
+                </div>
+              ` : '';
 
               return `
-                <div class="item-row" data-id="${escapeHtml(it.id)}">
-                  <div class="item-name-wrap" data-action="edit" data-id="${escapeHtml(it.id)}">
-                    <span class="item-name" title="${escapeHtml(it.name)}">${escapeHtml(it.name)}</span>
-                    <button class="edit-btn" data-action="edit" data-id="${escapeHtml(it.id)}" title="ערוך">✏️</button>
+                <div class="item-block" data-id="${escapeHtml(it.id)}">
+                  <div class="item-row">
+                    <div class="item-name-wrap" data-action="toggle-expand" data-id="${escapeHtml(it.id)}">
+                      <span class="item-name" title="${escapeHtml(it.name)}">${escapeHtml(it.name)}</span>
+                      ${hasQty ? `<span class="qty-badge">${escapeHtml(String(it.stockQty).trim())}</span>` : ''}
+                    </div>
+                    <button class="list-btn ${it.inStock ? 'list-btn-add' : 'list-btn-in'}" data-action="toggle-list" data-id="${escapeHtml(it.id)}">
+                      ${it.inStock ? 'הוסף לרשימה' : 'ברשימה'}
+                    </button>
                   </div>
-                  <button class="status-btn ${badgeClass}" data-action="edit" data-id="${escapeHtml(it.id)}">
-                    ${badgeText}
-                  </button>
+                  ${editorHtml}
                 </div>
               `;
             }).join('')
@@ -659,7 +717,7 @@
       }).join('');
     }
 
-    // Render Shopping (Ordered: סופר, ירקן, סופר פארם) — numbers only, no store label per item
+    // Render Shopping
     function renderShopping() {
       const container = document.getElementById('shopping-container');
       container.innerHTML = STORES.map(store => {
@@ -721,10 +779,46 @@
 
     // Event Delegation: Inventory
     document.getElementById('excel-board').addEventListener('click', e => {
-      const target = e.target.closest('[data-action="edit"]');
+      const target = e.target.closest('[data-action]');
       if (!target) return;
-      const item = state.items.find(x => x.id === target.dataset.id);
-      if (item) openModal(item);
+      const action = target.dataset.action;
+      const id = target.dataset.id;
+
+      if (action === 'toggle-expand') {
+        expandedItemId = (expandedItemId === id) ? null : id;
+        renderInventory();
+      } else if (action === 'close-inline') {
+        expandedItemId = null;
+        renderInventory();
+      } else if (action === 'toggle-list') {
+        const item = state.items.find(x => x.id === id);
+        if (!item) return;
+        item.inStock = !item.inStock;
+        if (!item.inStock && !item.qty) item.qty = 1;
+        saveState();
+        renderAll();
+        showToast(item.inStock ? `${item.name} הוסר מהרשימה` : `${item.name} נוסף לרשימה`);
+      } else if (action === 'save-inline') {
+        const editor = target.closest('.inline-editor');
+        const item = state.items.find(x => x.id === id);
+        if (!editor || !item) return;
+        const name = editor.querySelector('.ed-name').value.trim();
+        if (!name) return showToast('יש להזין שם פריט');
+        item.name = name;
+        item.category = editor.querySelector('.ed-cat').value;
+        item.store = editor.querySelector('.ed-store').value;
+        item.stockQty = editor.querySelector('.ed-stock-qty').value.trim();
+        expandedItemId = null;
+        saveState();
+        renderAll();
+        showToast('הפריט עודכן');
+      } else if (action === 'delete-inline') {
+        state.items = state.items.filter(x => x.id !== id);
+        expandedItemId = null;
+        saveState();
+        renderAll();
+        showToast('הפריט נמחק');
+      }
     });
 
     // Event Delegation: Shopping
@@ -744,10 +838,7 @@
       } else if (btn.dataset.action === 'copy') {
         const store = btn.dataset.store;
         const items = sortHeb(state.items.filter(it => !it.inStock && it.store === store), it => it.name);
-        if (!items.length) {
-          showToast('הרשימה ריקה');
-          return;
-        }
+        if (!items.length) return showToast('הרשימה ריקה');
         const text = `${store}:\n` + items.map(it => `${it.name} - ${it.qty || 1}`).join('\n');
         navigator.clipboard.writeText(text).then(() => showToast(`הרשימה ל${store} הועתקה`));
       }
@@ -763,123 +854,40 @@
       }
     });
 
-    // Modal Add/Edit
+    // Modal Add New Item
     const backdrop = document.getElementById('item-modal-backdrop');
-    const modalTitle = document.getElementById('modal-title');
     const modalName = document.getElementById('modal-name');
     const modalCat = document.getElementById('modal-cat');
     const modalStore = document.getElementById('modal-store');
     const modalStockQty = document.getElementById('modal-stock-qty');
-    const modalAddListBtn = document.getElementById('modal-add-list-btn');
-    const modalDelete = document.getElementById('modal-delete-btn');
 
-    function openModal(item = null) {
+    document.getElementById('open-add-modal').addEventListener('click', () => {
       modalCat.innerHTML = state.categories.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
-      if (item) {
-        editingItemId = item.id;
-        modalTitle.textContent = 'עריכת פריט';
-        modalName.value = item.name;
-        modalCat.value = item.category;
-        modalStore.value = item.store;
-        modalStockQty.value = (item.inStock && item.stockQty !== undefined && item.stockQty !== null) ? item.stockQty : '';
-        modalAddListBtn.style.display = 'inline-block';
-        modalDelete.style.display = 'inline-block';
-      } else {
-        editingItemId = null;
-        modalTitle.textContent = 'הוספת פריט חדש';
-        modalName.value = '';
-        modalStore.value = 'סופר';
-        modalStockQty.value = '';
-        modalAddListBtn.style.display = 'inline-block';
-        modalDelete.style.display = 'none';
-      }
+      modalName.value = '';
+      modalStore.value = 'סופר';
+      modalStockQty.value = '';
       backdrop.classList.add('open');
       setTimeout(() => modalName.focus(), 50);
-    }
+    });
 
-    function closeModal() {
-      backdrop.classList.remove('open');
-    }
+    document.getElementById('modal-cancel-btn').addEventListener('click', () => backdrop.classList.remove('open'));
 
-    document.getElementById('open-add-modal').addEventListener('click', () => openModal(null));
-    document.getElementById('modal-cancel-btn').addEventListener('click', closeModal);
-
-    // שמירת פריט (מעביר אוטומטית למצב "במלאי" עם הכמות שהוזנה או ריק)
     document.getElementById('modal-save-btn').addEventListener('click', () => {
       const name = modalName.value.trim();
       if (!name) return showToast('יש להזין שם פריט');
-      const category = modalCat.value;
-      const store = modalStore.value;
-      const stockQty = modalStockQty.value.trim();
-
-      if (editingItemId) {
-        const item = state.items.find(x => x.id === editingItemId);
-        if (item) {
-          item.name = name;
-          item.category = category;
-          item.store = store;
-          item.stockQty = stockQty;
-          item.inStock = true;
-        }
-        showToast('הפריט עודכן');
-      } else {
-        state.items.push({
-          id: String(Date.now()),
-          name,
-          category,
-          store,
-          inStock: true,
-          stockQty,
-          qty: 1
-        });
-        showToast('הפריט נוסף');
-      }
+      state.items.push({
+        id: String(Date.now()),
+        name,
+        category: modalCat.value,
+        store: modalStore.value,
+        inStock: true,
+        stockQty: modalStockQty.value.trim(),
+        qty: 1
+      });
       saveState();
       renderAll();
-      closeModal();
-    });
-
-    // כפתור "הוסף לרשימה" בתוך עריכת הפריט
-    modalAddListBtn.addEventListener('click', () => {
-      const name = modalName.value.trim();
-      if (!name) return showToast('יש להזין שם פריט');
-      const category = modalCat.value;
-      const store = modalStore.value;
-
-      if (editingItemId) {
-        const item = state.items.find(x => x.id === editingItemId);
-        if (item) {
-          item.name = name;
-          item.category = category;
-          item.store = store;
-          item.inStock = false;
-          item.stockQty = '';
-          if (!item.qty) item.qty = 1;
-        }
-      } else {
-        state.items.push({
-          id: String(Date.now()),
-          name,
-          category,
-          store,
-          inStock: false,
-          stockQty: '',
-          qty: 1
-        });
-      }
-      saveState();
-      renderAll();
-      closeModal();
-      showToast(`${name} נוסף לרשימה`);
-    });
-
-    modalDelete.addEventListener('click', () => {
-      if (!editingItemId) return;
-      state.items = state.items.filter(x => x.id !== editingItemId);
-      saveState();
-      renderAll();
-      closeModal();
-      showToast('הפריט נמחק');
+      backdrop.classList.remove('open');
+      showToast('הפריט נוסף');
     });
 
     // Categories management
@@ -961,82 +969,4 @@
         path: document.getElementById('gh-path').value.trim() || 'data.json',
         token: document.getElementById('gh-token').value.trim()
       };
-      localStorage.setItem(GH_KEY, JSON.stringify(cfg));
-      return cfg;
-    }
-
-    function toBase64Utf8(str) {
-      return btoa(unescape(encodeURIComponent(str)));
-    }
-
-    function fromBase64Utf8(b64) {
-      return decodeURIComponent(escape(atob(b64.replace(/\n/g, ''))));
-    }
-
-    document.getElementById('gh-save-btn').addEventListener('click', async () => {
-      const { owner, repo, path, token } = getGhConfig();
-      if (!owner || !repo || !token) return showToast('יש למלא את כל פרטי GitHub');
-      const url = `https://api.github.com/repos/${owner}/${repo}/contents/${path}`;
-      const headers = {
-        Authorization: `Bearer ${token}`,
-        Accept: 'application/vnd.github+json',
-        'Content-Type': 'application/json'
-      };
-      try {
-        let sha;
-        const getRes = await fetch(url, { headers, cache: 'no-store' });
-        if (getRes.ok) {
-          const data = await getRes.json();
-          sha = data.sha;
-        }
-        const putRes = await fetch(url, {
-          method: 'PUT',
-          headers,
-          body: JSON.stringify({
-            message: 'Update inventory data',
-            content: toBase64Utf8(JSON.stringify(state, null, 2)),
-            ...(sha ? { sha } : {})
-          })
-        });
-        if (putRes.ok) {
-          showToast('נשמר ל-GitHub בהצלחה');
-        } else {
-          const err = await putRes.json().catch(() => ({}));
-          alert(`שגיאה ${putRes.status}: ${err.message || 'לא ידוע'}`);
-        }
-      } catch (e) {
-        alert(`שגיאת חיבור: ${e.message}`);
-      }
-    });
-
-    document.getElementById('gh-load-btn').addEventListener('click', async () => {
-      const { owner, repo, path, token } = getGhConfig();
-      if (!owner || !repo || !token) return showToast('יש למלא את כל פרטי GitHub');
-      const url = `https://api.github.com/repos/${owner}/${repo}/contents/${path}`;
-      try {
-        const res = await fetch(url, {
-          headers: {
-            Authorization: `Bearer ${token}`,
-            Accept: 'application/vnd.github+json'
-          },
-          cache: 'no-store'
-        });
-        if (!res.ok) return showToast('לא נמצא קובץ גיבוי');
-        const data = await res.json();
-        const parsed = JSON.parse(fromBase64Utf8(data.content));
-        if (Array.isArray(parsed.categories) && Array.isArray(parsed.items)) {
-          state = parsed;
-          saveState();
-          renderAll();
-          showToast('נטען מ-GitHub בהצלחה');
-        }
-      } catch {
-        showToast('שגיאה בטעינה');
-      }
-    });
-
-    loadGhConfig();
-    renderAll();
-  </script>
-</body>
-</html>
+      localStorage.
