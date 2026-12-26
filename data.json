@@ -66,9 +66,10 @@
       "id": "7",
       "name": "בננות",
       "category": "ירקות ופירות",
-      "inStock": true,
+      "inStock": false,
       "qty": 4,
-      "store": "ירקן"
+      "store": "ירקן",
+      "stockQty": ""
     },
     {
       "id": "8",
@@ -217,10 +218,11 @@
     {
       "id": "26",
       "name": "שניצל",
-      "category": "מקפיא",
+      "category": "בשר",
       "inStock": true,
       "qty": 1,
-      "store": "סופר"
+      "store": "סופר",
+      "stockQty": ""
     },
     {
       "id": "27",
