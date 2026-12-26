@@ -1,1653 +1,1876 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>מתכנן טיול משפחתי • GitHub</title>
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="הטיול שלנו">
-    <meta name="theme-color" content="#E8DFD1">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="מלאי מארבי" />
+  <meta name="theme-color" content="#9e2a55" />
+  <title>מלאי משפחת מארבי</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%239e2a55'/%3E%3Ctext x='64' y='82' font-size='64' text-anchor='middle' fill='%23ffffff'%3E%F0%9F%93%A6%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%239e2a55'/%3E%3Ctext x='90' y='115' font-size='90' text-anchor='middle' fill='%23ffffff'%3E%F0%9F%93%A6%3C/text%3E%3C/svg%3E" />
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22%D7%9E%D7%9C%D7%90%D7%99%20%D7%9E%D7%A9%D7%A4%D7%97%D7%AA%20%D7%9E%D7%90%D7%A8%D7%91%D7%99%22%2C%22short_name%22%3A%22%D7%9E%D7%9C%D7%90%D7%99%20%D7%9E%D7%90%D7%A8%D7%91%D7%99%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22dir%22%3A%22rtl%22%2C%22lang%22%3A%22he%22%2C%22background_color%22%3A%22%23fdf2f6%22%2C%22theme_color%22%3A%22%239e2a55%22%7D" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #fdf2f6;
+      --card: #ffffff;
+      --accent: #9e2a55;
+      --accent-hover: #7f1e43;
+      --accent-soft: #f9e1eb;
+      --text: #22141a;
+      --muted: #5a424c;
+      --border: #e5c4d2;
+      --ok-bg: #dcf5e6;
+      --ok-text: #145e36;
+      --out-bg: #fde2e6;
+      --out-text: #9e1b34;
+      --warn-bg: #fff4d6;
+      --warn-text: #7a4f00;
+      --focus-ring: #1d4ed8;
+      --bottom-nav-height: 68px;
+    }
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: { heebo: ['Heebo', 'Tahoma', 'Arial', 'sans-serif'], sans: ['Heebo', 'Tahoma', 'Arial', 'sans-serif'] },
-                    colors: {
-                        turquoise: {
-                            light: '#E0F7FA',
-                            soft: '#B2EBF2',
-                            neon: '#26C6DA',
-                            deep: '#0097A7',
-                            darker: '#006978',
-                        },
-                        darkcard: {
-                            base: '#FFFFFF',
-                            elevated: '#F8F5F0',
-                            border: 'rgba(138, 118, 92, 0.22)',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <script src="https://unpkg.com/lucide@latest"></script>
+    html, body {
+      margin: 0;
+      padding: 0;
+      direction: rtl;
+      text-align: right;
+      font-family: 'Rubik', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.4;
+      min-height: 100%;
+    }
 
-    <style>
-        * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
-        html, body {
-            margin: 0; padding: 0;
-            font-family: 'Heebo', Tahoma, Arial, sans-serif;
-            background-color: #E8DFD1;
-            color: #0f172a;
-            overflow-x: hidden;
-            height: 100%;
-        }
-        .app-shell {
-            width: 100%; max-width: 460px;
-            min-height: 100vh; min-height: 100dvh;
-            margin: 0 auto;
-            background: linear-gradient(180deg, #F3ECE0 0%, #EFE6D8 50%, #EBE1D1 100%);
-            position: relative; display: flex; flex-direction: column;
-            box-shadow: 0 0 40px rgba(100, 84, 62, 0.14);
-        }
-        .safe-top { padding-top: max(0.85rem, env(safe-area-inset-top)); }
-        .safe-bottom { padding-bottom: max(0.5rem, env(safe-area-inset-bottom)); }
-        .content-scroll {
-            flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch;
-            padding-bottom: calc(96px + env(safe-area-inset-bottom));
-        }
-        .dark-card {
-            background: #FFFFFF;
-            color: #1E293B;
-            border: 1px solid rgba(138, 118, 92, 0.18);
-            border-radius: 1.25rem;
-            box-shadow: 0 8px 20px -6px rgba(100, 84, 62, 0.10), 0 2px 6px -1px rgba(100, 84, 62, 0.05);
-        }
-        .dark-subcard {
-            background-color: #F4ECE1;
-            border: 1px solid rgba(138, 118, 92, 0.18);
-            border-radius: 0.9rem;
-        }
-        .tab-panel { display: none; animation: fadeSlideUp 0.2s ease-out; }
-        .tab-panel.active { display: block; }
-        @keyframes fadeSlideUp {
-            from { opacity: 0; transform: translateY(6px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .nav-btn { transition: color 0.2s ease, transform 0.15s ease; min-height: 44px; }
-        .nav-btn:active { transform: scale(0.92); }
-        .nav-btn.active { color: #0097A7; }
-        .nav-btn.active .nav-icon-wrap { background-color: rgba(0, 151, 167, 0.12); }
-        .modal-backdrop { background: rgba(18, 24, 32, 0.55); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
-        .content-scroll::-webkit-scrollbar, .no-scrollbar::-webkit-scrollbar { width: 0; height: 0; background: transparent; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-        .next-up-card {
-            background: linear-gradient(145deg, #FAF5EB 0%, #EFE5D1 100%);
-            border: 1.5px solid rgba(0, 151, 167, 0.55);
-            box-shadow: 0 0 0 1px rgba(138, 118, 92, 0.12), 0 10px 25px -5px rgba(100, 84, 62, 0.14);
-        }
-        .dragging { opacity: 0.5; transform: scale(0.98); border: 2px dashed #0097A7 !important; }
-        .drag-over { border-top: 3px solid #0097A7 !important; }
-        input[type="date"], input[type="time"], select, input, textarea {
-            min-width: 0;
-            max-width: 100%;
-            box-sizing: border-box;
-        }
-        body.read-only-mode .edit-only { display: none !important; }
-        @media (min-width: 768px) {
-            .app-shell {
-                max-width: 1120px;
-                border-radius: 1.5rem;
-                margin: 1rem auto;
-                min-height: calc(100vh - 2rem);
-                overflow: hidden;
-            }
-            .content-scroll { padding: 1.5rem 2rem calc(96px + env(safe-area-inset-bottom)); }
-            nav.fixed { max-width: 1120px; border-radius: 0 0 1.5rem 1.5rem; }
-            #flights-list, #hotels-list, #attractions-list {
-                display: grid;
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 1rem;
-            }
-            #flights-list > *, #hotels-list > *, #attractions-list > * { margin-top: 0 !important; }
-        }
-        @media print {
-            header, nav, .edit-only, #toast-bar { display: none !important; }
-            .app-shell { max-width: 100%; box-shadow: none; background: #fff; }
-            .content-scroll { padding: 0; overflow: visible; }
-        }
-    </style>
+    body {
+      overflow-x: hidden;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(253, 242, 246, 0.96);
+      backdrop-filter: blur(10px);
+      padding: 10px 14px 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .total-badge {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .sync-bar {
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 11.5px;
+    }
+
+    .sync-ok { background: var(--ok-bg); color: var(--ok-text); }
+    .sync-dirty { background: var(--warn-bg); color: var(--warn-text); }
+    .sync-none { background: var(--out-bg); color: var(--out-text); }
+
+    .page {
+      display: none;
+      padding: 12px 12px calc(var(--bottom-nav-height) + env(safe-area-inset-bottom) + 24px);
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .page.active { display: block; }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 8px;
+      align-items: center;
+    }
+
+    .toolbar-sub {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="number"],
+    select {
+      font-family: inherit;
+      font-size: 14px;
+      min-height: 44px;
+      padding: 8px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--text);
+    }
+
+    input[type="text"]:focus,
+    input[type="password"]:focus,
+    input[type="number"]:focus,
+    select:focus {
+      border-color: var(--accent);
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .btn:hover:not(:disabled) { background: var(--accent-hover); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-soft {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--border);
+    }
+
+    .btn-danger {
+      background: var(--out-bg);
+      color: var(--out-text);
+      border: 1px solid #f4bcc6;
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      min-width: 44px;
+      padding: 6px 10px;
+      font-size: 12.5px;
+    }
+
+    /* Bulk action bar */
+    .bulk-bar {
+      background: var(--warn-bg);
+      border: 1px solid #e6cb7a;
+      color: var(--warn-text);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 12px;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .bulk-bar.open { display: flex; }
+
+    /* Single-column Accordion Categories */
+    .accordion-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cat-section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 2px 6px rgba(158, 42, 85, 0.05);
+    }
+
+    .cat-header-btn {
+      width: 100%;
+      min-height: 48px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: none;
+      padding: 10px 14px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      text-align: right;
+    }
+
+    .cat-header-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .cat-body {
+      display: none;
+      border-top: 1px solid var(--border);
+    }
+
+    .cat-section.open .cat-body { display: block; }
+
+    .item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 10px;
+      border-bottom: 1px solid #f4e1ea;
+      min-height: 52px;
+    }
+
+    .item-row:last-child { border-bottom: none; }
+
+    .item-select-cb {
+      width: 22px;
+      height: 22px;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .item-main-btn {
+      flex: 1;
+      min-width: 0;
+      min-height: 44px;
+      background: none;
+      border: none;
+      padding: 4px 6px;
+      font-family: inherit;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 8px;
+      cursor: pointer;
+      text-align: right;
+      border-radius: 8px;
+    }
+
+    .item-main-btn:hover { background: #fff5f9; }
+
+    .item-name {
+      font-size: 14.5px;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .qty-badge {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+
+    .list-btn {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      min-height: 44px;
+      min-width: 92px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .list-btn-add {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--border);
+    }
+
+    .list-btn-in {
+      background: var(--out-bg);
+      color: var(--out-text);
+      border: 1px solid #f4bcc6;
+    }
+
+    /* Empty State */
+    .empty-state {
+      background: var(--card);
+      border: 2px dashed var(--border);
+      border-radius: 16px;
+      padding: 28px 18px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .empty-state p {
+      margin: 0;
+      font-size: 15px;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    /* Shopping Page */
+    .shop-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    .shop-header {
+      background: var(--accent-soft);
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      gap: 8px;
+    }
+
+    .shop-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .shop-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 12px;
+      border-bottom: 1px solid #f4e1ea;
+      min-height: 52px;
+    }
+
+    .shop-row:last-child { border-bottom: none; }
+
+    .shop-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .check-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .check-circle::before {
+      content: '';
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2.5px solid var(--accent);
+      background: #fff;
+      display: block;
+    }
+
+    .qty-select {
+      width: 68px;
+      min-height: 44px;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .empty-note {
+      padding: 14px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    /* Settings */
+    .settings-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .settings-card h2 {
+      margin: 0 0 10px;
+      font-size: 16px;
+      color: var(--accent);
+    }
+
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .helper-text {
+      font-size: 12.5px;
+      color: var(--muted);
+      background: #fff7fa;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin: 0;
+    }
+
+    .password-wrap {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .password-wrap input { flex: 1; }
+
+    .cat-manage-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .cat-manage-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background: #fff7fa;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 8px;
+    }
+
+    .cat-manage-name {
+      flex: 1;
+      min-width: 0;
+      font-weight: 600;
+      font-size: 14px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* Bottom Navigation */
+    nav {
+      position: fixed;
+      bottom: 0;
+      right: 0;
+      left: 0;
+      height: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom));
+      background: rgba(255, 255, 255, 0.98);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      z-index: 30;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .nav-btn {
+      flex: 1;
+      height: 100%;
+      min-height: 44px;
+      border: none;
+      background: none;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+    }
+
+    .nav-btn.active { color: var(--accent); }
+    .nav-icon { font-size: 19px; line-height: 1; }
+
+    /* Fullscreen / Sheet Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(34, 20, 26, 0.55);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 520px;
+      max-height: 92vh;
+      background: #fff;
+      border-radius: 20px 20px 0 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.22);
+    }
+
+    .modal-dialog {
+      border-radius: 16px;
+      margin: auto 16px;
+      max-height: 85vh;
+    }
+
+    .modal-header {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-header h2 {
+      margin: 0;
+      font-size: 17px;
+      color: var(--accent);
+    }
+
+    .modal-body {
+      padding: 14px 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-footer {
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--border);
+      background: #fff;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    /* Toast with Undo */
+    .toast {
+      position: fixed;
+      bottom: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom) + 12px);
+      left: 50%;
+      transform: translateX(-50%);
+      max-width: calc(100vw - 24px);
+      background: #22141a;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 500;
+      z-index: 80;
+      display: none;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .toast.show { display: flex; }
+
+    .toast-action {
+      background: #f9e1eb;
+      color: #7f1e43;
+      border: none;
+      border-radius: 8px;
+      min-height: 36px;
+      padding: 4px 12px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
 </head>
 <body>
-<div class="app-shell">
-    <!-- כותרת עליונה (אטומה למניעת הסתרה במובייל) -->
-    <header class="safe-top px-4 pb-3 bg-[#F3ECE0] border-b border-turquoise-soft/80 sticky top-0 z-30">
-        <div class="flex items-start justify-between gap-2">
-            <div class="min-w-0 flex-1">
-                <div class="flex flex-wrap items-center gap-1.5 mb-1">
-                    <span class="inline-flex items-center gap-1 text-[11px] font-bold text-turquoise-deep bg-turquoise-light px-2.5 py-0.5 rounded-full">
-                        <i data-lucide="compass" class="w-3 h-3"></i>
-                        <span>מתכנן הטיול</span>
-                    </span>
-                    <span id="sync-status-pill" class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-200 text-slate-700">מקומי</span>
-                </div>
-                <h1 id="trip-title-display" class="text-lg md:text-3xl font-extrabold text-slate-900 leading-tight truncate">הטיול שלנו</h1>
-                <p id="trip-dates-display" class="text-xs font-medium text-turquoise-darker mt-0.5 flex items-center gap-1" dir="ltr">
-                    <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
-                    <span>טוען תאריכים...</span>
-                </p>
-            </div>
-            <div class="flex items-center gap-1.5 shrink-0">
-                <button id="open-settings-btn" type="button" aria-label="הגדרות וגיבוי GitHub"
-                    class="p-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 shadow-sm min-h-[44px] min-w-[44px] flex items-center justify-center">
-                    <i data-lucide="settings" class="w-4 h-4"></i>
-                </button>
-                <button id="open-edit-trip-btn" type="button" aria-label="עריכת פרטי טיול"
-                    class="edit-only p-2.5 rounded-xl bg-turquoise-deep text-white shadow-sm min-h-[44px] min-w-[44px] flex items-center justify-center">
-                    <i data-lucide="pencil" class="w-4 h-4"></i>
-                </button>
-            </div>
-        </div>
-    </header>
 
-    <main class="content-scroll px-4 pt-4">
-        <!-- מסך 1: ראשי -->
-        <section id="tab-home" class="tab-panel active space-y-4">
-            <div class="dark-card p-4 relative overflow-hidden">
-                <div class="flex items-center justify-between mb-3">
-                    <div class="flex items-center gap-2">
-                        <span class="w-2 h-2 rounded-full bg-turquoise-deep animate-pulse"></span>
-                        <h2 class="text-sm font-bold text-slate-800">ספירה לאחור ליציאה</h2>
-                    </div>
-                    <span id="countdown-status-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-turquoise-light text-turquoise-darker">ממתינים להמראה</span>
-                </div>
-                <div class="grid grid-cols-3 gap-2.5 text-center">
-                    <div class="dark-subcard py-3 px-2"><div id="cd-days" class="text-3xl font-extrabold text-turquoise-deep leading-none">00</div><div class="text-[11px] text-slate-500 font-medium mt-1.5">ימים</div></div>
-                    <div class="dark-subcard py-3 px-2"><div id="cd-hours" class="text-3xl font-extrabold text-slate-900 leading-none">00</div><div class="text-[11px] text-slate-500 font-medium mt-1.5">שעות</div></div>
-                    <div class="dark-subcard py-3 px-2"><div id="cd-minutes" class="text-3xl font-extrabold text-slate-900 leading-none">00</div><div class="text-[11px] text-slate-500 font-medium mt-1.5">דקות</div></div>
-                </div>
-            </div>
-
-            <div class="dark-card p-4">
-                <div class="flex items-center justify-between mb-3">
-                    <h2 class="text-sm font-bold text-slate-900 flex items-center gap-2"><i data-lucide="layout-dashboard" class="w-4 h-4 text-turquoise-deep"></i><span>סיכום כללי</span></h2>
-                    <span class="text-[11px] text-slate-500">מבט מהיר</span>
-                </div>
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5">
-                    <div class="dark-subcard p-3 flex items-center gap-2.5"><div class="w-9 h-9 rounded-xl bg-turquoise-light text-turquoise-deep flex items-center justify-center shrink-0"><i data-lucide="sun" class="w-4 h-4"></i></div><div><div class="text-[11px] text-slate-500">ימי טיול</div><div id="summary-days" class="text-sm font-bold text-slate-900">0 ימים</div></div></div>
-                    <div class="dark-subcard p-3 flex items-center gap-2.5"><div class="w-9 h-9 rounded-xl bg-turquoise-light text-turquoise-deep flex items-center justify-center shrink-0"><i data-lucide="sparkles" class="w-4 h-4"></i></div><div><div class="text-[11px] text-slate-500">אטרקציות</div><div id="summary-attractions" class="text-sm font-bold text-slate-900">0</div></div></div>
-                    <div class="dark-subcard p-3 flex items-center gap-2.5"><div class="w-9 h-9 rounded-xl bg-turquoise-light text-turquoise-deep flex items-center justify-center shrink-0"><i data-lucide="plane" class="w-4 h-4"></i></div><div><div class="text-[11px] text-slate-500">טיסות / מלונות</div><div id="summary-travel" class="text-xs font-bold text-slate-900">0 טיסות • 0 מלונות</div></div></div>
-                    <div class="dark-subcard p-3 flex items-center gap-2.5"><div class="w-9 h-9 rounded-xl bg-turquoise-light text-turquoise-deep flex items-center justify-center shrink-0"><i data-lucide="wallet" class="w-4 h-4"></i></div><div><div class="text-[11px] text-slate-500">תקציב כולל</div><div id="summary-budget" class="text-sm font-bold text-turquoise-deep">₪0</div></div></div>
-                </div>
-                <div class="mt-3 pt-3 border-t border-slate-100 grid grid-cols-2 gap-2 text-xs">
-                    <div class="bg-darkcard-elevated rounded-xl p-2.5">
-                        <div class="text-[10px] text-slate-500">ניצול תקציב</div>
-                        <div id="home-budget-pct" class="text-sm font-extrabold text-turquoise-deep">0%</div>
-                    </div>
-                    <div class="bg-darkcard-elevated rounded-xl p-2.5">
-                        <div class="text-[10px] text-slate-500">משימות פתוחות</div>
-                        <div id="home-open-tasks" class="text-xs font-bold text-slate-800">0 ציוד • 0 קניות</div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="dark-card p-4 space-y-3">
-                <div class="flex items-center justify-between gap-2">
-                    <div>
-                        <h2 class="text-sm font-bold text-slate-900">האג'נדה הקרובה</h2>
-                        <p id="home-agenda-subtitle" class="text-[11px] text-slate-500 mt-0.5"></p>
-                    </div>
-                    <button type="button" data-jump-tab="schedule" class="text-[11px] font-bold text-turquoise-deep bg-turquoise-light px-3 py-1.5 rounded-xl shrink-0 min-h-[36px]">ללו״ז המלא</button>
-                </div>
-                <div id="next-up-container"></div>
-                <div id="upcoming-agenda-list" class="space-y-2"></div>
-            </div>
-        </section>
-
-        <!-- מסך 2: לו"ז יומי -->
-        <section id="tab-schedule" class="tab-panel space-y-4">
-            <div id="day-selector-strip" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
-            <div class="dark-card p-4 flex items-center justify-between gap-3">
-                <div>
-                    <h2 id="schedule-day-title" class="text-base font-extrabold text-slate-900">יום 1 לטיול</h2>
-                    <p id="schedule-day-date" class="text-xs text-slate-500 mt-0.5" dir="ltr"></p>
-                </div>
-                <div class="text-left">
-                    <div class="text-[10px] text-slate-500">עלות יומית</div>
-                    <div id="schedule-day-cost" class="text-sm font-extrabold text-turquoise-deep">₪0</div>
-                </div>
-            </div>
-
-            <div class="edit-only grid grid-cols-2 gap-2">
-                <button id="open-add-activity-btn" type="button" class="py-2.5 rounded-2xl bg-turquoise-deep text-white font-bold text-xs shadow-sm flex items-center justify-center gap-1.5 min-h-[44px]">
-                    <i data-lucide="plus-circle" class="w-4 h-4"></i><span>הוסף פעילות</span>
-                </button>
-                <button type="button" data-jump-tab="attractions" class="py-2.5 rounded-2xl bg-white border border-turquoise-soft text-turquoise-darker font-bold text-xs shadow-sm flex items-center justify-center gap-1.5 min-h-[44px]">
-                    <i data-lucide="sparkles" class="w-4 h-4"></i><span>בחר מאטרקציות</span>
-                </button>
-            </div>
-
-            <div id="schedule-timeline-container" class="space-y-2.5 pb-2"></div>
-
-            <div id="daily-summary-card" class="dark-card p-4 space-y-3">
-                <div class="flex items-center justify-between">
-                    <h3 class="text-sm font-bold text-slate-900 flex items-center gap-2"><i data-lucide="bar-chart-3" class="w-4 h-4 text-turquoise-deep"></i><span>סיכום יומי</span></h3>
-                    <span id="summary-card-day-label" class="text-[11px] font-medium text-slate-500">יום 1</span>
-                </div>
-                <div class="grid grid-cols-2 gap-2.5">
-                    <div class="dark-subcard p-3 flex items-center gap-2.5"><div class="w-9 h-9 rounded-xl bg-turquoise-light text-turquoise-deep flex items-center justify-center shrink-0"><i data-lucide="wallet" class="w-4 h-4"></i></div><div class="min-w-0"><div class="text-[10px] text-slate-500">הוצאות יומיות</div><div id="summary-card-cost" class="text-sm font-extrabold text-turquoise-deep truncate">₪0</div></div></div>
-                    <div id="summary-travel-box" class="dark-subcard p-3 flex items-center gap-2.5"><div class="w-9 h-9 rounded-xl bg-turquoise-light text-turquoise-deep flex items-center justify-center shrink-0"><i data-lucide="car" class="w-4 h-4"></i></div><div class="min-w-0"><div class="text-[10px] text-slate-500">זמן בדרכים</div><div id="summary-card-travel" class="text-sm font-extrabold text-slate-900 truncate">0 דק'</div></div></div>
-                </div>
-            </div>
-        </section>
-
-        <!-- מסך 3: אטרקציות -->
-        <section id="tab-attractions" class="tab-panel space-y-4">
-            <div class="dark-card p-4 space-y-3">
-                <div class="flex items-center justify-between gap-2">
-                    <div>
-                        <h2 class="text-base font-extrabold text-slate-900">בנק אטרקציות</h2>
-                        <p id="attr-count-label" class="text-[11px] text-slate-500">0 אטרקציות</p>
-                    </div>
-                    <button id="open-add-attraction-btn" type="button" class="edit-only text-xs font-bold bg-turquoise-deep text-white px-3 py-2 rounded-xl flex items-center gap-1 min-h-[44px]">
-                        <i data-lucide="plus" class="w-4 h-4"></i><span>הוסף אטרקציה</span>
-                    </button>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                    <input id="attr-filter-search" type="text" placeholder="חיפוש חופשי..." class="w-full bg-darkcard-elevated border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-turquoise-deep">
-                    <select id="attr-filter-type" aria-label="סינון לפי סוג" class="w-full bg-darkcard-elevated border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-turquoise-deep">
-                        <option value="">כל הסוגים</option>
-                        <option value="טיול">טיול</option>
-                        <option value="פעילות">פעילות</option>
-                        <option value="מסעדה">מסעדה</option>
-                        <option value="פארק מים">פארק מים</option>
-                        <option value="מוזיאון">מוזיאון</option>
-                        <option value="טבע">טבע</option>
-                        <option value="קניות">קניות</option>
-                        <option value="אחר">אחר</option>
-                    </select>
-                </div>
-                <div class="grid grid-cols-3 gap-2">
-                    <input id="attr-filter-age" type="text" placeholder="גילאים..." class="w-full bg-darkcard-elevated border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-turquoise-deep">
-                    <input id="attr-filter-max-price" type="number" min="0" placeholder="מקס׳ מחיר" class="w-full bg-darkcard-elevated border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-turquoise-deep">
-                    <input id="attr-filter-hours" type="text" placeholder="שעות פתיחה..." class="w-full bg-darkcard-elevated border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-turquoise-deep">
-                </div>
-                <div class="grid grid-cols-2 gap-2">
-                    <select id="attr-filter-status" aria-label="סינון לפי סטטוס" class="w-full bg-darkcard-elevated border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-turquoise-deep">
-                        <option value="">כל הסטטוסים</option>
-                        <option value="מתוכנן">מתוכנן</option>
-                        <option value="בוצע">בוצע</option>
-                        <option value="נדחה">נדחה</option>
-                    </select>
-                    <input id="attr-filter-area" type="text" placeholder="אזור / בסיס לינה..." class="w-full bg-darkcard-elevated border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-turquoise-deep">
-                </div>
-                <button id="clear-attr-filters-btn" type="button" class="text-[11px] font-bold text-turquoise-deep hover:underline">נקה סינונים</button>
-            </div>
-            <div id="attractions-list" class="space-y-3"></div>
-        </section>
-
-        <!-- מסך 4: טיסות ומלונות -->
-        <section id="tab-travel" class="tab-panel space-y-5">
-            <div class="space-y-3">
-                <div class="flex items-center justify-between">
-                    <h2 class="text-sm font-extrabold text-slate-900 flex items-center gap-2"><i data-lucide="plane-takeoff" class="w-4 h-4 text-turquoise-deep"></i><span>טיסות</span></h2>
-                    <button id="open-add-flight-btn" type="button" class="edit-only text-xs font-bold bg-turquoise-deep text-white px-3 py-1.5 rounded-xl flex items-center gap-1 min-h-[40px]"><i data-lucide="plus" class="w-3.5 h-3.5"></i><span>הוסף טיסה</span></button>
-                </div>
-                <div id="flights-list" class="space-y-3"></div>
-            </div>
-            <div class="space-y-3">
-                <div class="flex items-center justify-between">
-                    <h2 class="text-sm font-extrabold text-slate-900 flex items-center gap-2"><i data-lucide="bed-double" class="w-4 h-4 text-turquoise-deep"></i><span>מלונות ולינה</span></h2>
-                    <button id="open-add-hotel-btn" type="button" class="edit-only text-xs font-bold bg-turquoise-deep text-white px-3 py-1.5 rounded-xl flex items-center gap-1 min-h-[40px]"><i data-lucide="plus" class="w-3.5 h-3.5"></i><span>הוסף מלון</span></button>
-                </div>
-                <div id="hotels-list" class="space-y-3"></div>
-            </div>
-        </section>
-
-        <!-- מסך 5: הוצאות -->
-        <section id="tab-expenses" class="tab-panel space-y-4">
-            <div class="dark-card p-4 space-y-3.5">
-                <div class="flex items-center justify-between gap-2">
-                    <h2 class="text-sm font-bold text-slate-900 flex items-center gap-2"><i data-lucide="wallet" class="w-4 h-4 text-turquoise-deep"></i><span>תקציב והוצאות</span></h2>
-                    <button id="open-budget-settings-btn" type="button" class="edit-only text-[11px] font-bold text-turquoise-deep bg-turquoise-light px-2.5 py-1 rounded-xl flex items-center gap-1 min-h-[36px]"><i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i><span>עריכה</span></button>
-                </div>
-                <div class="grid grid-cols-3 gap-2 text-center">
-                    <div class="dark-subcard p-2.5"><div class="text-[10px] text-slate-500">תקציב כולל</div><div id="exp-total-budget" class="text-sm font-extrabold text-slate-900 mt-0.5">₪0</div></div>
-                    <div class="dark-subcard p-2.5"><div class="text-[10px] text-slate-500">שולם בפועל</div><div id="exp-total-paid" class="text-sm font-extrabold text-emerald-700 mt-0.5">₪0</div></div>
-                    <div class="dark-subcard p-2.5"><div class="text-[10px] text-slate-500">יתרה</div><div id="exp-remaining" class="text-sm font-extrabold text-turquoise-deep mt-0.5">₪0</div></div>
-                </div>
-                <div class="grid grid-cols-2 gap-2 text-center text-[11px]">
-                    <div class="bg-amber-50 border border-amber-200 rounded-xl p-2"><span class="text-amber-700">ממתין/עתידי: </span><strong id="exp-total-pending" class="text-amber-800">₪0</strong></div>
-                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-2"><span class="text-slate-600">סה״כ כולל: </span><strong id="exp-total-all" class="text-slate-900">₪0</strong></div>
-                </div>
-                <div class="space-y-1.5">
-                    <div class="flex items-center justify-between text-[11px]"><span class="font-medium text-slate-600">ניצול תקציב</span><span id="exp-progress-percent" class="font-bold text-turquoise-deep">0%</span></div>
-                    <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden"><div id="exp-progress-bar" class="h-full bg-turquoise-deep rounded-full transition-all duration-500" style="width: 0%;"></div></div>
-                </div>
-                <div id="exp-rates-badge" class="text-[10px] text-slate-500 text-center bg-darkcard-elevated rounded-lg py-1.5 px-2"></div>
-            </div>
-
-            <button id="open-add-expense-btn" type="button" class="edit-only w-full py-3 rounded-2xl bg-turquoise-deep text-white font-bold text-sm shadow-sm flex items-center justify-center gap-2 min-h-[44px]">
-                <i data-lucide="plus-circle" class="w-4 h-4"></i><span>הוסף הוצאה חדשה</span>
-            </button>
-
-            <div class="dark-card p-4 space-y-2.5">
-                <div class="flex items-center justify-between"><h3 class="text-xs font-bold text-slate-900">התפלגות לפי קטגוריה</h3><span id="exp-cat-count" class="text-[10px] text-slate-500">0 הוצאות</span></div>
-                <div id="expense-category-summary" class="space-y-1.5"></div>
-            </div>
-
-            <div id="expense-filter-strip" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
-            <div id="expenses-list" class="space-y-2.5"></div>
-        </section>
-
-        <!-- מסך 6: רשימות -->
-        <section id="tab-docs" class="tab-panel space-y-4">
-            <div class="dark-card overflow-hidden">
-                <button type="button" id="toggle-packing-card-btn" class="w-full p-4 flex items-center justify-between gap-3 text-right">
-                    <div class="flex items-center gap-2.5 min-w-0">
-                        <div class="w-9 h-9 rounded-xl bg-turquoise-light text-turquoise-deep flex items-center justify-center shrink-0"><i data-lucide="luggage" class="w-4 h-4"></i></div>
-                        <div>
-                            <h3 class="text-sm font-bold text-slate-900">רשימת ציוד לטיול</h3>
-                            <p id="packing-summary-text" class="text-[11px] text-slate-500 mt-0.5">0/0 פריטים נארזו</p>
-                        </div>
-                    </div>
-                    <i data-lucide="chevron-down" id="packing-card-chevron" class="w-5 h-5 text-slate-400 transition-transform duration-200"></i>
-                </button>
-                <div id="packing-card-body" class="px-4 pb-4 pt-2 border-t border-slate-200 space-y-3">
-                    <form id="packing-add-form" class="edit-only space-y-2">
-                        <div class="flex gap-2">
-                            <select id="packing-member-select" aria-label="בחירת בן משפחה" class="flex-1 bg-darkcard-elevated border border-slate-200 text-xs rounded-xl px-2.5 py-2"></select>
-                            <select id="packing-bag-select" aria-label="בחירת תיק" class="bg-darkcard-elevated border border-slate-200 text-xs rounded-xl px-2.5 py-2">
-                                <option value="מזוודה">מזוודה</option>
-                                <option value="תיק גב">תיק גב</option>
-                            </select>
-                            <button type="button" id="add-family-member-btn" class="px-2.5 py-2 rounded-xl bg-turquoise-light text-turquoise-darker text-xs font-bold shrink-0 min-h-[40px]">+ אדם</button>
-                        </div>
-                        <div class="flex gap-2">
-                            <input type="text" id="packing-item-input" placeholder="הוסף פריט ציוד..." class="flex-1 bg-darkcard-elevated border border-slate-200 text-xs rounded-xl px-3 py-2">
-                            <input type="number" id="packing-qty-input" min="1" placeholder="כמות" class="w-16 bg-darkcard-elevated border border-slate-200 text-xs rounded-xl px-2 py-2">
-                            <button type="submit" class="px-3.5 py-2 rounded-xl bg-turquoise-deep text-white text-xs font-bold shrink-0 min-h-[44px]">הוסף</button>
-                        </div>
-                    </form>
-                    <button type="button" id="clear-checked-packing-btn" class="edit-only w-full py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold border border-slate-200 min-h-[40px]">נקה פריטים שנארזו</button>
-                    <div id="packing-groups-container" class="space-y-2.5"></div>
-                </div>
-            </div>
-
-            <div class="dark-card overflow-hidden">
-                <button type="button" id="toggle-shopping-card-btn" class="w-full p-4 flex items-center justify-between gap-3 text-right">
-                    <div class="flex items-center gap-2.5 min-w-0">
-                        <div class="w-9 h-9 rounded-xl bg-turquoise-light text-turquoise-deep flex items-center justify-center shrink-0"><i data-lucide="shopping-cart" class="w-4 h-4"></i></div>
-                        <div>
-                            <h3 class="text-sm font-bold text-slate-900">רשימת קניות</h3>
-                            <p id="shopping-summary-text" class="text-[11px] text-slate-500 mt-0.5">0/0 פריטים נקנו</p>
-                        </div>
-                    </div>
-                    <i data-lucide="chevron-down" id="shopping-card-chevron" class="w-5 h-5 text-slate-400 transition-transform duration-200"></i>
-                </button>
-                <div id="shopping-card-body" class="px-4 pb-4 pt-2 border-t border-slate-200 space-y-3">
-                    <form id="shopping-add-form" class="edit-only flex gap-2">
-                        <input type="text" id="shopping-item-input" placeholder="הוסף פריט לקנייה..." class="flex-1 bg-darkcard-elevated border border-slate-200 text-xs rounded-xl px-3 py-2">
-                        <input type="number" id="shopping-qty-input" min="1" placeholder="כמות" class="w-16 bg-darkcard-elevated border border-slate-200 text-xs rounded-xl px-2 py-2">
-                        <button type="submit" class="px-3.5 py-2 rounded-xl bg-turquoise-deep text-white text-xs font-bold shrink-0 min-h-[44px]">הוסף</button>
-                    </form>
-                    <div class="grid grid-cols-2 gap-2">
-                        <button type="button" id="copy-shopping-btn" class="py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold flex items-center justify-center gap-1.5 min-h-[40px]">
-                            <i data-lucide="copy" class="w-3.5 h-3.5"></i><span>העתק לוואטסאפ</span>
-                        </button>
-                        <button type="button" id="clear-checked-shopping-btn" class="edit-only py-2 rounded-xl bg-slate-100 border border-slate-200 text-slate-700 text-xs font-bold min-h-[40px]">נקה שנקנו</button>
-                    </div>
-                    <div id="shopping-items-container" class="space-y-2"></div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- סרגל ניווט תחתון (אטום) -->
-    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[460px] bg-white border-t border-turquoise-soft/80 safe-bottom z-40 px-1 pt-1.5 shadow-[0_-6px_24px_rgba(0,105,120,0.08)]">
-        <div class="grid grid-cols-6 items-center text-center">
-            <button type="button" data-tab="home" class="nav-btn active flex flex-col items-center gap-0.5 py-1 text-slate-500">
-                <span class="nav-icon-wrap p-1.5 rounded-xl"><i data-lucide="home" class="w-4 h-4"></i></span>
-                <span class="text-[10px] font-bold">ראשי</span>
-            </button>
-            <button type="button" data-tab="schedule" class="nav-btn flex flex-col items-center gap-0.5 py-1 text-slate-500">
-                <span class="nav-icon-wrap p-1.5 rounded-xl"><i data-lucide="calendar-days" class="w-4 h-4"></i></span>
-                <span class="text-[10px] font-bold">לו״ז</span>
-            </button>
-            <button type="button" data-tab="attractions" class="nav-btn flex flex-col items-center gap-0.5 py-1 text-slate-500">
-                <span class="nav-icon-wrap p-1.5 rounded-xl"><i data-lucide="sparkles" class="w-4 h-4"></i></span>
-                <span class="text-[10px] font-bold">אטרקציות</span>
-            </button>
-            <button type="button" data-tab="travel" class="nav-btn flex flex-col items-center gap-0.5 py-1 text-slate-500">
-                <span class="nav-icon-wrap p-1.5 rounded-xl"><i data-lucide="plane" class="w-4 h-4"></i></span>
-                <span class="text-[10px] font-bold">טיסות</span>
-            </button>
-            <button type="button" data-tab="expenses" class="nav-btn flex flex-col items-center gap-0.5 py-1 text-slate-500">
-                <span class="nav-icon-wrap p-1.5 rounded-xl"><i data-lucide="wallet" class="w-4 h-4"></i></span>
-                <span class="text-[10px] font-bold">הוצאות</span>
-            </button>
-            <button type="button" data-tab="docs" class="nav-btn flex flex-col items-center gap-0.5 py-1 text-slate-500">
-                <span class="nav-icon-wrap p-1.5 rounded-xl"><i data-lucide="list-checks" class="w-4 h-4"></i></span>
-                <span class="text-[10px] font-bold">רשימות</span>
-            </button>
-        </div>
-    </nav>
-</div>
-
-<!-- Toast + Undo -->
-<div id="toast-bar" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-[60] hidden items-center gap-3 bg-slate-900 text-white text-xs font-bold px-4 py-2.5 rounded-2xl shadow-xl">
-    <span id="toast-msg"></span>
-    <button id="toast-undo-btn" type="button" class="hidden text-turquoise-neon underline">בטל</button>
-</div>
-
-<!-- מודל הגדרות GitHub -->
-<div id="settings-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center modal-backdrop p-3">
-    <div class="w-full max-w-[420px] max-h-[90vh] overflow-y-auto bg-white rounded-3xl p-5 shadow-2xl space-y-4">
-        <div class="flex items-center justify-between">
-            <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2"><i data-lucide="github" class="w-5 h-5"></i><span>הגדרות וגיבוי GitHub</span></h3>
-            <button type="button" data-close-modal="settings-modal" aria-label="סגור" class="p-2 rounded-xl bg-slate-100 text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
-        </div>
-        <form id="github-settings-form" class="space-y-3">
-            <div class="grid grid-cols-2 gap-2.5">
-                <div><label class="text-xs font-bold text-slate-700">Owner / User</label><input id="gh-owner" placeholder="username" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm" dir="ltr"></div>
-                <div><label class="text-xs font-bold text-slate-700">Repository</label><input id="gh-repo" placeholder="my-trip-data" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm" dir="ltr"></div>
-            </div>
-            <div class="grid grid-cols-2 gap-2.5">
-                <div><label class="text-xs font-bold text-slate-700">Branch</label><input id="gh-branch" placeholder="main" value="main" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm" dir="ltr"></div>
-                <div><label class="text-xs font-bold text-slate-700">נתיב קובץ</label><input id="gh-path" placeholder="trip-data.json" value="trip-data.json" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm" dir="ltr"></div>
-            </div>
-            <div>
-                <label class="text-xs font-bold text-slate-700">GitHub Token</label>
-                <input id="gh-token" type="password" placeholder="github_pat_..." class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm" dir="ltr">
-                <p class="text-[10px] text-slate-500 mt-1">מומלץ Fine-grained token עם הרשאת Contents (Read & Write) למאגר הזה בלבד.</p>
-            </div>
-            <label class="flex items-center gap-2 text-xs text-slate-700 font-medium">
-                <input id="gh-autosync" type="checkbox" checked class="rounded border-slate-300">
-                <span>סנכרון אוטומטי ל-GitHub אחרי כל שינוי</span>
-            </label>
-            <div class="grid grid-cols-3 gap-2">
-                <button type="submit" class="py-2.5 rounded-xl bg-turquoise-deep text-white font-bold text-xs min-h-[44px]">שמור הגדרות</button>
-                <button type="button" id="gh-test-btn" class="py-2.5 rounded-xl bg-slate-100 text-slate-800 font-bold text-xs border border-slate-300 min-h-[44px]">בדוק חיבור</button>
-                <button type="button" id="gh-disconnect-btn" class="py-2.5 rounded-xl bg-rose-50 text-rose-700 font-bold text-xs border border-rose-200 min-h-[44px]">מחק טוקן</button>
-            </div>
-        </form>
-        <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-200">
-            <button type="button" id="gh-pull-btn" class="py-2.5 px-3 rounded-xl bg-turquoise-light text-turquoise-darker font-bold text-xs flex items-center justify-center gap-1.5 min-h-[44px]"><i data-lucide="cloud-download" class="w-4 h-4"></i>טען מ-GitHub</button>
-            <button type="button" id="gh-push-btn" class="py-2.5 px-3 rounded-xl bg-slate-800 text-white font-bold text-xs flex items-center justify-center gap-1.5 min-h-[44px]"><i data-lucide="cloud-upload" class="w-4 h-4"></i>גבה ל-GitHub</button>
-        </div>
-        <div class="grid grid-cols-2 gap-2">
-            <button type="button" id="gh-open-repo-btn" class="py-2 px-3 rounded-xl border border-slate-300 text-slate-700 font-bold text-xs min-h-[44px]">פתח מאגר</button>
-            <button type="button" id="toggle-readonly-btn" class="py-2 px-3 rounded-xl border border-slate-300 text-slate-700 font-bold text-xs min-h-[44px]">מצב קריאה בלבד</button>
-        </div>
-        <div id="gh-status-msg" class="text-[11px] text-center text-slate-500"></div>
-        <div class="grid grid-cols-3 gap-2 pt-2 border-t border-slate-200">
-            <button type="button" id="export-json-btn" class="py-2 rounded-xl border border-slate-300 text-[11px] font-bold text-slate-700 min-h-[44px]">ייצוא JSON</button>
-            <button type="button" id="import-json-btn" class="py-2 rounded-xl border border-slate-300 text-[11px] font-bold text-slate-700 min-h-[44px]">ייבוא JSON</button>
-            <button type="button" id="print-schedule-btn" class="py-2 rounded-xl border border-slate-300 text-[11px] font-bold text-slate-700 min-h-[44px]">הדפס לו״ז</button>
-            <input type="file" id="import-json-input" accept="application/json,.json" class="hidden">
-        </div>
+  <header>
+    <div class="header-top">
+      <h1>מלאי משפחת מארבי</h1>
+      <span id="total-count-badge" class="total-badge">0 פריטים</span>
     </div>
-</div>
-
-<!-- מודל עריכת פרטי טיול -->
-<div id="edit-trip-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center modal-backdrop p-3">
-    <div class="w-full max-w-[400px] bg-white rounded-3xl p-5 shadow-2xl space-y-4">
-        <div class="flex items-center justify-between">
-            <h3 class="text-base font-extrabold text-slate-900">עריכת פרטי טיול</h3>
-            <button type="button" data-close-modal="edit-trip-modal" aria-label="סגור" class="p-2 rounded-xl bg-slate-100 text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
-        </div>
-        <form id="edit-trip-form" class="space-y-3">
-            <div><label class="text-xs font-bold text-slate-700">שם הטיול</label><input id="trip-title-input" required class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm"></div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <div><label class="text-xs font-bold text-slate-700">תאריך יציאה</label><input id="trip-start-input" type="date" required class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm" dir="ltr"></div>
-                <div><label class="text-xs font-bold text-slate-700">מספר ימים</label><input id="trip-days-input" type="number" min="1" required class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm"></div>
-            </div>
-            <button type="submit" class="w-full py-2.5 rounded-xl bg-turquoise-deep text-white font-bold text-sm min-h-[44px]">שמור שינויים</button>
-        </form>
+    <div class="sync-bar" aria-live="polite">
+      <span id="sync-status-pill" class="sync-pill sync-none">לא סונכרן</span>
+      <span id="sync-dirty-label"></span>
     </div>
-</div>
+  </header>
 
-<!-- מודל אטרקציה -->
-<div id="attraction-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center modal-backdrop p-3">
-    <div class="w-full max-w-[420px] max-h-[90vh] overflow-y-auto bg-white rounded-3xl p-5 shadow-2xl space-y-4">
-        <div class="flex items-center justify-between">
-            <h3 id="attraction-modal-title" class="text-base font-extrabold text-slate-900">אטרקציה חדשה</h3>
-            <button type="button" data-close-modal="attraction-modal" aria-label="סגור" class="p-2 rounded-xl bg-slate-100 text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
-        </div>
-        <form id="attraction-form" class="space-y-3">
-            <input type="hidden" id="attr-id">
-            <div><label class="text-xs font-bold text-slate-700">שם האטרקציה</label><input id="attr-title" required class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm"></div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <div>
-                    <label class="text-xs font-bold text-slate-700">סוג</label>
-                    <select id="attr-type" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm">
-                        <option value="טיול">טיול</option>
-                        <option value="פעילות">פעילות</option>
-                        <option value="מסעדה">מסעדה</option>
-                        <option value="פארק מים">פארק מים</option>
-                        <option value="מוזיאון">מוזיאון</option>
-                        <option value="טבע">טבע</option>
-                        <option value="קניות">קניות</option>
-                        <option value="אחר">אחר</option>
-                    </select>
-                </div>
-                <div>
-                    <label class="text-xs font-bold text-slate-700">זמן פעילות משוער</label>
-                    <input id="attr-duration" placeholder="למשל: שעתיים" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm">
-                </div>
-            </div>
-            <div class="flex flex-wrap gap-1.5">
-                <button type="button" onclick="document.getElementById('attr-duration').value='חצי שעה'" class="text-[10px] font-bold px-2 py-1 rounded-lg bg-slate-100 text-slate-700">חצי שעה</button>
-                <button type="button" onclick="document.getElementById('attr-duration').value='שעה'" class="text-[10px] font-bold px-2 py-1 rounded-lg bg-slate-100 text-slate-700">שעה</button>
-                <button type="button" onclick="document.getElementById('attr-duration').value='שעתיים'" class="text-[10px] font-bold px-2 py-1 rounded-lg bg-slate-100 text-slate-700">שעתיים</button>
-                <button type="button" onclick="document.getElementById('attr-duration').value='חצי יום'" class="text-[10px] font-bold px-2 py-1 rounded-lg bg-slate-100 text-slate-700">חצי יום</button>
-                <button type="button" onclick="document.getElementById('attr-duration').value='יום שלם'" class="text-[10px] font-bold px-2 py-1 rounded-lg bg-slate-100 text-slate-700">יום שלם</button>
-            </div>
-            <div><label class="text-xs font-bold text-slate-700">כתובת / נ.צ</label><input id="attr-address" placeholder="למשל: 49.2867, 19.9634" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm" dir="ltr"></div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <div><label class="text-xs font-bold text-slate-700">שעות פתיחה</label><input id="attr-hours" placeholder="09:00-18:00" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm" dir="ltr"></div>
-                <div><label class="text-xs font-bold text-slate-700">גילאים מומלצים</label><input id="attr-ages" placeholder="לכל המשפחה" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm"></div>
-            </div>
-            <div class="grid grid-cols-2 gap-2.5">
-                <div><label class="text-xs font-bold text-slate-700">מחיר (ריק = לא ידוע)</label><input id="attr-price" type="number" step="0.01" min="0" placeholder="0 = חינם" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm"></div>
-                <div><label class="text-xs font-bold text-slate-700">מטבע</label>
-                    <select id="attr-currency" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm">
-                        <option value="ILS">₪ ILS</option>
-                        <option value="EUR">€ EUR</option>
-                        <option value="USD">$ USD</option>
-                        <option value="PLN">zł PLN</option>
-                    </select>
-                </div>
-            </div>
-            <div><label class="text-xs font-bold text-slate-700">קישור לאתר / כרטיסים (אופציונלי)</label><input id="attr-link" type="url" placeholder="https://..." class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm" dir="ltr"></div>
-            <div class="grid grid-cols-2 gap-2.5">
-                <div><label class="text-xs font-bold text-slate-700">אזור / בסיס לינה</label><input id="attr-area" placeholder="למשל: זאקופנה" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm"></div>
-                <div>
-                    <label class="text-xs font-bold text-slate-700">סטטוס</label>
-                    <select id="attr-status" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm">
-                        <option value="מתוכנן">מתוכנן</option>
-                        <option value="בוצע">בוצע</option>
-                        <option value="נדחה">נדחה</option>
-                    </select>
-                </div>
-            </div>
-            <div><label class="text-xs font-bold text-slate-700">פירוט על האטרקציה</label><textarea id="attr-details" rows="3" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm"></textarea></div>
-            <button type="submit" class="w-full py-2.5 rounded-xl bg-turquoise-deep text-white font-bold text-sm min-h-[44px]">שמור אטרקציה</button>
-        </form>
+  <!-- Page 1: Inventory -->
+  <main id="page-inventory" class="page active" aria-label="עמוד מלאי">
+    <div class="toolbar">
+      <input type="text" id="search-input" placeholder="חיפוש מצרך..." aria-label="חיפוש מצרך" style="flex:1;" />
+      <button class="btn" id="open-add-modal">+ הוסף פריט</button>
     </div>
-</div>
 
-<!-- מודל פעילות בלו"ז -->
-<div id="activity-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center modal-backdrop p-3">
-    <div class="w-full max-w-[400px] max-h-[90vh] overflow-y-auto bg-white rounded-3xl p-5 shadow-2xl space-y-4">
-        <div class="flex items-center justify-between">
-            <h3 id="activity-modal-title" class="text-base font-extrabold text-slate-900">פעילות חדשה</h3>
-            <button type="button" data-close-modal="activity-modal" aria-label="סגור" class="p-2 rounded-xl bg-slate-100 text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
-        </div>
-        <form id="activity-form" class="space-y-3">
-            <input type="hidden" id="act-id">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <div><label class="text-xs font-bold text-slate-700">יום</label><select id="act-day" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm"></select></div>
-                <div><label class="text-xs font-bold text-slate-700">שעת התחלה</label><input id="act-start" type="time" required class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm" dir="ltr"></div>
-            </div>
-            <div><label class="text-xs font-bold text-slate-700">שם הפעילות</label><input id="act-title" required class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm"></div>
-            <div class="grid grid-cols-2 gap-2.5">
-                <div><label class="text-xs font-bold text-slate-700">משך פעילות</label><input id="act-duration" placeholder="למשל: 90 דקות" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm"></div>
-                <div><label class="text-xs font-bold text-slate-700">זמן נסיעה (אופציונלי)</label><input id="act-travel-time" placeholder="למשל: 35 דק'" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm"></div>
-            </div>
-            <div><label class="text-xs font-bold text-slate-700">מיקום / נ.צ (lat, lng)</label><input id="act-location" placeholder="50.0647, 19.9450" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm" dir="ltr"></div>
-            <div class="grid grid-cols-2 gap-2.5">
-                <div><label class="text-xs font-bold text-slate-700">עלות משוערת</label><input id="act-cost" type="number" step="0.01" min="0" placeholder="0" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm"></div>
-                <div><label class="text-xs font-bold text-slate-700">מטבע</label>
-                    <select id="act-currency" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm">
-                        <option value="ILS">₪ ILS</option><option value="EUR">€ EUR</option><option value="USD">$ USD</option><option value="PLN">zł PLN</option>
-                    </select>
-                </div>
-            </div>
-            <div><label class="text-xs font-bold text-slate-700">הערות</label><textarea id="act-notes" rows="2" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm"></textarea></div>
-            <button type="submit" class="w-full py-2.5 rounded-xl bg-turquoise-deep text-white font-bold text-sm min-h-[44px]">שמור פעילות</button>
-        </form>
+    <div class="toolbar-sub">
+      <div class="row">
+        <button class="btn btn-soft" id="toggle-all-btn">כווץ הכל</button>
+        <button class="btn btn-soft" id="toggle-bulk-btn">בחירה מרובה</button>
+      </div>
     </div>
-</div>
 
-<!-- מודל טיסה -->
-<div id="flight-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center modal-backdrop p-3">
-    <div class="w-full max-w-[400px] max-h-[90vh] overflow-y-auto bg-white rounded-3xl p-5 shadow-2xl space-y-4">
-        <div class="flex items-center justify-between">
-            <h3 id="flight-modal-title" class="text-base font-extrabold text-slate-900">הוספת טיסה</h3>
-            <button type="button" data-close-modal="flight-modal" aria-label="סגור" class="p-2 rounded-xl bg-slate-100 text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
-        </div>
-        <form id="flight-form" class="space-y-3">
-            <input type="hidden" id="fl-id">
-            <div class="grid grid-cols-2 gap-2.5">
-                <div><label class="text-xs font-bold text-slate-700">חברת תעופה</label><input id="fl-airline" required class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm"></div>
-                <div><label class="text-xs font-bold text-slate-700">מספר טיסה</label><input id="fl-number" required class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm" dir="ltr"></div>
-            </div>
-            <div class="grid grid-cols-2 gap-2.5">
-                <div><label class="text-xs font-bold text-slate-700">מאיפה</label><input id="fl-from" required class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm"></div>
-                <div><label class="text-xs font-bold text-slate-700">לאן</label><input id="fl-to" required class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm"></div>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <div><label class="text-xs font-bold text-slate-700">תאריך</label><input id="fl-date" type="date" required class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm" dir="ltr"></div>
-                <div><label class="text-xs font-bold text-slate-700">שעת המראה</label><input id="fl-time" type="time" required class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm" dir="ltr"></div>
-            </div>
-            <div class="grid grid-cols-2 gap-2.5">
-                <div><label class="text-xs font-bold text-slate-700">שעת נחיתה</label><input id="fl-landing" type="time" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm" dir="ltr"></div>
-                <div><label class="text-xs font-bold text-slate-700">טרמינל</label><input id="fl-terminal" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm"></div>
-            </div>
-            <div class="grid grid-cols-2 gap-2.5">
-                <div><label class="text-xs font-bold text-slate-700">מושבים</label><input id="fl-seats" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm" dir="ltr"></div>
-                <div><label class="text-xs font-bold text-slate-700">קוד הזמנה (PNR)</label><input id="fl-pnr" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm" dir="ltr"></div>
-            </div>
-            <button type="submit" class="w-full py-2.5 rounded-xl bg-turquoise-deep text-white font-bold text-sm min-h-[44px]">שמור טיסה</button>
-        </form>
+    <div id="bulk-bar" class="bulk-bar" aria-label="העברה מרוכזת">
+      <div class="row" style="justify-content:space-between;">
+        <strong id="bulk-count">נבחרו 0 פריטים</strong>
+        <button class="btn btn-soft" id="bulk-cancel-btn">ביטול בחירה</button>
+      </div>
+      <div class="row">
+        <select id="bulk-target-cat" aria-label="קטגוריה ליעד" style="flex:1;"></select>
+        <button class="btn" id="bulk-move-btn">העבר לקטגוריה</button>
+      </div>
     </div>
-</div>
 
-<!-- מודל מלון -->
-<div id="hotel-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center modal-backdrop p-3">
-    <div class="w-full max-w-[400px] max-h-[90vh] overflow-y-auto bg-white rounded-3xl p-5 shadow-2xl space-y-4">
-        <div class="flex items-center justify-between">
-            <h3 id="hotel-modal-title" class="text-base font-extrabold text-slate-900">הוספת מלון</h3>
-            <button type="button" data-close-modal="hotel-modal" aria-label="סגור" class="p-2 rounded-xl bg-slate-100 text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
+    <div id="inventory-container"></div>
+  </main>
+
+  <!-- Page 2: Shopping -->
+  <main id="page-shopping" class="page" aria-label="רשימת קניות">
+    <div id="shopping-container"></div>
+  </main>
+
+  <!-- Page 3: Settings -->
+  <main id="page-settings" class="page" aria-label="הגדרות">
+    <section class="settings-card">
+      <h2>ניהול קטגוריות</h2>
+      <div class="row" style="margin-bottom:8px;">
+        <input type="text" id="new-cat-input" placeholder="שם קטגוריה חדשה..." aria-label="שם קטגוריה חדשה" style="flex:1;" />
+        <button class="btn" id="add-cat-btn">הוסף</button>
+      </div>
+      <div id="cats-manage-list" class="cat-manage-list"></div>
+    </section>
+
+    <section class="settings-card">
+      <h2>סנכרון וגיבוי ל-GitHub</h2>
+      <p class="helper-text" style="margin-bottom:10px;">
+        אבטחה: מומלץ להשתמש ב־<strong>Fine-grained token</strong> שמוגבל רק למאגר הזה ורק להרשאת <strong>Contents (Read and write)</strong>.
+      </p>
+      <div class="stack">
+        <div>
+          <label class="label" for="gh-owner">שם משתמש (Owner)</label>
+          <input type="text" id="gh-owner" placeholder="למשל: barmalbin" style="width:100%;" autocomplete="off" />
         </div>
-        <form id="hotel-form" class="space-y-3">
-            <input type="hidden" id="ht-id">
-            <div><label class="text-xs font-bold text-slate-700">שם המלון</label><input id="ht-name" required class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm"></div>
-            <div><label class="text-xs font-bold text-slate-700">כתובת</label><input id="ht-address" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm"></div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <div><label class="text-xs font-bold text-slate-700">צ׳ק־אין</label><input id="ht-checkin" type="date" required class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm" dir="ltr"></div>
-                <div><label class="text-xs font-bold text-slate-700">צ׳ק־אאוט</label><input id="ht-checkout" type="date" required class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm" dir="ltr"></div>
-            </div>
-            <div class="grid grid-cols-2 gap-2.5">
-                <div><label class="text-xs font-bold text-slate-700">טלפון</label><input id="ht-phone" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm" dir="ltr"></div>
-                <div><label class="text-xs font-bold text-slate-700">מספר אישור</label><input id="ht-confirm" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm" dir="ltr"></div>
-            </div>
-            <div><label class="text-xs font-bold text-slate-700">תאריך אחרון לביטול חינם</label><input id="ht-cancel" type="date" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm" dir="ltr"></div>
-            <button type="submit" class="w-full py-2.5 rounded-xl bg-turquoise-deep text-white font-bold text-sm min-h-[44px]">שמור מלון</button>
-        </form>
-    </div>
-</div>
-
-<!-- מודל הוצאה -->
-<div id="expense-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center modal-backdrop p-3">
-    <div class="w-full max-w-[400px] max-h-[90vh] overflow-y-auto bg-white rounded-3xl p-5 shadow-2xl space-y-4">
-        <div class="flex items-center justify-between">
-            <h3 id="expense-modal-title" class="text-base font-extrabold text-slate-900">הוצאה חדשה</h3>
-            <button type="button" data-close-modal="expense-modal" aria-label="סגור" class="p-2 rounded-xl bg-slate-100 text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
+        <div>
+          <label class="label" for="gh-repo">שם מאגר (Repository)</label>
+          <input type="text" id="gh-repo" placeholder="למשל: Inventori1bar" style="width:100%;" autocomplete="off" />
         </div>
-        <form id="expense-form" class="space-y-3">
-            <input type="hidden" id="exp-id">
-            <div><label class="text-xs font-bold text-slate-700">תיאור</label><input id="exp-title" required class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm"></div>
-            <div class="grid grid-cols-2 gap-2.5">
-                <div><label class="text-xs font-bold text-slate-700">סכום</label><input id="exp-amount" type="number" step="0.01" required class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm"></div>
-                <div><label class="text-xs font-bold text-slate-700">מטבע</label>
-                    <select id="exp-currency" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm">
-                        <option value="ILS">₪ ILS</option><option value="EUR">€ EUR</option><option value="USD">$ USD</option><option value="PLN">zł PLN</option>
-                    </select>
-                </div>
-            </div>
-            <div class="grid grid-cols-2 gap-2.5">
-                <div><label class="text-xs font-bold text-slate-700">קטגוריה</label>
-                    <select id="exp-category" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm">
-                        <option value="טיסות">טיסות</option><option value="לינה">לינה</option><option value="אוכל">אוכל</option><option value="אטרקציות">אטרקציות</option><option value="תחבורה">תחבורה</option><option value="קניות">קניות</option><option value="אחר">אחר</option>
-                    </select>
-                </div>
-                <div><label class="text-xs font-bold text-slate-700">סטטוס תשלום</label>
-                    <select id="exp-status" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm">
-                        <option value="שולם">שולם</option><option value="ממתין">ממתין</option><option value="עתידי">עתידי</option>
-                    </select>
-                </div>
-            </div>
-            <div><label class="text-xs font-bold text-slate-700">תאריך</label><input id="exp-date" type="date" class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm" dir="ltr"></div>
-            <button type="submit" class="w-full py-2.5 rounded-xl bg-turquoise-deep text-white font-bold text-sm min-h-[44px]">שמור הוצאה</button>
-        </form>
-    </div>
-</div>
-
-<!-- מודל הגדרות תקציב -->
-<div id="budget-settings-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center modal-backdrop p-3">
-    <div class="w-full max-w-[400px] bg-white rounded-3xl p-5 shadow-2xl space-y-4">
-        <div class="flex items-center justify-between">
-            <h3 class="text-base font-extrabold text-slate-900">הגדרות תקציב ושערי המרה</h3>
-            <button type="button" data-close-modal="budget-settings-modal" aria-label="סגור" class="p-2 rounded-xl bg-slate-100 text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
+        <div>
+          <label class="label" for="gh-path">שם קובץ גיבוי</label>
+          <input type="text" id="gh-path" placeholder="data.json" style="width:100%;" autocomplete="off" />
         </div>
-        <form id="budget-settings-form" class="space-y-3">
-            <div><label class="text-xs font-bold text-slate-700">תקציב כולל (₪)</label><input id="input-total-budget" type="number" step="1" required class="w-full mt-1 border border-slate-300 rounded-xl px-3 py-2 text-sm"></div>
-            <div class="grid grid-cols-3 gap-2">
-                <div><label class="text-[11px] font-bold text-slate-700">EUR</label><input id="input-rate-eur" type="number" step="0.01" class="w-full mt-1 border border-slate-300 rounded-xl px-2 py-2 text-sm"></div>
-                <div><label class="text-[11px] font-bold text-slate-700">USD</label><input id="input-rate-usd" type="number" step="0.01" class="w-full mt-1 border border-slate-300 rounded-xl px-2 py-2 text-sm"></div>
-                <div><label class="text-[11px] font-bold text-slate-700">PLN</label><input id="input-rate-pln" type="number" step="0.01" class="w-full mt-1 border border-slate-300 rounded-xl px-2 py-2 text-sm"></div>
-            </div>
-            <button type="submit" class="w-full py-2.5 rounded-xl bg-turquoise-deep text-white font-bold text-sm min-h-[44px]">שמור הגדרות</button>
-        </form>
+        <div>
+          <label class="label" for="gh-token">Personal Access Token</label>
+          <div class="password-wrap">
+            <input type="password" id="gh-token" placeholder="הדביקי את הטוקן כאן" autocomplete="new-password" />
+            <button type="button" class="btn btn-soft btn-sm" id="toggle-token-btn" aria-label="הצג או הסתר טוקן">👁️</button>
+          </div>
+        </div>
+        <div class="row">
+          <button class="btn" id="gh-save-btn">שמור ל-GitHub</button>
+          <button class="btn btn-soft" id="gh-load-btn">טען מ-GitHub</button>
+        </div>
+        <p id="gh-save-hint" class="helper-text" style="display:none;"></p>
+      </div>
+    </section>
+
+    <section class="settings-card">
+      <h2>גיבוי ושחזור מקומי</h2>
+      <div class="row">
+        <button class="btn btn-soft" id="export-btn">ייצוא גיבוי (JSON)</button>
+        <label class="btn btn-soft" style="cursor:pointer;">
+          ייבוא גיבוי
+          <input type="file" id="import-input" accept=".json" style="display:none;" />
+        </label>
+        <button class="btn btn-danger" id="reset-btn">איפוס נתונים</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottom Navigation -->
+  <nav aria-label="ניווט ראשי">
+    <button class="nav-btn active" data-page="inventory" aria-current="page">
+      <span class="nav-icon" aria-hidden="true">📦</span>
+      <span>מלאי</span>
+    </button>
+    <button class="nav-btn" data-page="shopping">
+      <span class="nav-icon" aria-hidden="true">🛒</span>
+      <span>רשימת קניות</span>
+    </button>
+    <button class="nav-btn" data-page="settings">
+      <span class="nav-icon" aria-hidden="true">⚙️</span>
+      <span>הגדרות</span>
+    </button>
+  </nav>
+
+  <!-- Full Add/Edit Item Modal -->
+  <div id="item-modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modal-title">הוספת פריט חדש</h2>
+        <button type="button" class="btn btn-soft btn-sm" id="modal-close-x" aria-label="סגור חלון">×</button>
+      </div>
+      <div class="modal-body">
+        <div>
+          <label class="label" for="modal-name">שם הפריט</label>
+          <input type="text" id="modal-name" placeholder="למשל: חלב, מלפפון..." style="width:100%;" />
+        </div>
+        <div>
+          <label class="label" for="modal-cat">קטגוריה</label>
+          <select id="modal-cat" style="width:100%;"></select>
+        </div>
+        <div>
+          <label class="label" for="modal-store">חנות (כשחסר)</label>
+          <select id="modal-store" style="width:100%;">
+            <option value="סופר">סופר</option>
+            <option value="ירקן">ירקן</option>
+            <option value="סופר פארם">סופר פארם</option>
+          </select>
+        </div>
+        <div>
+          <label class="label" for="modal-stock-qty">כמות במלאי (השאירי ריק אם לא רלוונטי)</label>
+          <input type="number" id="modal-stock-qty" min="0" inputmode="numeric" placeholder="למשל: 2" style="width:100%;" />
+        </div>
+        <div id="dup-warning" class="helper-text" style="display:none; background:var(--warn-bg); color:var(--warn-text); border-color:#e6cb7a;">
+          <p id="dup-warning-text" style="margin:0 0 8px; font-weight:600;"></p>
+          <button type="button" class="btn btn-soft" id="dup-edit-existing-btn">ערוך את הפריט הקיים במקום</button>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <div class="row">
+          <button type="button" class="btn" id="modal-save-btn">שמור</button>
+          <button type="button" class="btn btn-soft" id="modal-save-add-btn">שמור והוסף עוד</button>
+        </div>
+        <div class="row">
+          <button type="button" class="btn btn-danger" id="modal-delete-btn" style="display:none;">מחק</button>
+          <button type="button" class="btn btn-soft" id="modal-cancel-btn">ביטול</button>
+        </div>
+      </div>
     </div>
-</div>
+  </div>
 
-<script>
-    const STATE_KEY = 'trip_planner_github_state_v2';
-    const GH_KEY = 'trip_planner_github_config_v2';
+  <!-- Generic Confirmation / Action Dialog -->
+  <div id="confirm-backdrop" class="modal-backdrop" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="modal modal-dialog">
+      <div class="modal-header">
+        <h2 id="confirm-title">אישור פעולה</h2>
+        <button type="button" class="btn btn-soft btn-sm" id="confirm-close-x" aria-label="סגור חלון אישור">×</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirm-message" style="margin:0; font-size:14.5px; line-height:1.5;"></p>
+        <div id="confirm-extra"></div>
+      </div>
+      <div class="modal-footer" id="confirm-buttons"></div>
+    </div>
+  </div>
 
-    const DEFAULT_STATE = {
-        trip: { title: 'הטיול המשפחתי שלנו', startDate: new Date().toISOString().slice(0, 10), days: 7 },
-        budget: 0,
-        rates: { EUR: 4.0, USD: 3.7, PLN: 0.92 },
-        selectedDay: 1,
-        selectedExpenseCategory: 'הכל',
-        attractions: [],
-        activities: [],
-        flights: [],
-        hotels: [],
-        expenses: [],
-        lists: { members: ['כללי'], packing: [], shopping: [] }
-    };
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <span id="toast-text"></span>
+    <button type="button" id="toast-action" class="toast-action" style="display:none;"></button>
+  </div>
 
-    let state = (() => {
-        try {
-            const raw = localStorage.getItem(STATE_KEY);
-            if (!raw) return structuredClone(DEFAULT_STATE);
-            const parsed = JSON.parse(raw);
-            return {
-                ...DEFAULT_STATE, ...parsed,
-                lists: { ...DEFAULT_STATE.lists, ...(parsed.lists || {}) },
-                attractions: parsed.attractions || [],
-                activities: parsed.activities || [],
-                flights: parsed.flights || [],
-                hotels: parsed.hotels || [],
-                expenses: parsed.expenses || []
-            };
-        } catch { return structuredClone(DEFAULT_STATE); }
-    })();
+  <script>
+    const STORAGE_KEY = 'marbi_inventory_v2';
+    const GH_KEY = 'marbi_gh_config';
+    const META_KEY = 'marbi_sync_meta';
+    const PREFS_KEY = 'marbi_ui_prefs';
+    const STORES = ['סופר', 'ירקן', 'סופר פארם'];
 
-    let ghConfig = (() => {
-        try {
-            const raw = localStorage.getItem(GH_KEY);
-            return raw ? JSON.parse(raw) : { owner: '', repo: '', branch: 'main', path: 'trip-data.json', token: '', autoSync: true };
-        } catch { return { owner: '', repo: '', branch: 'main', path: 'trip-data.json', token: '', autoSync: true }; }
-    })();
+    let state = loadState();
+    let syncMeta = loadMeta();
+    let uiPrefs = loadPrefs();
 
-    let undoStack = null;
-    let toastTimer = null;
-    let syncTimer = null;
+    let expandedCats = new Set();
+    let editingItemId = null;
+    let bulkMode = false;
+    let selectedIds = new Set();
+    let lastDeletedItem = null;
+    let duplicateMatchId = null;
 
-    const saveGhConfig = () => localStorage.setItem(GH_KEY, JSON.stringify(ghConfig));
-    const saveState = (skipSync = false) => {
-        localStorage.setItem(STATE_KEY, JSON.stringify(state));
-        if (!skipSync && ghConfig.autoSync && ghConfig.owner && ghConfig.repo && ghConfig.token) {
-            clearTimeout(syncTimer);
-            setSyncStatus('ממתין...', 'bg-amber-100 text-amber-800');
-            syncTimer = setTimeout(() => pushToGitHub(true), 1200);
-        }
-    };
-
-    const setSyncStatus = (text, cls = 'bg-slate-200 text-slate-700') => {
-        const el = document.getElementById('sync-status-pill');
-        if (!el) return;
-        el.textContent = text;
-        el.className = `inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full ${cls}`;
-    };
-
-    const showToast = (msg, undoFn = null) => {
-        const bar = document.getElementById('toast-bar');
-        const msgEl = document.getElementById('toast-msg');
-        const undoBtn = document.getElementById('toast-undo-btn');
-        msgEl.textContent = msg;
-        undoStack = undoFn;
-        undoBtn.classList.toggle('hidden', !undoFn);
-        bar.classList.remove('hidden'); bar.classList.add('flex');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => { bar.classList.add('hidden'); bar.classList.remove('flex'); undoStack = null; }, undoFn ? 5000 : 2800);
-    };
-
-    const formatMoneyILS = (v) => '₪' + Math.round(v || 0).toLocaleString('he-IL');
-    const toILS = (amount, currency) => {
-        const val = parseFloat(amount) || 0;
-        if (!currency || currency === 'ILS') return val;
-        return val * ((state.rates && parseFloat(state.rates[currency])) || 1);
-    };
-    const getDateForDay = (day) => {
-        const d = new Date(state.trip.startDate + 'T00:00:00');
-        d.setDate(d.getDate() + (day - 1));
-        return d;
-    };
-    const formatDateUniform = (d) => d.toLocaleDateString('he-IL', { day: '2-digit', month: '2-digit', year: 'numeric' });
-    const parseCoords = (str) => {
-        if (!str) return null;
-        const m = String(str).match(/(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)/);
-        return m ? { lat: parseFloat(m[1]), lng: parseFloat(m[2]) } : null;
-    };
-    const calcDistanceKm = (c1, c2) => {
-        const R = 6371, toRad = x => x * Math.PI / 180;
-        const dLat = toRad(c2.lat - c1.lat), dLon = toRad(c2.lng - c1.lng);
-        const a = Math.sin(dLat/2)**2 + Math.cos(toRad(c1.lat))*Math.cos(toRad(c2.lat))*Math.sin(dLon/2)**2;
-        return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-    };
-    const estimateTravelMinutes = (loc1, loc2) => {
-        const c1 = parseCoords(loc1), c2 = parseCoords(loc2);
-        if (!c1 || !c2) return null;
-        const km = calcDistanceKm(c1, c2);
-        if (km < 0.2) return 2;
-        return Math.max(5, Math.round((km * 1.25 / 55) * 60));
-    };
-    const parseMinutes = (str) => {
-        if (!str) return 0;
-        const s = String(str);
-        if (/חצי שעה/.test(s)) return 30;
-        if (/חצי יום/.test(s)) return 240;
-        if (/יום שלם/.test(s)) return 480;
-        if (/שעתיים/.test(s)) return 120;
-        let m = 0;
-        const hm = s.match(/(\d+(?:\.\d+)?)\s*שע/);
-        if (hm) m += Math.round(parseFloat(hm[1]) * 60);
-        else if (/שעה/.test(s)) m += 60;
-        const mm = s.match(/(\d+)\s*דק/);
-        if (mm) m += parseInt(mm[1], 10);
-        if (!m && /^\d+$/.test(s.trim())) m = parseInt(s.trim(), 10);
-        return m;
-    };
-    const formatMinutesHe = (mins) => {
-        if (!mins) return '0 דק׳';
-        const h = Math.floor(mins / 60), m = mins % 60;
-        if (h && m) return `${h} שע׳ ו-${m} דק׳`;
-        if (h) return h === 1 ? 'שעה' : (h === 2 ? 'שעתיים' : `${h} שעות`);
-        return `${m} דק׳`;
-    };
-    const calcEndTime = (startTime, durationStr) => {
-        if (!startTime) return '';
-        const mins = parseMinutes(durationStr);
-        if (!mins) return '';
-        const [h, m] = startTime.split(':').map(Number);
-        const total = h * 60 + m + mins;
-        return `${String(Math.floor(total / 60) % 24).padStart(2, '0')}:${String(total % 60).padStart(2, '0')}`;
-    };
-    const getDayActivities = (day) => state.activities.filter(a => a.day === day).sort((a, b) => (a.startTime || '').localeCompare(b.startTime || ''));
-
-    // --- GitHub Sync ---
-    async function ghRequest(url, options = {}) {
-        const res = await fetch(url, {
-            ...options,
-            cache: 'no-store',
-            headers: {
-                'Authorization': `token ${ghConfig.token}`,
-                'Accept': 'application/vnd.github.v3+json',
-                ...(options.headers || {})
+    function loadState() {
+      try {
+        let raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          for (let i = 0; i < localStorage.length; i++) {
+            const k = localStorage.key(i);
+            if (k && k !== GH_KEY && k !== META_KEY && k !== PREFS_KEY) {
+              const candidate = localStorage.getItem(k);
+              if (candidate && candidate.includes('"items"') && candidate.includes('"categories"')) {
+                raw = candidate;
+                localStorage.setItem(STORAGE_KEY, raw);
+                break;
+              }
             }
+          }
+        }
+        if (!raw) return { categories: [], items: [] };
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed.categories) || !Array.isArray(parsed.items)) {
+          return { categories: [], items: [] };
+        }
+        return parsed;
+      } catch {
+        return { categories: [], items: [] };
+      }
+    }
+
+    function loadMeta() {
+      try {
+        return JSON.parse(localStorage.getItem(META_KEY) || '{}');
+      } catch {
+        return {};
+      }
+    }
+
+    function saveMeta() {
+      localStorage.setItem(META_KEY, JSON.stringify(syncMeta));
+    }
+
+    function loadPrefs() {
+      try {
+        return JSON.parse(localStorage.getItem(PREFS_KEY) || '{}');
+      } catch {
+        return {};
+      }
+    }
+
+    function savePrefs() {
+      localStorage.setItem(PREFS_KEY, JSON.stringify(uiPrefs));
+    }
+
+    function saveState({ markDirty = true } = {}) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      if (markDirty) {
+        syncMeta.dirty = true;
+        saveMeta();
+      }
+      renderSyncStatus();
+    }
+
+    function hasInventoryData() {
+      return state.items.length > 0;
+    }
+
+    function formatDateTime(ts) {
+      if (!ts) return '';
+      const d = new Date(ts);
+      return d.toLocaleString('he-IL', {
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+    }
+
+    function renderSyncStatus() {
+      const pill = document.getElementById('sync-status-pill');
+      const dirtyLabel = document.getElementById('sync-dirty-label');
+      const totalBadge = document.getElementById('total-count-badge');
+      totalBadge.textContent = `${state.items.length} פריטים`;
+
+      if (syncMeta.lastSyncedAt) {
+        pill.textContent = `סונכרן לאחרונה ב־${formatDateTime(syncMeta.lastSyncedAt)}`;
+        pill.className = 'sync-pill ' + (syncMeta.dirty ? 'sync-dirty' : 'sync-ok');
+        dirtyLabel.textContent = syncMeta.dirty ? 'יש שינויים מקומיים שטרם נשמרו' : '';
+      } else {
+        pill.textContent = 'לא סונכרן';
+        pill.className = 'sync-pill sync-none';
+        dirtyLabel.textContent = syncMeta.dirty && hasInventoryData() ? 'יש שינויים מקומיים' : '';
+      }
+
+      updateGhSaveButtonState();
+    }
+
+    function updateGhSaveButtonState() {
+      const btn = document.getElementById('gh-save-btn');
+      const hint = document.getElementById('gh-save-hint');
+
+      if (!hasInventoryData()) {
+        btn.disabled = true;
+        hint.style.display = 'block';
+        hint.textContent = 'שמירה ל-GitHub חסומה כל עוד המלאי ריק, כדי למנוע דריסה של הגיבוי במאגר.';
+      } else if (!syncMeta.hasLoadedOnce && !syncMeta.lastSyncedAt) {
+        btn.disabled = true;
+        hint.style.display = 'block';
+        hint.textContent = 'לפני שמירה ראשונה ל-GitHub, יש לבצע "טען מ-GitHub" פעם אחת כדי לוודא שלא דורסים נתונים קיימים במאגר.';
+      } else {
+        btn.disabled = false;
+        hint.style.display = 'none';
+      }
+    }
+
+    function showToast(msg, { duration = 4000, actionLabel = null, onAction = null } = {}) {
+      const t = document.getElementById('toast');
+      const text = document.getElementById('toast-text');
+      const act = document.getElementById('toast-action');
+      text.textContent = msg;
+      if (actionLabel && typeof onAction === 'function') {
+        act.textContent = actionLabel;
+        act.style.display = 'inline-flex';
+        act.onclick = () => {
+          t.classList.remove('show');
+          onAction();
+        };
+      } else {
+        act.style.display = 'none';
+        act.onclick = null;
+      }
+      t.classList.add('show');
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.remove('show'), duration);
+    }
+
+    function openConfirm({ title, message, buttons, extraHtml = '' }) {
+      const bd = document.getElementById('confirm-backdrop');
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-message').textContent = message;
+      const extra = document.getElementById('confirm-extra');
+      extra.innerHTML = extraHtml;
+      const btns = document.getElementById('confirm-buttons');
+      btns.innerHTML = '';
+      buttons.forEach(b => {
+        const el = document.createElement('button');
+        el.type = 'button';
+        el.className = b.className || 'btn';
+        el.textContent = b.label;
+        el.addEventListener('click', () => {
+          if (b.close !== false) bd.classList.remove('open');
+          if (b.onClick) b.onClick(extra);
         });
-        return res;
+        btns.appendChild(el);
+      });
+      bd.classList.add('open');
     }
 
-    async function pullFromGitHub() {
-        if (!ghConfig.owner || !ghConfig.repo || !ghConfig.token) {
-            return showToast('נא למלא Owner, Repository ו-Token בהגדרות');
-        }
-        setSyncStatus('טוען...', 'bg-amber-100 text-amber-800');
-        try {
-            const url = `https://api.github.com/repos/${ghConfig.owner}/${ghConfig.repo}/contents/${ghConfig.path}?ref=${ghConfig.branch}&t=${Date.now()}`;
-            const res = await ghRequest(url);
-            if (!res.ok) throw new Error(`HTTP ${res.status}`);
-            const data = await res.json();
-            const binary = atob(data.content.replace(/\s/g, ''));
-            const bytes = Uint8Array.from(binary, c => c.charCodeAt(0));
-            const text = new TextDecoder().decode(bytes);
-            const parsed = JSON.parse(text);
-            state = { ...DEFAULT_STATE, ...(parsed.state || parsed), lists: { ...DEFAULT_STATE.lists, ...(parsed.lists || parsed.listsState || {}) } };
-            saveState(true); renderAll();
-            setSyncStatus('נשמר ' + new Date().toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' }), 'bg-emerald-100 text-emerald-800');
-            showToast('הנתונים נטענו מ-GitHub בהצלחה!');
-        } catch (err) {
-            setSyncStatus('שגיאת סנכרון', 'bg-rose-100 text-rose-800');
-            showToast(`שגיאה בטעינה מ-GitHub: ${err.message}`);
-        }
+    document.getElementById('confirm-close-x').addEventListener('click', () => {
+      document.getElementById('confirm-backdrop').classList.remove('open');
+    });
+
+    function sortHeb(arr, getter = x => x) {
+      return [...arr].sort((a, b) => String(getter(a)).localeCompare(String(getter(b)), 'he'));
     }
 
-    async function pushToGitHub(isAuto = false, retry = 0) {
-        if (!ghConfig.owner || !ghConfig.repo || !ghConfig.token) {
-            if (!isAuto) showToast('נא להגדיר חיבור GitHub קודם');
-            return;
-        }
-        setSyncStatus('שומר...', 'bg-amber-100 text-amber-800');
-        try {
-            const baseUrl = `https://api.github.com/repos/${ghConfig.owner}/${ghConfig.repo}/contents/${ghConfig.path}`;
-            let sha = null;
-            const getRes = await ghRequest(`${baseUrl}?ref=${ghConfig.branch}&t=${Date.now()}`);
-            if (getRes.ok) { const gd = await getRes.json(); sha = gd.sha; }
-            const payload = JSON.stringify({ state, listsState: state.lists }, null, 2);
-            const b64 = btoa(unescape(encodeURIComponent(payload)));
-            const putRes = await ghRequest(baseUrl, {
-                method: 'PUT',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ message: `Update trip data (${new Date().toISOString()})`, content: b64, branch: ghConfig.branch, ...(sha ? { sha } : {}) })
-            });
-            if (putRes.status === 409 && retry < 2) {
-                await new Promise(r => setTimeout(r, 700));
-                return pushToGitHub(isAuto, retry + 1);
-            }
-            if (!putRes.ok) throw new Error(`HTTP ${putRes.status}`);
-            const tStr = new Date().toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' });
-            setSyncStatus(`נשמר ${tStr}`, 'bg-emerald-100 text-emerald-800');
-            if (!isAuto) showToast('הגיבוי נשמר ב-GitHub!');
-        } catch (err) {
-            setSyncStatus('שגיאת שמירה', 'bg-rose-100 text-rose-800');
-            if (!isAuto) showToast(`שגיאה בגיבוי: ${err.message}`);
-        }
+    function escapeHtml(str) {
+      return String(str ?? '').replace(/[&<>"']/g, s => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[s]));
     }
 
-    // --- Render Functions ---
-    function updateHeaderAndCountdown() {
-        document.getElementById('trip-title-display').textContent = state.trip.title;
-        const start = getDateForDay(1), end = getDateForDay(state.trip.days);
-        document.querySelector('#trip-dates-display span').textContent = `${formatDateUniform(start)} - ${formatDateUniform(end)} (${state.trip.days} ימים)`;
-        const diff = start.getTime() - Date.now();
-        const badge = document.getElementById('countdown-status-badge');
-        if (diff <= 0) {
-            ['cd-days', 'cd-hours', 'cd-minutes'].forEach(id => document.getElementById(id).textContent = '00');
-            badge.textContent = 'הטיול יצא לדרך!';
-        } else {
-            document.getElementById('cd-days').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
-            document.getElementById('cd-hours').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
-            document.getElementById('cd-minutes').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
-            badge.textContent = 'ממתינים להמראה';
-        }
+    function normalizeName(str) {
+      return String(str || '')
+        .toLowerCase()
+        .replace(/[\s"'׳״\-_.,!?]/g, '');
     }
 
-    function renderHome() {
-        updateHeaderAndCountdown();
-        document.getElementById('summary-days').textContent = `${state.trip.days} ימים`;
-        document.getElementById('summary-attractions').textContent = `${state.attractions.length}`;
-        document.getElementById('summary-travel').textContent = `${state.flights.length} טיסות • ${state.hotels.length} מלונות`;
-        document.getElementById('summary-budget').textContent = formatMoneyILS(state.budget);
-        const totalExp = state.expenses.reduce((s, e) => s + toILS(e.amount, e.currency), 0);
-        const bPct = state.budget > 0 ? Math.min(100, Math.round((totalExp / state.budget) * 100)) : 0;
-        document.getElementById('home-budget-pct').textContent = `${bPct}%`;
-        const openP = (state.lists.packing || []).filter(i => !i.checked).length;
-        const openS = (state.lists.shopping || []).filter(i => !i.checked).length;
-        document.getElementById('home-open-tasks').textContent = `${openP} ציוד • ${openS} קניות`;
-
-        const dayActs = getDayActivities(state.selectedDay);
-        document.getElementById('home-agenda-subtitle').textContent = `יום ${state.selectedDay} • ${formatDateUniform(getDateForDay(state.selectedDay))}`;
-        const nextUp = document.getElementById('next-up-container');
-        const listEl = document.getElementById('upcoming-agenda-list');
-        if (!dayActs.length) {
-            nextUp.innerHTML = `<div class="dark-subcard p-3 text-center text-xs text-slate-500">אין פעילויות מתוכננות ליום זה</div>`;
-            listEl.innerHTML = ''; return;
-        }
-        const first = dayActs[0];
-        nextUp.innerHTML = `<div class="next-up-card rounded-2xl p-3.5 space-y-1.5">
-            <div class="flex items-center justify-between"><span class="text-[10px] font-bold text-turquoise-deep bg-turquoise-light px-2 py-0.5 rounded-full">הפעילות הבאה</span><span class="text-xs font-extrabold text-slate-900" dir="ltr">${first.startTime || '--:--'}</span></div>
-            <div class="text-sm font-extrabold text-slate-900">${first.title}</div>
-            ${first.duration ? `<div class="text-[11px] text-slate-600">משך: ${first.duration}</div>` : ''}
-        </div>`;
-        listEl.innerHTML = dayActs.slice(1).map(a => `<div class="dark-subcard p-3 flex items-center justify-between text-xs"><span class="font-bold text-slate-900">${a.title}</span><span class="text-turquoise-deep font-bold" dir="ltr">${a.startTime || '--:--'}</span></div>`).join('');
+    function findDuplicateItem(name, excludeId = null) {
+      const target = normalizeName(name);
+      if (!target) return null;
+      return state.items.find(it => {
+        if (excludeId && it.id === excludeId) return false;
+        const n = normalizeName(it.name);
+        if (!n) return false;
+        if (n === target) return true;
+        if (n.length >= 3 && target.length >= 3 && (n.includes(target) || target.includes(n))) return true;
+        return false;
+      }) || null;
     }
 
-    function renderSchedule() {
-        const strip = document.getElementById('day-selector-strip');
-        strip.innerHTML = '';
-        for (let d = 1; d <= state.trip.days; d++) {
-            const active = d === state.selectedDay;
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = `shrink-0 px-3.5 py-2 rounded-2xl text-xs font-bold border min-h-[40px] transition ${active ? 'bg-turquoise-deep text-white border-turquoise-deep' : 'bg-white text-slate-700 border-turquoise-soft'}`;
-            btn.textContent = `יום ${d} • ${formatDateUniform(getDateForDay(d)).slice(0, 5)}`;
-            btn.onclick = () => { state.selectedDay = d; saveState(true); renderAll(); };
-            strip.appendChild(btn);
-        }
-        const dayActs = getDayActivities(state.selectedDay);
-        const dayCost = dayActs.reduce((s, a) => s + toILS(a.cost, a.currency), 0);
-        let travelMins = 0;
-        dayActs.forEach((a, idx) => {
-            if (a.travelTime) travelMins += parseMinutes(a.travelTime);
-            else if (idx > 0) {
-                const est = estimateTravelMinutes(dayActs[idx - 1].location, a.location);
-                if (est) travelMins += est;
-            }
+    // Initialize expanded cats on first render
+    if (state.categories.length > 0 && expandedCats.size === 0) {
+      state.categories.forEach(c => expandedCats.add(c));
+    }
+
+    // Navigation
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.page;
+        document.querySelectorAll('.nav-btn').forEach(b => {
+          b.classList.remove('active');
+          b.removeAttribute('aria-current');
         });
-        document.getElementById('schedule-day-title').textContent = `יום ${state.selectedDay} לטיול`;
-        document.getElementById('schedule-day-date').textContent = formatDateUniform(getDateForDay(state.selectedDay));
-        document.getElementById('schedule-day-cost').textContent = formatMoneyILS(dayCost);
-        document.getElementById('summary-card-day-label').textContent = `יום ${state.selectedDay}`;
-        document.getElementById('summary-card-cost').textContent = formatMoneyILS(dayCost);
-        document.getElementById('summary-card-travel').textContent = formatMinutesHe(travelMins);
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        btn.setAttribute('aria-current', 'page');
+        document.getElementById(`page-${target}`).classList.add('active');
+        renderAll();
+      });
+    });
 
-        const tl = document.getElementById('schedule-timeline-container');
-        if (!dayActs.length) {
-            tl.innerHTML = `<div class="dark-card p-5 text-center text-xs text-slate-500">אין פעילויות ליום ${state.selectedDay}.</div>`;
-            return;
-        }
-        tl.innerHTML = dayActs.map((a, idx) => {
-            const endTime = calcEndTime(a.startTime, a.duration);
-            const prev = idx > 0 ? dayActs[idx - 1] : null;
-            const prevEnd = prev ? calcEndTime(prev.startTime, prev.duration) : '';
-            const overlap = prevEnd && a.startTime && a.startTime < prevEnd;
-            const autoTravel = prev ? estimateTravelMinutes(prev.location, a.location) : null;
-            const routeUrl = (prev?.location && a.location) ? `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(prev.location)}&destination=${encodeURIComponent(a.location)}` : (a.location ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(a.location)}` : null);
-            return `
-                ${(autoTravel || a.travelTime) ? `<div class="flex items-center justify-center gap-2 text-[11px] text-turquoise-darker font-bold"><span>🚗 נסיעה משוערת: ${a.travelTime || formatMinutesHe(autoTravel)}</span>${routeUrl ? `<a href="${routeUrl}" target="_blank" class="underline">מפה</a>` : ''}</div>` : ''}
-                <div class="dark-card p-3.5 space-y-2 ${overlap ? 'border-2 border-amber-400' : ''}">
-                    <div class="flex items-start justify-between gap-2">
-                        <div>
-                            <div class="text-sm font-extrabold text-turquoise-deep" dir="ltr">${a.startTime || '--:--'}${endTime ? ' - ' + endTime : ''}</div>
-                            ${overlap ? `<div class="text-[10px] font-bold text-amber-700">⚠️ חפיפת זמנים עם הפעילות הקודמת</div>` : ''}
-                        </div>
-                        <div class="edit-only flex items-center gap-1">
-                            <button type="button" aria-label="ערוך" onclick="openEditActivity('${a.id}')" class="p-2 rounded-lg bg-slate-100 text-slate-600"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
-                            <button type="button" aria-label="מחק" onclick="deleteActivity('${a.id}')" class="p-2 rounded-lg bg-rose-50 text-rose-600"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
-                        </div>
-                    </div>
-                    <div class="text-sm font-bold text-slate-900">${a.title}</div>
-                    ${a.duration ? `<div class="text-[11px] text-slate-500">משך: ${a.duration}</div>` : ''}
-                    ${a.notes ? `<div class="text-xs text-slate-600">${a.notes}</div>` : ''}
-                    <div class="flex items-center justify-between pt-1">
-                        ${routeUrl ? `<a href="${routeUrl}" target="_blank" class="text-xs font-bold text-turquoise-deep hover:underline flex items-center gap-1"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i><span>פתח במפה</span></a>` : '<span></span>'}
-                        ${a.cost > 0 ? `<span class="text-xs font-bold text-emerald-700">${formatMoneyILS(toILS(a.cost, a.currency))}</span>` : ''}
-                    </div>
-                </div>`;
-        }).join('');
+    // Render Inventory (Single-column Accordion)
+    function renderInventory() {
+      const container = document.getElementById('inventory-container');
+      const query = document.getElementById('search-input').value.trim().toLowerCase();
+      const bulkBar = document.getElementById('bulk-bar');
+      const bulkCount = document.getElementById('bulk-count');
+      const bulkSelect = document.getElementById('bulk-target-cat');
+
+      bulkBar.classList.toggle('open', bulkMode);
+      bulkCount.textContent = `נבחרו ${selectedIds.size} פריטים`;
+      bulkSelect.innerHTML = state.categories
+        .map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`)
+        .join('');
+
+      if (!state.items.length) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <p>המלאי ריק — טען מ-GitHub בהגדרות או הוסף פריט ראשון</p>
+            <div class="row" style="justify-content:center;">
+              <button type="button" class="btn" id="empty-add-btn">+ הוסף פריט ראשון</button>
+              <button type="button" class="btn btn-soft" id="empty-go-settings-btn">עבור להגדרות</button>
+            </div>
+          </div>
+        `;
+        document.getElementById('empty-add-btn').onclick = () => openItemModal(null);
+        document.getElementById('empty-go-settings-btn').onclick = () => {
+          document.querySelector('.nav-btn[data-page="settings"]').click();
+        };
+        return;
+      }
+
+      let html = '<div class="accordion-list">';
+      let visibleCats = 0;
+
+      state.categories.forEach(cat => {
+        const items = sortHeb(
+          state.items.filter(it => it.category === cat && (!query || it.name.toLowerCase().includes(query))),
+          it => it.name
+        );
+
+        // Hide empty categories during search
+        if (query && items.length === 0) return;
+        visibleCats++;
+
+        const isOpen = query ? true : expandedCats.has(cat);
+        const rowsHtml = items.length
+          ? items.map(it => {
+              const hasQty = it.inStock && it.stockQty !== undefined && it.stockQty !== null && String(it.stockQty).trim() !== '';
+              const checked = selectedIds.has(it.id) ? 'checked' : '';
+              return `
+                <div class="item-row">
+                  ${bulkMode ? `<input type="checkbox" class="item-select-cb" data-action="select-item" data-id="${escapeHtml(it.id)}" ${checked} aria-label="בחר ${escapeHtml(it.name)}" />` : ''}
+                  <button type="button" class="item-main-btn" data-action="edit-item" data-id="${escapeHtml(it.id)}" aria-label="ערוך ${escapeHtml(it.name)}${hasQty ? ', כמות ' + escapeHtml(String(it.stockQty).trim()) : ''}${!it.inStock ? ', ברשימת הקניות' : ''}">
+                    <span class="item-name">${escapeHtml(it.name)}</span>
+                    ${hasQty ? `<span class="qty-badge">${escapeHtml(String(it.stockQty).trim())}</span>` : ''}
+                  </button>
+                  <button type="button" class="list-btn ${it.inStock ? 'list-btn-add' : 'list-btn-in'}" data-action="toggle-list" data-id="${escapeHtml(it.id)}" aria-label="${it.inStock ? 'הוסף לרשימה את ' : 'הסר מהרשימה את '}${escapeHtml(it.name)}">
+                    ${it.inStock ? 'הוסף לרשימה' : 'ברשימה'}
+                  </button>
+                </div>
+              `;
+            }).join('')
+          : `<div class="empty-note">אין פריטים בקטגוריה זו</div>`;
+
+        html += `
+          <section class="cat-section ${isOpen ? 'open' : ''}">
+            <button type="button" class="cat-header-btn" data-action="toggle-cat" data-cat="${escapeHtml(cat)}" aria-expanded="${isOpen ? 'true' : 'false'}">
+              <span>${escapeHtml(cat)}</span>
+              <span class="cat-header-meta">
+                <span>${items.length}</span>
+                <span aria-hidden="true">${isOpen ? '▲' : '▼'}</span>
+              </span>
+            </button>
+            <div class="cat-body">${rowsHtml}</div>
+          </section>
+        `;
+      });
+
+      html += '</div>';
+
+      if (query && visibleCats === 0) {
+        container.innerHTML = `<div class="empty-state"><p>לא נמצאו פריטים עבור "${escapeHtml(query)}"</p></div>`;
+      } else {
+        container.innerHTML = html;
+      }
+
+      updateToggleAllBtnText();
     }
 
-    function renderAttractions() {
-        const q = (document.getElementById('attr-filter-search').value || '').trim().toLowerCase();
-        const typeQ = (document.getElementById('attr-filter-type').value || '').trim();
-        const ageQ = (document.getElementById('attr-filter-age').value || '').trim().toLowerCase();
-        const hoursQ = (document.getElementById('attr-filter-hours').value || '').trim().toLowerCase();
-        const statusQ = (document.getElementById('attr-filter-status').value || '').trim();
-        const areaQ = (document.getElementById('attr-filter-area').value || '').trim().toLowerCase();
-        const maxPrice = parseFloat(document.getElementById('attr-filter-max-price').value);
-
-        const filtered = state.attractions.filter(a => {
-            const hay = `${a.title} ${a.address} ${a.details} ${a.hours} ${a.ages} ${a.type || ''} ${a.area || ''}`.toLowerCase();
-            if (q && !hay.includes(q)) return false;
-            if (typeQ && (a.type || 'אחר') !== typeQ) return false;
-            if (statusQ && (a.status || 'מתוכנן') !== statusQ) return false;
-            if (areaQ && !(a.area || '').toLowerCase().includes(areaQ)) return false;
-            if (ageQ && !(a.ages || '').toLowerCase().includes(ageQ)) return false;
-            if (hoursQ && !(a.hours || '').toLowerCase().includes(hoursQ)) return false;
-            if (!isNaN(maxPrice)) {
-                if (a.price === null || a.price === undefined || a.price === '') return false;
-                if (parseFloat(a.price) > maxPrice) return false;
-            }
-            return true;
-        });
-
-        document.getElementById('attr-count-label').textContent = `${filtered.length} מתוך ${state.attractions.length} אטרקציות`;
-        const el = document.getElementById('attractions-list');
-        if (!filtered.length) {
-            el.innerHTML = `<div class="dark-card p-5 text-center text-xs text-slate-500">לא נמצאו אטרקציות תואמות.</div>`;
-            return;
-        }
-        el.innerHTML = filtered.map(a => {
-            const priceText = (a.price === null || a.price === undefined || a.price === '') ? 'לא ידוע' : (parseFloat(a.price) === 0 ? 'חינם' : `${a.price} ${a.currency || 'ILS'}`);
-            return `<div class="dark-card p-4 space-y-2">
-                <div class="flex items-start justify-between gap-2">
-                    <h3 class="text-sm font-extrabold text-slate-900">${a.title}</h3>
-                    <div class="edit-only flex items-center gap-1 shrink-0">
-                        <button type="button" aria-label="ערוך" onclick="openEditAttraction('${a.id}')" class="p-1.5 rounded-lg bg-slate-100 text-slate-600"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
-                        <button type="button" aria-label="מחק" onclick="deleteAttraction('${a.id}')" class="p-1.5 rounded-lg bg-rose-50 text-rose-600"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
-                    </div>
-                </div>
-                <div class="flex flex-wrap gap-1.5">
-                    ${a.type ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-turquoise-light text-turquoise-darker">${a.type}</span>` : ''}
-                    ${a.status ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">${a.status}</span>` : ''}
-                    ${a.area ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700">${a.area}</span>` : ''}
-                    ${a.duration ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-800">משך: ${a.duration}</span>` : ''}
-                </div>
-                <div class="text-xs text-slate-600 space-y-1">
-                    <div><strong>מחיר:</strong> ${priceText} ${a.ages ? `• <strong>גיל:</strong> ${a.ages}` : ''}</div>
-                    ${a.hours ? `<div><strong>שעות:</strong> <span dir="ltr">${a.hours}</span></div>` : ''}
-                    ${a.details ? `<div class="text-slate-500">${a.details}</div>` : ''}
-                </div>
-                <div class="flex items-center justify-between gap-2 pt-1">
-                    ${a.link ? `<a href="${a.link}" target="_blank" class="text-xs font-bold text-turquoise-deep underline">אתר / כרטיסים</a>` : '<span></span>'}
-                    <button type="button" onclick="addAttractionToSchedule('${a.id}')" class="edit-only text-xs font-bold bg-turquoise-deep text-white px-3 py-1.5 rounded-xl min-h-[36px]">הוסף ללו״ז</button>
-                </div>
-            </div>`;
-        }).join('');
+    function updateToggleAllBtnText() {
+      const btn = document.getElementById('toggle-all-btn');
+      const allOpen = state.categories.length > 0 && state.categories.every(c => expandedCats.has(c));
+      btn.textContent = allOpen ? 'כווץ הכל' : 'הרחב הכל';
     }
 
-    function renderTravel() {
-        document.getElementById('flights-list').innerHTML = state.flights.length ? state.flights.map(f => `
-            <div class="dark-card p-4 space-y-2">
-                <div class="flex items-center justify-between">
-                    <span class="text-xs font-bold text-turquoise-deep">${f.airline} • <span dir="ltr">${f.flightNumber}</span></span>
-                    <div class="edit-only flex gap-1">
-                        <button type="button" aria-label="ערוך" onclick="openEditFlight('${f.id}')" class="p-1.5 rounded-lg bg-slate-100 text-slate-600"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
-                        <button type="button" aria-label="מחק" onclick="deleteFlight('${f.id}')" class="p-1.5 rounded-lg bg-rose-50 text-rose-600"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
-                    </div>
-                </div>
-                <div class="flex items-center justify-between text-center py-1">
-                    <div class="text-base font-extrabold text-slate-900">${f.from}</div>
-                    <i data-lucide="plane" class="w-4 h-4 text-turquoise-deep mx-2"></i>
-                    <div class="text-base font-extrabold text-slate-900">${f.to}</div>
-                </div>
-                <div class="text-xs text-slate-600 flex flex-wrap gap-2 justify-between border-t border-slate-100 pt-2">
-                    <span dir="ltr">${f.date || ''} • ${f.time || ''}${f.landing ? ' → ' + f.landing : ''}</span>
-                    ${f.pnr ? `<span class="font-mono font-bold text-turquoise-darker" dir="ltr">PNR: ${f.pnr}</span>` : ''}
-                </div>
-                ${(f.terminal || f.seats) ? `<div class="text-[11px] text-slate-500">${f.terminal ? `טרמינל: ${f.terminal} ` : ''}${f.seats ? `• מושבים: ${f.seats}` : ''}</div>` : ''}
-            </div>`).join('') : `<div class="dark-card p-4 text-center text-xs text-slate-500">לא נוספו טיסות</div>`;
+    // Render Shopping
+    function renderShopping() {
+      const container = document.getElementById('shopping-container');
+      container.innerHTML = STORES.map(store => {
+        const items = sortHeb(
+          state.items.filter(it => !it.inStock && it.store === store),
+          it => it.name
+        );
 
-        document.getElementById('hotels-list').innerHTML = state.hotels.length ? state.hotels.map(h => {
-            const inSchedule = state.activities.some(a => a.hotelId === h.id);
-            return `<div class="dark-card p-4 space-y-2">
-                <div class="flex items-start justify-between gap-2">
-                    <h3 class="text-sm font-extrabold text-slate-900">${h.name}</h3>
-                    <div class="edit-only flex gap-1 shrink-0">
-                        <button type="button" aria-label="ערוך" onclick="openEditHotel('${h.id}')" class="p-1.5 rounded-lg bg-slate-100 text-slate-600"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
-                        <button type="button" aria-label="מחק" onclick="deleteHotel('${h.id}')" class="p-1.5 rounded-lg bg-rose-50 text-rose-600"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
-                    </div>
+        const rowsHtml = items.length
+          ? items.map(it => {
+              const qtyOptions = Array.from({ length: 20 }, (_, i) => i + 1)
+                .map(n => `<option value="${n}" ${Number(it.qty || 1) === n ? 'selected' : ''}>${n}</option>`)
+                .join('');
+              return `
+                <div class="shop-row">
+                  <div class="shop-left">
+                    <button type="button" class="check-circle" data-action="restock" data-id="${escapeHtml(it.id)}" aria-label="סמן ש${escapeHtml(it.name)} חזר למלאי"></button>
+                    <span class="item-name">${escapeHtml(it.name)}</span>
+                  </div>
+                  <select class="qty-select" data-action="qty" data-id="${escapeHtml(it.id)}" aria-label="כמות לקנייה עבור ${escapeHtml(it.name)}">
+                    ${qtyOptions}
+                  </select>
                 </div>
-                ${h.address ? `<div class="text-xs text-slate-600">${h.address}</div>` : ''}
-                <div class="text-xs font-bold text-turquoise-deep" dir="ltr">${h.checkIn || ''} → ${h.checkOut || ''}</div>
-                <div class="flex flex-wrap gap-2 text-[11px] text-slate-500">
-                    ${h.phone ? `<a href="tel:${h.phone}" class="text-turquoise-darker underline" dir="ltr">${h.phone}</a>` : ''}
-                    ${h.confirm ? `<span dir="ltr">אישור: ${h.confirm}</span>` : ''}
-                    ${h.cancelDate ? `<span class="text-amber-700 font-bold" dir="ltr">ביטול חינם עד: ${h.cancelDate}</span>` : ''}
-                </div>
-                <div class="pt-1">
-                    ${inSchedule ? `<span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-lg">✓ כבר בלו״ז</span>` : `<button type="button" onclick="addHotelToSchedule('${h.id}')" class="edit-only text-xs font-bold bg-turquoise-light text-turquoise-darker px-3 py-1.5 rounded-xl min-h-[36px]">הוסף צ׳ק־אין/אאוט ללו״ז</button>`}
-                </div>
-            </div>`;
-        }).join('') : `<div class="dark-card p-4 text-center text-xs text-slate-500">לא נוספו מלונות</div>`;
+              `;
+            }).join('')
+          : `<div class="empty-note">אין פריטים חסרים</div>`;
+
+        return `
+          <section class="shop-card">
+            <div class="shop-header">
+              <span class="shop-title">${escapeHtml(store)} (${items.length})</span>
+              <button type="button" class="btn btn-soft" data-action="copy" data-store="${escapeHtml(store)}">העתק רשימה</button>
+            </div>
+            <div>${rowsHtml}</div>
+          </section>
+        `;
+      }).join('');
     }
 
-    function renderExpenses() {
-        const paid = state.expenses.filter(e => (e.status || 'שולם') === 'שולם').reduce((s, e) => s + toILS(e.amount, e.currency), 0);
-        const pending = state.expenses.filter(e => (e.status || 'שולם') !== 'שולם').reduce((s, e) => s + toILS(e.amount, e.currency), 0);
-        const all = paid + pending;
-        const pct = state.budget > 0 ? Math.min(100, Math.round((all / state.budget) * 100)) : 0;
+    // Render Settings Categories Management
+    function renderSettings() {
+      const list = document.getElementById('cats-manage-list');
+      if (!state.categories.length) {
+        list.innerHTML = '<div class="empty-note">אין קטגוריות עדיין</div>';
+        return;
+      }
 
-        document.getElementById('exp-total-budget').textContent = formatMoneyILS(state.budget);
-        document.getElementById('exp-total-paid').textContent = formatMoneyILS(paid);
-        document.getElementById('exp-total-pending').textContent = formatMoneyILS(pending);
-        document.getElementById('exp-total-all').textContent = formatMoneyILS(all);
-        document.getElementById('exp-remaining').textContent = formatMoneyILS(state.budget - all);
-        document.getElementById('exp-progress-percent').textContent = `${pct}%`;
-        document.getElementById('exp-progress-bar').style.width = `${pct}%`;
-        document.getElementById('exp-rates-badge').textContent = `1€ = ₪${state.rates.EUR} • 1$ = ₪${state.rates.USD} • 1zł = ₪${state.rates.PLN}`;
-        document.getElementById('exp-cat-count').textContent = `${state.expenses.length} הוצאות`;
-
-        const byCat = {};
-        state.expenses.forEach(e => { byCat[e.category || 'אחר'] = (byCat[e.category || 'אחר'] || 0) + toILS(e.amount, e.currency); });
-        document.getElementById('expense-category-summary').innerHTML = Object.entries(byCat).map(([c, v]) => `<div class="flex justify-between text-xs"><span class="text-slate-600">${c}</span><strong class="text-slate-900">${formatMoneyILS(v)}</strong></div>`).join('') || '<div class="text-xs text-slate-400">אין הוצאות</div>';
-
-        const cats = ['הכל', ...new Set(state.expenses.map(e => e.category || 'אחר'))];
-        document.getElementById('expense-filter-strip').innerHTML = cats.map(c => `<button type="button" onclick="state.selectedExpenseCategory='${c}';renderExpenses();" class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold border ${state.selectedExpenseCategory === c ? 'bg-turquoise-deep text-white border-turquoise-deep' : 'bg-white text-slate-700 border-turquoise-soft'}">${c}</button>`).join('');
-
-        const filtered = state.selectedExpenseCategory === 'הכל' ? state.expenses : state.expenses.filter(e => (e.category || 'אחר') === state.selectedExpenseCategory);
-        document.getElementById('expenses-list').innerHTML = filtered.map(e => `
-            <div class="dark-card p-3.5 flex items-center justify-between gap-2">
-                <div class="min-w-0">
-                    <div class="text-sm font-bold text-slate-900">${e.title}</div>
-                    <div class="text-[11px] text-slate-500">${e.category || 'אחר'} • <span class="font-bold">${e.status || 'שולם'}</span> ${e.date ? `• <span dir="ltr">${e.date}</span>` : ''}</div>
-                </div>
-                <div class="flex items-center gap-2 shrink-0">
-                    <div class="text-left">
-                        <div class="text-sm font-extrabold text-turquoise-deep">${formatMoneyILS(toILS(e.amount, e.currency))}</div>
-                        ${e.currency !== 'ILS' ? `<div class="text-[10px] text-slate-400" dir="ltr">${e.amount} ${e.currency}</div>` : ''}
-                    </div>
-                    <div class="edit-only flex gap-1">
-                        <button type="button" aria-label="ערוך" onclick="openEditExpense('${e.id}')" class="p-1.5 rounded-lg bg-slate-100 text-slate-600"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
-                        <button type="button" aria-label="מחק" onclick="deleteExpense('${e.id}')" class="p-1.5 rounded-lg bg-rose-50 text-rose-600"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
-                    </div>
-                </div>
-            </div>`).join('') || '<div class="dark-card p-4 text-center text-xs text-slate-500">אין הוצאות בקטגוריה זו</div>';
-    }
-
-    function renderLists() {
-        const members = state.lists.members || ['כללי'];
-        const select = document.getElementById('packing-member-select');
-        const cur = select.value;
-        select.innerHTML = members.map(m => `<option value="${m}">${m}</option>`).join('');
-        if (members.includes(cur)) select.value = cur;
-
-        const pDone = state.lists.packing.filter(i => i.checked).length;
-        document.getElementById('packing-summary-text').textContent = `${pDone}/${state.lists.packing.length} פריטים נארזו`;
-        document.getElementById('packing-groups-container').innerHTML = members.map(m => {
-            const items = state.lists.packing.filter(i => i.member === m);
-            if (!items.length) return '';
-            return `<div class="dark-subcard p-3 space-y-2">
-                <div class="text-xs font-bold text-turquoise-darker border-b border-slate-200 pb-1">${m} (${items.length})</div>
-                ${items.map(i => {
-                    const bag = i.bag || 'מזוודה';
-                    return `<div class="flex items-center justify-between gap-2 text-xs">
-                        <label class="flex items-center gap-2 min-w-0">
-                            <input type="checkbox" ${i.checked ? 'checked' : ''} onchange="togglePacking('${i.id}')">
-                            <span class="${i.checked ? 'line-through text-slate-400' : 'text-slate-900'}">${i.text}</span>
-                        </label>
-                        <div class="flex items-center gap-1.5 shrink-0">
-                            <button type="button" aria-label="החלף בין מזוודה לתיק גב" onclick="togglePackingBag('${i.id}')" class="px-2 py-0.5 rounded-md text-[10px] font-bold border ${bag === 'תיק גב' ? 'bg-amber-100 text-amber-800 border-amber-300' : 'bg-sky-100 text-sky-800 border-sky-300'}">${bag}</button>
-                            <button type="button" aria-label="מחק" onclick="deletePacking('${i.id}')" class="edit-only text-slate-400 hover:text-rose-600 p-1">✕</button>
-                        </div>
-                    </div>`;
-                }).join('')}
-            </div>`;
-        }).join('') || '<div class="text-xs text-slate-400 text-center">אין פריטי ציוד עדיין</div>';
-
-        const sDone = state.lists.shopping.filter(i => i.checked).length;
-        document.getElementById('shopping-summary-text').textContent = `${sDone}/${state.lists.shopping.length} פריטים נקנו`;
-        document.getElementById('shopping-items-container').innerHTML = state.lists.shopping.map(i => `
-            <div class="dark-subcard px-3 py-2 flex items-center justify-between text-xs">
-                <label class="flex items-center gap-2">
-                    <input type="checkbox" ${i.checked ? 'checked' : ''} onchange="toggleShopping('${i.id}')">
-                    <span class="${i.checked ? 'line-through text-slate-400' : 'text-slate-900'}">${i.text}</span>
-                </label>
-                <button type="button" aria-label="מחק" onclick="deleteShopping('${i.id}')" class="edit-only text-slate-400 hover:text-rose-600 p-1">✕</button>
-            </div>`).join('') || '<div class="text-xs text-slate-400 text-center">אין פריטי קניות עדיין</div>';
+      list.innerHTML = state.categories.map((cat, idx) => {
+        const count = state.items.filter(it => it.category === cat).length;
+        return `
+          <div class="cat-manage-row">
+            <span class="cat-manage-name">${escapeHtml(cat)} <small style="color:var(--muted);">(${count})</small></span>
+            <button type="button" class="btn btn-soft btn-sm" data-action="cat-up" data-idx="${idx}" ${idx === 0 ? 'disabled' : ''} aria-label="העלה את הקטגוריה ${escapeHtml(cat)} למעלה">↑</button>
+            <button type="button" class="btn btn-soft btn-sm" data-action="cat-down" data-idx="${idx}" ${idx === state.categories.length - 1 ? 'disabled' : ''} aria-label="הורד את הקטגוריה ${escapeHtml(cat)} למטה">↓</button>
+            <button type="button" class="btn btn-soft btn-sm" data-action="cat-rename" data-cat="${escapeHtml(cat)}" aria-label="שנה שם לקטגוריה ${escapeHtml(cat)}">✏️</button>
+            <button type="button" class="btn btn-danger btn-sm" data-action="cat-delete" data-cat="${escapeHtml(cat)}" aria-label="מחק את הקטגוריה ${escapeHtml(cat)}">×</button>
+          </div>
+        `;
+      }).join('');
     }
 
     function renderAll() {
-        renderHome(); renderSchedule(); renderAttractions(); renderTravel(); renderExpenses(); renderLists();
-        if (window.lucide) lucide.createIcons();
+      renderSyncStatus();
+      renderInventory();
+      renderShopping();
+      renderSettings();
     }
 
-    // --- Actions ---
-    const showModal = (id) => { const m = document.getElementById(id); m.classList.remove('hidden'); m.classList.add('flex'); };
-    const hideModal = (id) => { const m = document.getElementById(id); m.classList.add('hidden'); m.classList.remove('flex'); };
-    const populateDaySelect = () => {
-        const s = document.getElementById('act-day');
-        s.innerHTML = '';
-        for (let d = 1; d <= state.trip.days; d++) s.innerHTML += `<option value="${d}">יום ${d} • ${formatDateUniform(getDateForDay(d))}</option>`;
-    };
+    // Inventory interactions
+    document.getElementById('search-input').addEventListener('input', renderInventory);
 
-    window.openEditActivity = (id) => {
-        const a = state.activities.find(x => x.id === id); if (!a) return;
-        populateDaySelect();
-        document.getElementById('act-id').value = a.id;
-        document.getElementById('act-day').value = a.day;
-        document.getElementById('act-start').value = a.startTime || '';
-        document.getElementById('act-title').value = a.title || '';
-        document.getElementById('act-duration').value = a.duration || '';
-        document.getElementById('act-travel-time').value = a.travelTime || '';
-        document.getElementById('act-location').value = a.location || '';
-        document.getElementById('act-cost').value = a.cost || '';
-        document.getElementById('act-currency').value = a.currency || 'ILS';
-        document.getElementById('act-notes').value = a.notes || '';
-        document.getElementById('activity-modal-title').textContent = 'עריכת פעילות';
-        showModal('activity-modal');
-    };
-    window.deleteActivity = (id) => {
-        const backup = [...state.activities];
-        state.activities = state.activities.filter(x => x.id !== id);
-        saveState(); renderAll();
-        showToast('הפעילות נמחקה', () => { state.activities = backup; saveState(); renderAll(); });
-    };
-    window.openEditAttraction = (id) => {
-        const a = state.attractions.find(x => x.id === id); if (!a) return;
-        document.getElementById('attr-id').value = a.id;
-        document.getElementById('attr-title').value = a.title || '';
-        document.getElementById('attr-type').value = a.type || 'טיול';
-        document.getElementById('attr-duration').value = a.duration || '';
-        document.getElementById('attr-address').value = a.address || '';
-        document.getElementById('attr-hours').value = a.hours || '';
-        document.getElementById('attr-ages').value = a.ages || '';
-        document.getElementById('attr-price').value = (a.price !== null && a.price !== undefined) ? a.price : '';
-        document.getElementById('attr-currency').value = a.currency || 'ILS';
-        document.getElementById('attr-link').value = a.link || '';
-        document.getElementById('attr-area').value = a.area || '';
-        document.getElementById('attr-status').value = a.status || 'מתוכנן';
-        document.getElementById('attr-details').value = a.details || '';
-        document.getElementById('attraction-modal-title').textContent = 'עריכת אטרקציה';
-        showModal('attraction-modal');
-    };
-    window.deleteAttraction = (id) => {
-        const backup = [...state.attractions];
-        state.attractions = state.attractions.filter(x => x.id !== id);
-        saveState(); renderAll();
-        showToast('האטרקציה נמחקה', () => { state.attractions = backup; saveState(); renderAll(); });
-    };
-    window.addAttractionToSchedule = (id) => {
-        const a = state.attractions.find(x => x.id === id); if (!a) return;
-        populateDaySelect();
-        document.getElementById('activity-form').reset();
-        document.getElementById('act-id').value = '';
-        document.getElementById('act-day').value = state.selectedDay;
-        document.getElementById('act-start').value = '10:00';
-        document.getElementById('act-title').value = a.title;
-        document.getElementById('act-duration').value = a.duration || '';
-        document.getElementById('act-location').value = a.address || '';
-        document.getElementById('act-cost').value = (a.price !== null && a.price !== undefined) ? a.price : '';
-        document.getElementById('act-currency').value = a.currency || 'ILS';
-        document.getElementById('act-notes').value = a.details || '';
-        document.getElementById('activity-modal-title').textContent = 'הוספת אטרקציה ללו״ז';
-        showModal('activity-modal');
-    };
-    window.openEditFlight = (id) => {
-        const f = state.flights.find(x => x.id === id); if (!f) return;
-        document.getElementById('fl-id').value = f.id;
-        document.getElementById('fl-airline').value = f.airline || '';
-        document.getElementById('fl-number').value = f.flightNumber || '';
-        document.getElementById('fl-from').value = f.from || '';
-        document.getElementById('fl-to').value = f.to || '';
-        document.getElementById('fl-date').value = f.date || '';
-        document.getElementById('fl-time').value = f.time || '';
-        document.getElementById('fl-landing').value = f.landing || '';
-        document.getElementById('fl-terminal').value = f.terminal || '';
-        document.getElementById('fl-seats').value = f.seats || '';
-        document.getElementById('fl-pnr').value = f.pnr || '';
-        document.getElementById('flight-modal-title').textContent = 'עריכת טיסה';
-        showModal('flight-modal');
-    };
-    window.deleteFlight = (id) => {
-        const backup = [...state.flights];
-        state.flights = state.flights.filter(x => x.id !== id);
-        saveState(); renderAll();
-        showToast('הטיסה נמחקה', () => { state.flights = backup; saveState(); renderAll(); });
-    };
-    window.openEditHotel = (id) => {
-        const h = state.hotels.find(x => x.id === id); if (!h) return;
-        document.getElementById('ht-id').value = h.id;
-        document.getElementById('ht-name').value = h.name || '';
-        document.getElementById('ht-address').value = h.address || '';
-        document.getElementById('ht-checkin').value = h.checkIn || '';
-        document.getElementById('ht-checkout').value = h.checkOut || '';
-        document.getElementById('ht-phone').value = h.phone || '';
-        document.getElementById('ht-confirm').value = h.confirm || '';
-        document.getElementById('ht-cancel').value = h.cancelDate || '';
-        document.getElementById('hotel-modal-title').textContent = 'עריכת מלון';
-        showModal('hotel-modal');
-    };
-    window.deleteHotel = (id) => {
-        const backup = [...state.hotels];
-        state.hotels = state.hotels.filter(x => x.id !== id);
-        saveState(); renderAll();
-        showToast('המלון נמחק', () => { state.hotels = backup; saveState(); renderAll(); });
-    };
-    window.addHotelToSchedule = (id) => {
-        const h = state.hotels.find(x => x.id === id); if (!h) return;
-        const startD = new Date(state.trip.startDate + 'T00:00:00');
-        const dayDiff = (ds) => Math.max(1, Math.min(state.trip.days, Math.round((new Date(ds + 'T00:00:00') - startD) / 86400000) + 1));
-        if (h.checkIn) state.activities.push({ id: `a_ci_${Date.now()}`, hotelId: h.id, day: dayDiff(h.checkIn), startTime: '15:00', title: `צ׳ק־אין — ${h.name}`, duration: '30 דקות', location: h.address || '', notes: h.confirm ? `אישור: ${h.confirm}` : '', cost: 0, currency: 'ILS' });
-        if (h.checkOut) state.activities.push({ id: `a_co_${Date.now()+1}`, hotelId: h.id, day: dayDiff(h.checkOut), startTime: '10:00', title: `צ׳ק־אאוט — ${h.name}`, duration: '30 דקות', location: h.address || '', notes: h.confirm ? `אישור: ${h.confirm}` : '', cost: 0, currency: 'ILS' });
-        saveState(); renderAll(); showToast('המלון נוסף ללו״ז היומי!');
-    };
-    window.openEditExpense = (id) => {
-        const e = state.expenses.find(x => x.id === id); if (!e) return;
-        document.getElementById('exp-id').value = e.id;
-        document.getElementById('exp-title').value = e.title || '';
-        document.getElementById('exp-amount').value = e.amount || '';
-        document.getElementById('exp-currency').value = e.currency || 'ILS';
-        document.getElementById('exp-category').value = e.category || 'אחר';
-        document.getElementById('exp-status').value = e.status || 'שולם';
-        document.getElementById('exp-date').value = e.date || '';
-        document.getElementById('expense-modal-title').textContent = 'עריכת הוצאה';
-        showModal('expense-modal');
-    };
-    window.deleteExpense = (id) => {
-        const backup = [...state.expenses];
-        state.expenses = state.expenses.filter(x => x.id !== id);
-        saveState(); renderAll();
-        showToast('ההוצאה נמחקה', () => { state.expenses = backup; saveState(); renderAll(); });
-    };
-    window.togglePacking = (id) => { const i = state.lists.packing.find(x => x.id == id); if (i) { i.checked = !i.checked; saveState(); renderLists(); } };
-    window.togglePackingBag = (id) => {
-        const i = state.lists.packing.find(x => x.id == id);
-        if (i) { i.bag = (i.bag === 'תיק גב') ? 'מזוודה' : 'תיק גב'; saveState(); renderLists(); showToast(`הועבר ל${i.bag}`); }
-    };
-    window.deletePacking = (id) => {
-        const backup = [...state.lists.packing];
-        state.lists.packing = state.lists.packing.filter(x => x.id != id);
-        saveState(); renderLists();
-        showToast('הפריט נמחק', () => { state.lists.packing = backup; saveState(); renderLists(); });
-    };
-    window.toggleShopping = (id) => { const i = state.lists.shopping.find(x => x.id == id); if (i) { i.checked = !i.checked; saveState(); renderLists(); } };
-    window.deleteShopping = (id) => {
-        const backup = [...state.lists.shopping];
-        state.lists.shopping = state.lists.shopping.filter(x => x.id != id);
-        saveState(); renderLists();
-        showToast('הפריט נמחק', () => { state.lists.shopping = backup; saveState(); renderLists(); });
-    };
-
-    document.addEventListener('DOMContentLoaded', () => {
-        document.getElementById('toast-undo-btn').addEventListener('click', () => { if (undoStack) { undoStack(); undoStack = null; } document.getElementById('toast-bar').classList.add('hidden'); });
-        document.querySelectorAll('[data-close-modal]').forEach(b => b.addEventListener('click', () => hideModal(b.dataset.closeModal)));
-
-        const switchTab = (name) => {
-            document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === `tab-${name}`));
-            document.querySelectorAll('.nav-btn[data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
-            document.querySelector('.content-scroll').scrollTop = 0;
-        };
-        document.querySelectorAll('.nav-btn[data-tab]').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
-        document.querySelectorAll('[data-jump-tab]').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.jumpTab)));
-
-        // GitHub Settings
-        document.getElementById('open-settings-btn').addEventListener('click', () => {
-            document.getElementById('gh-owner').value = ghConfig.owner || '';
-            document.getElementById('gh-repo').value = ghConfig.repo || '';
-            document.getElementById('gh-branch').value = ghConfig.branch || 'main';
-            document.getElementById('gh-path').value = ghConfig.path || 'trip-data.json';
-            document.getElementById('gh-token').value = ghConfig.token || '';
-            document.getElementById('gh-autosync').checked = ghConfig.autoSync !== false;
-            showModal('settings-modal');
-        });
-        document.getElementById('github-settings-form').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const owner = document.getElementById('gh-owner').value.trim();
-            const repo = document.getElementById('gh-repo').value.trim();
-            const token = document.getElementById('gh-token').value.trim();
-            if (!owner || !repo || !token) return showToast('נא למלא Owner, Repository ו-Token');
-            ghConfig = { owner, repo, branch: document.getElementById('gh-branch').value.trim() || 'main', path: document.getElementById('gh-path').value.trim() || 'trip-data.json', token, autoSync: document.getElementById('gh-autosync').checked };
-            saveGhConfig(); setSyncStatus('מחובר', 'bg-emerald-100 text-emerald-800'); hideModal('settings-modal'); showToast('הגדרות GitHub נשמרו!');
-        });
-        document.getElementById('gh-test-btn').addEventListener('click', async () => {
-            const o = document.getElementById('gh-owner').value.trim() || ghConfig.owner;
-            const r = document.getElementById('gh-repo').value.trim() || ghConfig.repo;
-            const t = document.getElementById('gh-token').value.trim() || ghConfig.token;
-            if (!o || !r || !t) return showToast('נא למלא פרטי חיבור קודם');
-            try {
-                const res = await fetch(`https://api.github.com/repos/${o}/${r}`, { headers: { 'Authorization': `token ${t}` } });
-                showToast(res.ok ? 'החיבור ל-GitHub תקין!' : `שגיאת חיבור: HTTP ${res.status}`);
-            } catch { showToast('אין חיבור לרשת'); }
-        });
-        document.getElementById('gh-disconnect-btn').addEventListener('click', () => {
-            ghConfig = { owner: '', repo: '', branch: 'main', path: 'trip-data.json', token: '', autoSync: false };
-            saveGhConfig(); setSyncStatus('מקומי'); hideModal('settings-modal'); showToast('הטוקן נמחק והחיבור נותק');
-        });
-        document.getElementById('gh-pull-btn').addEventListener('click', () => {
-            const o = document.getElementById('gh-owner').value.trim(), r = document.getElementById('gh-repo').value.trim(), t = document.getElementById('gh-token').value.trim();
-            if (o && r && t) { ghConfig = { ...ghConfig, owner: o, repo: r, branch: document.getElementById('gh-branch').value.trim() || 'main', path: document.getElementById('gh-path').value.trim() || 'trip-data.json', token: t }; saveGhConfig(); }
-            pullFromGitHub();
-        });
-        document.getElementById('gh-push-btn').addEventListener('click', () => pushToGitHub(false));
-        document.getElementById('gh-open-repo-btn').addEventListener('click', () => {
-            const o = document.getElementById('gh-owner').value.trim() || ghConfig.owner, r = document.getElementById('gh-repo').value.trim() || ghConfig.repo;
-            if (!o || !r) return showToast('נא למלא Owner ו-Repository');
-            window.open(`https://github.com/${o}/${r}`, '_blank');
-        });
-        document.getElementById('toggle-readonly-btn').addEventListener('click', () => {
-            document.body.classList.toggle('read-only-mode');
-            showToast(document.body.classList.contains('read-only-mode') ? 'מצב קריאה בלבד הופעל' : 'מצב עריכה הוחזר');
-        });
-        document.getElementById('print-schedule-btn').addEventListener('click', () => { hideModal('settings-modal'); switchTab('schedule'); setTimeout(() => window.print(), 250); });
-        document.getElementById('export-json-btn').addEventListener('click', () => {
-            const blob = new Blob([JSON.stringify({ state, listsState: state.lists }, null, 2)], { type: 'application/json' });
-            const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'trip-data.json'; a.click();
-        });
-        document.getElementById('import-json-btn').addEventListener('click', () => document.getElementById('import-json-input').click());
-        document.getElementById('import-json-input').addEventListener('change', (e) => {
-            const f = e.target.files[0]; if (!f) return;
-            const r = new FileReader();
-            r.onload = () => {
-                try {
-                    const p = JSON.parse(r.result);
-                    state = { ...DEFAULT_STATE, ...(p.state || p), lists: { ...DEFAULT_STATE.lists, ...(p.lists || p.listsState || {}) } };
-                    saveState(); renderAll(); showToast('הקובץ יובא בהצלחה!');
-                } catch { showToast('קובץ JSON לא תקין'); }
-            };
-            r.readAsText(f); e.target.value = '';
-        });
-
-        // Forms
-        document.getElementById('open-edit-trip-btn').addEventListener('click', () => {
-            document.getElementById('trip-title-input').value = state.trip.title;
-            document.getElementById('trip-start-input').value = state.trip.startDate;
-            document.getElementById('trip-days-input').value = state.trip.days;
-            showModal('edit-trip-modal');
-        });
-        document.getElementById('edit-trip-form').addEventListener('submit', (e) => {
-            e.preventDefault();
-            state.trip.title = document.getElementById('trip-title-input').value.trim();
-            state.trip.startDate = document.getElementById('trip-start-input').value;
-            state.trip.days = Math.max(1, parseInt(document.getElementById('trip-days-input').value, 10) || 1);
-            saveState(); hideModal('edit-trip-modal'); renderAll();
-        });
-        document.getElementById('open-add-attraction-btn').addEventListener('click', () => { document.getElementById('attraction-form').reset(); document.getElementById('attr-id').value = ''; document.getElementById('attraction-modal-title').textContent = 'אטרקציה חדשה'; showModal('attraction-modal'); });
-        document.getElementById('attraction-form').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const id = document.getElementById('attr-id').value || ('attr_' + Date.now());
-            const pv = document.getElementById('attr-price').value;
-            const obj = {
-                id, title: document.getElementById('attr-title').value.trim(),
-                type: document.getElementById('attr-type').value,
-                duration: document.getElementById('attr-duration').value.trim(),
-                address: document.getElementById('attr-address').value.trim(),
-                hours: document.getElementById('attr-hours').value.trim(),
-                ages: document.getElementById('attr-ages').value.trim(),
-                price: pv === '' ? null : parseFloat(pv),
-                currency: document.getElementById('attr-currency').value,
-                link: document.getElementById('attr-link').value.trim(),
-                area: document.getElementById('attr-area').value.trim(),
-                status: document.getElementById('attr-status').value,
-                details: document.getElementById('attr-details').value.trim()
-            };
-            const idx = state.attractions.findIndex(x => x.id === id);
-            if (idx >= 0) state.attractions[idx] = obj; else state.attractions.push(obj);
-            saveState(); hideModal('attraction-modal'); renderAll();
-        });
-        document.getElementById('open-add-activity-btn').addEventListener('click', () => { populateDaySelect(); document.getElementById('activity-form').reset(); document.getElementById('act-id').value = ''; document.getElementById('act-day').value = state.selectedDay; document.getElementById('activity-modal-title').textContent = 'פעילות חדשה'; showModal('activity-modal'); });
-        document.getElementById('activity-form').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const id = document.getElementById('act-id').value || ('act_' + Date.now());
-            const obj = {
-                id, day: parseInt(document.getElementById('act-day').value, 10),
-                startTime: document.getElementById('act-start').value,
-                title: document.getElementById('act-title').value.trim(),
-                duration: document.getElementById('act-duration').value.trim(),
-                travelTime: document.getElementById('act-travel-time').value.trim(),
-                location: document.getElementById('act-location').value.trim(),
-                cost: parseFloat(document.getElementById('act-cost').value) || 0,
-                currency: document.getElementById('act-currency').value,
-                notes: document.getElementById('act-notes').value.trim()
-            };
-            const idx = state.activities.findIndex(x => x.id === id);
-            if (idx >= 0) state.activities[idx] = obj; else state.activities.push(obj);
-            saveState(); hideModal('activity-modal'); renderAll();
-        });
-        document.getElementById('open-add-flight-btn').addEventListener('click', () => { document.getElementById('flight-form').reset(); document.getElementById('fl-id').value = ''; document.getElementById('flight-modal-title').textContent = 'הוספת טיסה'; showModal('flight-modal'); });
-        document.getElementById('flight-form').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const id = document.getElementById('fl-id').value || ('f_' + Date.now());
-            const obj = {
-                id, airline: document.getElementById('fl-airline').value.trim(), flightNumber: document.getElementById('fl-number').value.trim(),
-                from: document.getElementById('fl-from').value.trim(), to: document.getElementById('fl-to').value.trim(),
-                date: document.getElementById('fl-date').value, time: document.getElementById('fl-time').value,
-                landing: document.getElementById('fl-landing').value, terminal: document.getElementById('fl-terminal').value.trim(),
-                seats: document.getElementById('fl-seats').value.trim(), pnr: document.getElementById('fl-pnr').value.trim()
-            };
-            const idx = state.flights.findIndex(x => x.id === id);
-            if (idx >= 0) state.flights[idx] = obj; else state.flights.push(obj);
-            saveState(); hideModal('flight-modal'); renderAll();
-        });
-        document.getElementById('open-add-hotel-btn').addEventListener('click', () => { document.getElementById('hotel-form').reset(); document.getElementById('ht-id').value = ''; document.getElementById('hotel-modal-title').textContent = 'הוספת מלון'; showModal('hotel-modal'); });
-        document.getElementById('hotel-form').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const id = document.getElementById('ht-id').value || ('h_' + Date.now());
-            const obj = {
-                id, name: document.getElementById('ht-name').value.trim(), address: document.getElementById('ht-address').value.trim(),
-                checkIn: document.getElementById('ht-checkin').value, checkOut: document.getElementById('ht-checkout').value,
-                phone: document.getElementById('ht-phone').value.trim(), confirm: document.getElementById('ht-confirm').value.trim(),
-                cancelDate: document.getElementById('ht-cancel').value
-            };
-            const idx = state.hotels.findIndex(x => x.id === id);
-            if (idx >= 0) state.hotels[idx] = obj; else state.hotels.push(obj);
-            saveState(); hideModal('hotel-modal'); renderAll();
-        });
-        document.getElementById('open-add-expense-btn').addEventListener('click', () => { document.getElementById('expense-form').reset(); document.getElementById('exp-id').value = ''; document.getElementById('expense-modal-title').textContent = 'הוצאה חדשה'; showModal('expense-modal'); });
-        document.getElementById('expense-form').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const id = document.getElementById('exp-id').value || ('e_' + Date.now());
-            const obj = {
-                id, title: document.getElementById('exp-title').value.trim(), amount: parseFloat(document.getElementById('exp-amount').value) || 0,
-                currency: document.getElementById('exp-currency').value, category: document.getElementById('exp-category').value,
-                status: document.getElementById('exp-status').value, date: document.getElementById('exp-date').value
-            };
-            const idx = state.expenses.findIndex(x => x.id === id);
-            if (idx >= 0) state.expenses[idx] = obj; else state.expenses.push(obj);
-            saveState(); hideModal('expense-modal'); renderAll();
-        });
-        document.getElementById('open-budget-settings-btn').addEventListener('click', () => {
-            document.getElementById('input-total-budget').value = state.budget;
-            document.getElementById('input-rate-eur').value = state.rates.EUR;
-            document.getElementById('input-rate-usd').value = state.rates.USD;
-            document.getElementById('input-rate-pln').value = state.rates.PLN;
-            showModal('budget-settings-modal');
-        });
-        document.getElementById('budget-settings-form').addEventListener('submit', (e) => {
-            e.preventDefault();
-            state.budget = parseFloat(document.getElementById('input-total-budget').value) || 0;
-            state.rates.EUR = parseFloat(document.getElementById('input-rate-eur').value) || 4.0;
-            state.rates.USD = parseFloat(document.getElementById('input-rate-usd').value) || 3.7;
-            state.rates.PLN = parseFloat(document.getElementById('input-rate-pln').value) || 0.92;
-            saveState(); hideModal('budget-settings-modal'); renderAll();
-        });
-
-        // Lists
-        document.getElementById('toggle-packing-card-btn').addEventListener('click', () => { document.getElementById('packing-card-body').classList.toggle('hidden'); document.getElementById('packing-card-chevron').classList.toggle('rotate-180'); });
-        document.getElementById('toggle-shopping-card-btn').addEventListener('click', () => { document.getElementById('shopping-card-body').classList.toggle('hidden'); document.getElementById('shopping-card-chevron').classList.toggle('rotate-180'); });
-        document.getElementById('add-family-member-btn').addEventListener('click', () => {
-            const name = window.prompt('שם בן המשפחה:');
-            if (name && name.trim() && !state.lists.members.includes(name.trim())) { state.lists.members.push(name.trim()); saveState(); renderLists(); }
-        });
-        document.getElementById('packing-add-form').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const rawText = document.getElementById('packing-item-input').value.trim();
-            const qty = document.getElementById('packing-qty-input').value;
-            if (!rawText) return;
-            state.lists.packing.push({ id: Date.now() + Math.random(), member: document.getElementById('packing-member-select').value, bag: document.getElementById('packing-bag-select').value, qty: qty ? parseInt(qty, 10) : null, text: qty ? `${qty} ${rawText}` : rawText, checked: false });
-            document.getElementById('packing-item-input').value = ''; document.getElementById('packing-qty-input').value = '';
-            saveState(); renderLists();
-        });
-        document.getElementById('clear-checked-packing-btn').addEventListener('click', () => { state.lists.packing = state.lists.packing.filter(i => !i.checked); saveState(); renderLists(); showToast('הפריטים שנארזו נוקו'); });
-        document.getElementById('shopping-add-form').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const rawText = document.getElementById('shopping-item-input').value.trim();
-            const qty = document.getElementById('shopping-qty-input').value;
-            if (!rawText) return;
-            state.lists.shopping.push({ id: Date.now() + Math.random(), qty: qty ? parseInt(qty, 10) : null, text: qty ? `${qty} ${rawText}` : rawText, checked: false });
-            document.getElementById('shopping-item-input').value = ''; document.getElementById('shopping-qty-input').value = '';
-            saveState(); renderLists();
-        });
-        document.getElementById('clear-checked-shopping-btn').addEventListener('click', () => { state.lists.shopping = state.lists.shopping.filter(i => !i.checked); saveState(); renderLists(); showToast('הפריטים שנקנו נוקו'); });
-        document.getElementById('copy-shopping-btn').addEventListener('click', () => {
-            const text = (state.lists.shopping || []).map(i => i.text).join('\n');
-            if (!text) return showToast('אין פריטים להעתקה');
-            navigator.clipboard?.writeText(text).then(() => showToast('הרשימה הועתקה לוואטסאפ!')).catch(() => showToast('לא ניתן להעתיק'));
-        });
-
-        // Attraction Filters
-        ['attr-filter-search', 'attr-filter-type', 'attr-filter-status', 'attr-filter-area', 'attr-filter-age', 'attr-filter-max-price', 'attr-filter-hours'].forEach(id => {
-            const el = document.getElementById(id);
-            if (!el) return;
-            el.addEventListener('input', () => { renderAttractions(); if (window.lucide) lucide.createIcons(); });
-            if (el.tagName === 'SELECT') el.addEventListener('change', () => { renderAttractions(); if (window.lucide) lucide.createIcons(); });
-        });
-        document.getElementById('clear-attr-filters-btn').addEventListener('click', () => {
-            ['attr-filter-search', 'attr-filter-type', 'attr-filter-status', 'attr-filter-area', 'attr-filter-age', 'attr-filter-max-price', 'attr-filter-hours'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
-            renderAttractions(); if (window.lucide) lucide.createIcons();
-        });
-
-        if (ghConfig.owner && ghConfig.repo && ghConfig.token) setSyncStatus('מחובר', 'bg-emerald-100 text-emerald-800');
-        renderAll();
-        setInterval(updateHeaderAndCountdown, 60000);
+    document.getElementById('toggle-all-btn').addEventListener('click', () => {
+      const allOpen = state.categories.length > 0 && state.categories.every(c => expandedCats.has(c));
+      if (allOpen) expandedCats.clear();
+      else state.categories.forEach(c => expandedCats.add(c));
+      renderInventory();
     });
-</script>
+
+    document.getElementById('toggle-bulk-btn').addEventListener('click', () => {
+      bulkMode = !bulkMode;
+      selectedIds.clear();
+      renderInventory();
+    });
+
+    document.getElementById('bulk-cancel-btn').addEventListener('click', () => {
+      bulkMode = false;
+      selectedIds.clear();
+      renderInventory();
+    });
+
+    document.getElementById('bulk-move-btn').addEventListener('click', () => {
+      if (selectedIds.size === 0) return showToast('יש לבחור לפחות פריט אחד');
+      const targetCat = document.getElementById('bulk-target-cat').value;
+      if (!targetCat) return;
+      state.items.forEach(it => {
+        if (selectedIds.has(it.id)) it.category = targetCat;
+      });
+      const moved = selectedIds.size;
+      selectedIds.clear();
+      bulkMode = false;
+      saveState();
+      renderAll();
+      showToast(`${moved} פריטים הועברו לקטגוריה "${targetCat}"`);
+    });
+
+    const invContainer = document.getElementById('inventory-container');
+    invContainer.addEventListener('click', e => {
+      const target = e.target.closest('[data-action]');
+      if (!target) return;
+      const action = target.dataset.action;
+
+      if (action === 'toggle-cat') {
+        const cat = target.dataset.cat;
+        if (expandedCats.has(cat)) expandedCats.delete(cat);
+        else expandedCats.add(cat);
+        renderInventory();
+      } else if (action === 'edit-item') {
+        const item = state.items.find(x => x.id === target.dataset.id);
+        if (item) openItemModal(item);
+      } else if (action === 'toggle-list') {
+        const item = state.items.find(x => x.id === target.dataset.id);
+        if (!item) return;
+        item.inStock = !item.inStock;
+        if (!item.inStock && !item.qty) item.qty = 1;
+        saveState();
+        renderAll();
+        showToast(item.inStock ? `"${item.name}" הוסר מהרשימה` : `"${item.name}" נוסף לרשימה`);
+      }
+    });
+
+    invContainer.addEventListener('change', e => {
+      const cb = e.target.closest('input[data-action="select-item"]');
+      if (!cb) return;
+      if (cb.checked) selectedIds.add(cb.dataset.id);
+      else selectedIds.delete(cb.dataset.id);
+      document.getElementById('bulk-count').textContent = `נבחרו ${selectedIds.size} פריטים`;
+    });
+
+    // Shopping interactions
+    const shopContainer = document.getElementById('shopping-container');
+    shopContainer.addEventListener('click', e => {
+      const btn = e.target.closest('button[data-action]');
+      if (!btn) return;
+      if (btn.dataset.action === 'restock') {
+        const item = state.items.find(x => x.id === btn.dataset.id);
+        if (item) {
+          item.inStock = true;
+          saveState();
+          renderAll();
+          showToast(`"${item.name}" הוסר מהרשימה וחזר למלאי`);
+        }
+      } else if (btn.dataset.action === 'copy') {
+        const store = btn.dataset.store;
+        const items = sortHeb(state.items.filter(it => !it.inStock && it.store === store), it => it.name);
+        if (!items.length) return showToast('הרשימה ריקה');
+        const text = `${store}:\n` + items.map(it => `${it.name} - ${it.qty || 1}`).join('\n');
+        navigator.clipboard.writeText(text).then(() => showToast(`הרשימה ל${store} הועתקה`));
+      }
+    });
+
+    shopContainer.addEventListener('change', e => {
+      const sel = e.target.closest('select[data-action="qty"]');
+      if (!sel) return;
+      const item = state.items.find(x => x.id === sel.dataset.id);
+      if (item) {
+        item.qty = Number(sel.value) || 1;
+        saveState();
+      }
+    });
+
+    // Modal Add/Edit Item
+    const backdrop = document.getElementById('item-modal-backdrop');
+    const modalTitle = document.getElementById('modal-title');
+    const modalName = document.getElementById('modal-name');
+    const modalCat = document.getElementById('modal-cat');
+    const modalStore = document.getElementById('modal-store');
+    const modalStockQty = document.getElementById('modal-stock-qty');
+    const modalSaveAddBtn = document.getElementById('modal-save-add-btn');
+    const modalDeleteBtn = document.getElementById('modal-delete-btn');
+    const dupWarning = document.getElementById('dup-warning');
+    const dupWarningText = document.getElementById('dup-warning-text');
+
+    function populateModalCategories(selectedCat) {
+      if (!state.categories.length) {
+        state.categories.push('כללי');
+        expandedCats.add('כללי');
+      }
+      modalCat.innerHTML = state.categories
+        .map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`)
+        .join('');
+      if (selectedCat && state.categories.includes(selectedCat)) modalCat.value = selectedCat;
+      else if (uiPrefs.lastCat && state.categories.includes(uiPrefs.lastCat)) modalCat.value = uiPrefs.lastCat;
+    }
+
+    function checkDuplicateLive() {
+      const match = findDuplicateItem(modalName.value, editingItemId);
+      if (match) {
+        duplicateMatchId = match.id;
+        dupWarningText.textContent = `כבר קיים פריט דומה: "${match.name}" (קטגוריה: ${match.category}).`;
+        dupWarning.style.display = 'block';
+      } else {
+        duplicateMatchId = null;
+        dupWarning.style.display = 'none';
+      }
+    }
+
+    modalName.addEventListener('input', checkDuplicateLive);
+
+    document.getElementById('dup-edit-existing-btn').addEventListener('click', () => {
+      if (!duplicateMatchId) return;
+      const existing = state.items.find(x => x.id === duplicateMatchId);
+      if (existing) openItemModal(existing);
+    });
+
+    function openItemModal(item = null) {
+      duplicateMatchId = null;
+      dupWarning.style.display = 'none';
+      delete dupWarning.dataset.confirmed;
+
+      if (item) {
+        editingItemId = item.id;
+        modalTitle.textContent = 'עריכת פריט';
+        populateModalCategories(item.category);
+        modalName.value = item.name;
+        modalStore.value = item.store || 'סופר';
+        modalStockQty.value = item.stockQty ?? '';
+        modalSaveAddBtn.style.display = 'none';
+        modalDeleteBtn.style.display = 'inline-flex';
+      } else {
+        editingItemId = null;
+        modalTitle.textContent = 'הוספת פריט חדש';
+        populateModalCategories(uiPrefs.lastCat);
+        modalName.value = '';
+        modalStore.value = uiPrefs.lastStore || 'סופר';
+        modalStockQty.value = '';
+        modalSaveAddBtn.style.display = 'inline-flex';
+        modalDeleteBtn.style.display = 'none';
+      }
+      backdrop.classList.add('open');
+      setTimeout(() => modalName.focus(), 60);
+    }
+
+    function closeItemModal() {
+      backdrop.classList.remove('open');
+    }
+
+    document.getElementById('open-add-modal').addEventListener('click', () => openItemModal(null));
+    document.getElementById('modal-cancel-btn').addEventListener('click', closeItemModal);
+    document.getElementById('modal-close-x').addEventListener('click', closeItemModal);
+
+    function saveModalItem(keepOpen) {
+      const name = modalName.value.trim();
+      if (!name) return showToast('יש להזין שם פריט');
+      const category = modalCat.value;
+      const store = modalStore.value;
+      const stockQty = modalStockQty.value.trim();
+
+      const dup = findDuplicateItem(name, editingItemId);
+      if (dup && !dupWarning.dataset.confirmed) {
+        checkDuplicateLive();
+        showToast('נמצא פריט דומה — אפשר לערוך אותו או ללחוץ שוב על שמור');
+        dupWarning.dataset.confirmed = '1';
+        return;
+      }
+      delete dupWarning.dataset.confirmed;
+
+      uiPrefs.lastCat = category;
+      uiPrefs.lastStore = store;
+      savePrefs();
+
+      if (editingItemId) {
+        const item = state.items.find(x => x.id === editingItemId);
+        if (item) {
+          item.name = name;
+          item.category = category;
+          item.store = store;
+          item.stockQty = stockQty;
+        }
+        showToast(`"${name}" עודכן`);
+      } else {
+        state.items.push({
+          id: String(Date.now()),
+          name,
+          category,
+          store,
+          inStock: true,
+          stockQty,
+          qty: 1
+        });
+        expandedCats.add(category);
+        showToast(`"${name}" נוסף לקטגוריה "${category}"`);
+      }
+
+      saveState();
+      renderAll();
+
+      if (keepOpen) {
+        modalName.value = '';
+        modalStockQty.value = '';
+        dupWarning.style.display = 'none';
+        duplicateMatchId = null;
+        modalName.focus();
+      } else {
+        closeItemModal();
+      }
+    }
+
+    document.getElementById('modal-save-btn').addEventListener('click', () => saveModalItem(false));
+    document.getElementById('modal-save-add-btn').addEventListener('click', () => saveModalItem(true));
+
+    modalDeleteBtn.addEventListener('click', () => {
+      if (!editingItemId) return;
+      const item = state.items.find(x => x.id === editingItemId);
+      if (!item) return;
+
+      openConfirm({
+        title: 'אישור מחיקת פריט',
+        message: `למחוק את הפריט "${item.name}" מהקטגוריה "${item.category}"?`,
+        buttons: [
+          {
+            label: 'מחק',
+            className: 'btn btn-danger',
+            onClick: () => {
+              lastDeletedItem = structuredClone(item);
+              state.items = state.items.filter(x => x.id !== item.id);
+              saveState();
+              renderAll();
+              closeItemModal();
+              showToast(`"${item.name}" נמחק`, {
+                duration: 6000,
+                actionLabel: 'בטל',
+                onAction: () => {
+                  if (!lastDeletedItem) return;
+                  state.items.push(lastDeletedItem);
+                  lastDeletedItem = null;
+                  saveState();
+                  renderAll();
+                  showToast('המחיקה בוטלה והפריט שוחזר');
+                }
+              });
+            }
+          },
+          { label: 'ביטול', className: 'btn btn-soft' }
+        ]
+      });
+    });
+
+    // Categories management
+    document.getElementById('add-cat-btn').addEventListener('click', () => {
+      const input = document.getElementById('new-cat-input');
+      const val = input.value.trim();
+      if (!val) return showToast('יש להזין שם קטגוריה');
+      if (state.categories.includes(val)) return showToast('קטגוריה בשם זה כבר קיימת');
+      state.categories.push(val);
+      expandedCats.add(val);
+      input.value = '';
+      saveState();
+      renderAll();
+      showToast(`הקטגוריה "${val}" נוספה`);
+    });
+
+    document.getElementById('cats-manage-list').addEventListener('click', e => {
+      const btn = e.target.closest('button[data-action]');
+      if (!btn) return;
+      const action = btn.dataset.action;
+
+      if (action === 'cat-up' || action === 'cat-down') {
+        const idx = Number(btn.dataset.idx);
+        const swap = action === 'cat-up' ? idx - 1 : idx + 1;
+        if (swap < 0 || swap >= state.categories.length) return;
+        [state.categories[idx], state.categories[swap]] = [state.categories[swap], state.categories[idx]];
+        saveState();
+        renderAll();
+      } else if (action === 'cat-rename') {
+        const oldName = btn.dataset.cat;
+        openConfirm({
+          title: 'שינוי שם קטגוריה',
+          message: `הזן שם חדש עבור "${oldName}" (כל הפריטים שבקטגוריה יעודכנו אוטומטית):`,
+          extraHtml: `<input type="text" id="rename-cat-input" value="${escapeHtml(oldName)}" style="width:100%;" aria-label="שם קטגוריה חדש" />`,
+          buttons: [
+            {
+              label: 'שמור שם',
+              className: 'btn',
+              onClick: extra => {
+                const newName = extra.querySelector('#rename-cat-input').value.trim();
+                if (!newName || newName === oldName) return;
+                if (state.categories.includes(newName)) return showToast('כבר קיימת קטגוריה בשם הזה');
+                const i = state.categories.indexOf(oldName);
+                if (i !== -1) state.categories[i] = newName;
+                state.items.forEach(it => { if (it.category === oldName) it.category = newName; });
+                if (expandedCats.has(oldName)) {
+                  expandedCats.delete(oldName);
+                  expandedCats.add(newName);
+                }
+                if (uiPrefs.lastCat === oldName) {
+                  uiPrefs.lastCat = newName;
+                  savePrefs();
+                }
+                saveState();
+                renderAll();
+                showToast(`שם הקטגוריה עודכן ל־"${newName}"`);
+              }
+            },
+            { label: 'ביטול', className: 'btn btn-soft' }
+          ]
+        });
+      } else if (action === 'cat-delete') {
+        const cat = btn.dataset.cat;
+        if (state.categories.length <= 1) return showToast('חייבת להישאר לפחות קטגוריה אחת');
+        const affected = state.items.filter(it => it.category === cat).length;
+        const otherCats = state.categories.filter(c => c !== cat);
+
+        if (affected > 0) {
+          const opts = otherCats.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+          openConfirm({
+            title: 'אזהרה: קטגוריה לא ריקה',
+            message: `בקטגוריה "${cat}" יש ${affected} פריטים. לפני המחיקה, בחרי לאיזו קטגוריה להעביר אותם:`,
+            extraHtml: `<select id="move-cat-select" style="width:100%;" aria-label="קטגוריה חלופית">${opts}</select>`,
+            buttons: [
+              {
+                label: 'העבר ומחק קטגוריה',
+                className: 'btn btn-danger',
+                onClick: extra => {
+                  const target = extra.querySelector('#move-cat-select').value;
+                  state.items.forEach(it => { if (it.category === cat) it.category = target; });
+                  state.categories = state.categories.filter(c => c !== cat);
+                  expandedCats.delete(cat);
+                  saveState();
+                  renderAll();
+                  showToast(`הפריטים הועברו ל־"${target}" והקטגוריה נמחקה`);
+                }
+              },
+              { label: 'ביטול', className: 'btn btn-soft' }
+            ]
+          });
+        } else {
+          openConfirm({
+            title: 'אישור מחיקת קטגוריה',
+            message: `למחוק את הקטגוריה הריקה "${cat}"?`,
+            buttons: [
+              {
+                label: 'מחק',
+                className: 'btn btn-danger',
+                onClick: () => {
+                  state.categories = state.categories.filter(c => c !== cat);
+                  expandedCats.delete(cat);
+                  saveState();
+                  renderAll();
+                  showToast(`הקטגוריה "${cat}" נמחקה`);
+                }
+              },
+              { label: 'ביטול', className: 'btn btn-soft' }
+            ]
+          });
+        }
+      }
+    });
+
+    // Token visibility toggle
+    document.getElementById('toggle-token-btn').addEventListener('click', () => {
+      const input = document.getElementById('gh-token');
+      input.type = input.type === 'password' ? 'text' : 'password';
+    });
+
+    // Backup / Restore / Reset
+    document.getElementById('export-btn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'marbi-inventory-backup.json';
+      a.click();
+      showToast('קובץ גיבוי נוצר והורד');
+    });
+
+    document.getElementById('import-input').addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (Array.isArray(parsed.categories) && Array.isArray(parsed.items)) {
+            state = parsed;
+            state.categories.forEach(c => expandedCats.add(c));
+            saveState();
+            renderAll();
+            showToast('הגיבוי שוחזר בהצלחה');
+          } else {
+            showToast('מבנה הקובץ אינו תקין');
+          }
+        } catch {
+          showToast('לא ניתן לקרוא את קובץ הגיבוי');
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById('reset-btn').addEventListener('click', () => {
+      openConfirm({
+        title: 'אישור איפוס נתונים',
+        message: `פעולה זו תמחק מהמכשיר את כל ${state.items.length} הפריטים ו־${state.categories.length} הקטגוריות. (הגיבוי ב-GitHub לא יימחק). להמשיך?`,
+        buttons: [
+          {
+            label: 'אפס הכל',
+            className: 'btn btn-danger',
+            onClick: () => {
+              state = { categories: [], items: [] };
+              expandedCats.clear();
+              syncMeta.dirty = false;
+              saveMeta();
+              saveState({ markDirty: false });
+              renderAll();
+              showToast('הנתונים המקומיים אופסו');
+            }
+          },
+          { label: 'ביטול', className: 'btn btn-soft' }
+        ]
+      });
+    });
+
+    // GitHub Sync
+    function loadGhConfig() {
+      try {
+        const cfg = JSON.parse(localStorage.getItem(GH_KEY) || '{}');
+        document.getElementById('gh-owner').value = cfg.owner || '';
+        document.getElementById('gh-repo').value = cfg.repo || '';
+        document.getElementById('gh-path').value = cfg.path || 'data.json';
+        document.getElementById('gh-token').value = cfg.token || '';
+      } catch {}
+    }
+
+    function getGhConfig() {
+      const cfg = {
+        owner: document.getElementById('gh-owner').value.trim(),
+        repo: document.getElementById('gh-repo').value.trim(),
+        path: document.getElementById('gh-path').value.trim() || 'data.json',
+        token: document.getElementById('gh-token').value.trim()
+      };
+      localStorage.setItem(GH_KEY, JSON.stringify(cfg));
+      return cfg;
+    }
+
+    function toBase64Utf8(str) {
+      return btoa(unescape(encodeURIComponent(str)));
+    }
+
+    function fromBase64Utf8(b64) {
+      return decodeURIComponent(escape(atob(b64.replace(/\n/g, ''))));
+    }
+
+    function describeGhError(status, message) {
+      if (status === 401) return 'הטוקן שגוי או שפג תוקפו (שגיאה 401).';
+      if (status === 403) return 'אין לטוקן הרשאה מתאימה (נדרשת הרשאת Contents) או חריגה ממגבלת בקשות (שגיאה 403).';
+      if (status === 404) return 'המאגר או הקובץ לא נמצאו — בדקי את השמות ואת גישת הטוקן למאגר (שגיאה 404).';
+      if (status === 409) return 'התנגשות גרסאות ב-GitHub — מומלץ לטעון קודם מהמאגר (שגיאה 409).';
+      return message ? `שגיאה ${status}: ${message}` : `שגיאה בלתי צפויה (${status}).`;
+    }
+
+    async function performLoadFromGithub() {
+      const { owner, repo, path, token } = getGhConfig();
+      if (!owner || !repo || !token) return showToast('יש למלא את כל פרטי GitHub');
+      if (!navigator.onLine) return showToast('אין חיבור לאינטרנט — המלאי ממשיך לעבוד עם הנתונים המקומיים');
+
+      const url = `https://api.github.com/repos/${owner}/${repo}/contents/${path}`;
+      try {
+        const res = await fetch(url, {
+          headers: {
+            Authorization: `Bearer ${token}`,
+            Accept: 'application/vnd.github+json'
+          },
+          cache: 'no-store'
+        });
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({}));
+          return showToast(describeGhError(res.status, err.message), { duration: 6000 });
+        }
+        const data = await res.json();
+        const parsed = JSON.parse(fromBase64Utf8(data.content));
+        if (Array.isArray(parsed.categories) && Array.isArray(parsed.items)) {
+          state = parsed;
+          expandedCats = new Set(state.categories);
+          syncMeta.lastSha = data.sha;
+          syncMeta.lastSyncedAt = Date.now();
+          syncMeta.hasLoadedOnce = true;
+          syncMeta.dirty = false;
+          saveMeta();
+          saveState({ markDirty: false });
+          renderAll();
+          showToast('הנתונים נטענו מ-GitHub בהצלחה');
+        } else {
+          showToast('קובץ הנתונים במאגר אינו בפורמט תקין');
+        }
+      } catch {
+        showToast('שגיאת חיבור ל-GitHub — בדקי את החיבור לאינטרנט', { duration: 6000 });
+      }
+    }
+
+    document.getElementById('gh-load-btn').addEventListener('click', () => {
+      if (hasInventoryData()) {
+        openConfirm({
+          title: 'אישור טעינה מ-GitHub',
+          message: 'הטעינה תחליף את המלאי המקומי בנתונים מהמאגר ב-GitHub. להמשיך?',
+          buttons: [
+            { label: 'טען והחלף', className: 'btn', onClick: performLoadFromGithub },
+            { label: 'ביטול', className: 'btn btn-soft' }
+          ]
+        });
+      } else {
+        performLoadFromGithub();
+      }
+    });
+
+    async function executePutToGithub(url, headers, sha) {
+      try {
+        const putRes = await fetch(url, {
+          method: 'PUT',
+          headers,
+          body: JSON.stringify({
+            message: 'Update inventory data',
+            content: toBase64Utf8(JSON.stringify(state, null, 2)),
+            ...(sha ? { sha } : {})
+          })
+        });
+        if (putRes.ok) {
+          const result = await putRes.json();
+          syncMeta.lastSha = result.content ? result.content.sha : sha;
+          syncMeta.lastSyncedAt = Date.now();
+          syncMeta.hasLoadedOnce = true;
+          syncMeta.dirty = false;
+          saveMeta();
+          renderSyncStatus();
+          showToast('המלאי נשמר ל-GitHub בהצלחה');
+        } else {
+          const err = await putRes.json().catch(() => ({}));
+          showToast(describeGhError(putRes.status, err.message), { duration: 6000 });
+        }
+      } catch {
+        showToast('שגיאת חיבור בשמירה ל-GitHub', { duration: 6000 });
+      }
+    }
+
+    document.getElementById('gh-save-btn').addEventListener('click', async () => {
+      if (!hasInventoryData()) return showToast('המלאי ריק — השמירה חסומה כדי למנוע דריסה');
+      if (!syncMeta.hasLoadedOnce && !syncMeta.lastSyncedAt) {
+        return showToast('יש לבצע טעינה ראשונה מ-GitHub לפני שמירה');
+      }
+      if (!navigator.onLine) return showToast('אין חיבור לאינטרנט — נסי שוב כשיש רשת');
+
+      const { owner, repo, path, token } = getGhConfig();
+      if (!owner || !repo || !token) return showToast('יש למלא את כל פרטי GitHub');
+
+      const url = `https://api.github.com/repos/${owner}/${repo}/contents/${path}`;
+      const headers = {
+        Authorization: `Bearer ${token}`,
+        Accept: 'application/vnd.github+json',
+        'Content-Type': 'application/json'
+      };
+
+      try {
+        let remoteSha = null;
+        const getRes = await fetch(url, { headers, cache: 'no-store' });
+        if (getRes.ok) {
+          const remoteData = await getRes.json();
+          remoteSha = remoteData.sha;
+        } else if (getRes.status !== 404) {
+          const err = await getRes.json().catch(() => ({}));
+          return showToast(describeGhError(getRes.status, err.message), { duration: 6000 });
+        }
+
+        if (remoteSha && syncMeta.lastSha && remoteSha !== syncMeta.lastSha) {
+          openConfirm({
+            title: 'התנגשות גרסאות ב-GitHub',
+            message: 'הקובץ ב-GitHub השתנה מאז הטעינה האחרונה שלך. מה תרצי לעשות?',
+            buttons: [
+              { label: 'טען קודם מהמאגר', className: 'btn', onClick: performLoadFromGithub },
+              { label: 'דרוס ושמור בכל זאת', className: 'btn btn-danger', onClick: () => executePutToGithub(url, headers, remoteSha) },
+              { label: 'ביטול', className: 'btn btn-soft' }
+            ]
+          });
+        } else {
+          await executePutToGithub(url, headers, remoteSha);
+        }
+      } catch {
+        showToast('שגיאת חיבור בבדיקת הגרסה מול GitHub', { duration: 6000 });
+      }
+    });
+
+    loadGhConfig();
+    renderAll();
+  </script>
 </body>
 </html>
