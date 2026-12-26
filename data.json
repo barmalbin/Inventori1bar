@@ -8,11 +8,13 @@
     "אפיה",
     "קטניות",
     "בשר",
-    "חטיפים ומתוקים",
     "ניקיון",
     "פארם",
     "כביסה",
-    "תבלינים"
+    "תבלינים",
+    "מגירת בקבוקים",
+    "מגירת חטיפים",
+    "פסטות"
   ],
   "items": [
     {
@@ -131,10 +133,11 @@
     {
       "id": "15",
       "name": "פסטה",
-      "category": "מזווה ויבשים",
+      "category": "פסטות",
       "inStock": true,
       "qty": 2,
-      "store": "סופר"
+      "store": "סופר",
+      "stockQty": ""
     },
     {
       "id": "16",
@@ -155,10 +158,11 @@
     {
       "id": "18",
       "name": "שמן זית",
-      "category": "מזווה ויבשים",
+      "category": "מגירת בקבוקים",
       "inStock": true,
       "qty": 1,
-      "store": "סופר"
+      "store": "סופר",
+      "stockQty": ""
     },
     {
       "id": "19",
@@ -337,8 +341,8 @@
     },
     {
       "id": "1798276211735",
-      "name": "שוקולית",
-      "category": "שתיה חמה",
+      "name": "שוקו",
+      "category": "מוצרי חלב",
       "store": "סופר",
       "inStock": true,
       "stockQty": "",
@@ -581,7 +585,7 @@
     {
       "id": "1798276400430",
       "name": "מלח דק",
-      "category": "מזווה ויבשים",
+      "category": "תבלינים",
       "store": "סופר",
       "inStock": true,
       "stockQty": "",
@@ -590,7 +594,7 @@
     {
       "id": "1798276404352",
       "name": "פלפל שחור",
-      "category": "מזווה ויבשים",
+      "category": "תבלינים",
       "store": "סופר",
       "inStock": true,
       "stockQty": "",
@@ -599,7 +603,7 @@
     {
       "id": "1798276408309",
       "name": "פפריקה",
-      "category": "מזווה ויבשים",
+      "category": "תבלינים",
       "store": "סופר",
       "inStock": true,
       "stockQty": "",
@@ -608,7 +612,7 @@
     {
       "id": "1798276423138",
       "name": "כורכום",
-      "category": "מזווה ויבשים",
+      "category": "תבלינים",
       "store": "סופר",
       "inStock": true,
       "stockQty": "",
@@ -617,7 +621,7 @@
     {
       "id": "1798276427068",
       "name": "כמון",
-      "category": "מזווה ויבשים",
+      "category": "תבלינים",
       "store": "סופר",
       "inStock": true,
       "stockQty": "",
@@ -626,7 +630,7 @@
     {
       "id": "1798276430804",
       "name": "קינמון",
-      "category": "מזווה ויבשים",
+      "category": "תבלינים",
       "store": "סופר",
       "inStock": true,
       "stockQty": "",
@@ -635,7 +639,7 @@
     {
       "id": "1798276434673",
       "name": "שמן קנולה",
-      "category": "מזווה ויבשים",
+      "category": "מגירת בקבוקים",
       "store": "סופר",
       "inStock": true,
       "stockQty": "",
@@ -662,7 +666,7 @@
     {
       "id": "1798276446748",
       "name": "דבש",
-      "category": "מזווה ויבשים",
+      "category": "מגירת בקבוקים",
       "store": "סופר",
       "inStock": true,
       "stockQty": "",
@@ -670,7 +674,7 @@
     },
     {
       "id": "1798276450775",
-      "name": "סירופ בטעם מייפל",
+      "name": "מייפל טבעי",
       "category": "מזווה ויבשים",
       "store": "סופר",
       "inStock": true,
@@ -715,7 +719,7 @@
     },
     {
       "id": "1798276481360",
-      "name": "תה ליפטון",
+      "name": "תה",
       "category": "שתיה חמה",
       "store": "סופר",
       "inStock": true,
@@ -752,7 +756,7 @@
     {
       "id": "1798276511576",
       "name": "פריכיות",
-      "category": "חטיפים ומתוקים",
+      "category": "מגירת חטיפים",
       "store": "סופר",
       "inStock": true,
       "stockQty": "",
@@ -761,7 +765,7 @@
     {
       "id": "1798276518778",
       "name": "בייגלה",
-      "category": "חטיפים ומתוקים",
+      "category": "מגירת חטיפים",
       "store": "סופר",
       "inStock": true,
       "stockQty": "",
@@ -815,7 +819,7 @@
     {
       "id": "1798276558188",
       "name": "במבה",
-      "category": "חטיפים ומתוקים",
+      "category": "מגירת חטיפים",
       "store": "סופר",
       "inStock": true,
       "stockQty": "",
@@ -824,7 +828,7 @@
     {
       "id": "1798276565765",
       "name": "דובונים",
-      "category": "חטיפים ומתוקים",
+      "category": "מגירת חטיפים",
       "store": "סופר",
       "inStock": true,
       "stockQty": "",
@@ -851,7 +855,7 @@
     {
       "id": "1798276584776",
       "name": "סמוצ'י פירות",
-      "category": "חטיפים ומתוקים",
+      "category": "מגירת חטיפים",
       "store": "סופר",
       "inStock": true,
       "stockQty": "",
@@ -993,54 +997,216 @@
       "qty": 1
     },
     {
-      "id": "1798276914869",
-      "name": "תה ארל גריי",
-      "category": "שתיה חמה",
+      "id": "1798277787685",
+      "name": "זעתר",
+      "category": "תבלינים",
       "store": "סופר",
       "inStock": true,
       "stockQty": "",
       "qty": 1
     },
     {
-      "id": "1798276956270",
-      "name": "תה קמומיל",
-      "category": "שתיה חמה",
+      "id": "1798277799418",
+      "name": "שעועית לבנה",
+      "category": "קטניות",
       "store": "סופר",
       "inStock": true,
       "stockQty": "",
       "qty": 1
     },
     {
-      "id": "1798276967517",
-      "name": "תה לימונית לואיזה",
-      "category": "שתיה חמה",
+      "id": "1798277806305",
+      "name": "שעועית שחורה",
+      "category": "קטניות",
       "store": "סופר",
       "inStock": true,
       "stockQty": "",
       "qty": 1
     },
     {
-      "id": "1798277088303",
-      "name": "אבקת כביסה מקסימה",
-      "category": "כביסה",
+      "id": "1798277814810",
+      "name": "שעועית אדומה",
+      "category": "קטניות",
       "store": "סופר",
       "inStock": true,
       "stockQty": "",
       "qty": 1
     },
     {
-      "id": "1798277104395",
-      "name": "מסיר כתמים לבנים וניש",
-      "category": "כביסה",
+      "id": "1798277818408",
+      "name": "עדשים ירוקות",
+      "category": "קטניות",
       "store": "סופר",
       "inStock": true,
       "stockQty": "",
       "qty": 1
     },
     {
-      "id": "1798277116661",
-      "name": "מסיר כתמים צבעוני וניש",
-      "category": "כביסה",
+      "id": "1798277821431",
+      "name": "עדשים כתומות",
+      "category": "קטניות",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798277824177",
+      "name": "אפונה יבשה",
+      "category": "קטניות",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798277827186",
+      "name": "חומוס יבש",
+      "category": "קטניות",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798277833595",
+      "name": "רוטב סויה",
+      "category": "מגירת בקבוקים",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798277836334",
+      "name": "סילאן",
+      "category": "מגירת בקבוקים",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798277839497",
+      "name": "רוטב צ'ילי מתוק",
+      "category": "מגירת בקבוקים",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798277842433",
+      "name": "רוטב טריאקי",
+      "category": "מגירת בקבוקים",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798277848810",
+      "name": "סלים דליס חלב",
+      "category": "מגירת חטיפים",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798277851657",
+      "name": "סלים דליס מריר",
+      "category": "מגירת חטיפים",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798277854818",
+      "name": "סלים דליס שוקולד לבן",
+      "category": "מגירת חטיפים",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798277858167",
+      "name": "ביסקוויטים",
+      "category": "מגירת חטיפים",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798277861766",
+      "name": "צימוקים",
+      "category": "מגירת חטיפים",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798277865515",
+      "name": "בננות יבשות",
+      "category": "מגירת חטיפים",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798277869463",
+      "name": "סקיטלס חמוץ",
+      "category": "מגירת חטיפים",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798277877319",
+      "name": "פסטה צדפים קטנים",
+      "category": "פסטות",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798277880766",
+      "name": "פסטה ספגטי",
+      "category": "פסטות",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798277884435",
+      "name": "פסטה צדפים גדולים",
+      "category": "פסטות",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798277888361",
+      "name": "פסטה ריגטוני קצר",
+      "category": "פסטות",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798277892277",
+      "name": "פסטה לינגוויני",
+      "category": "פסטות",
       "store": "סופר",
       "inStock": true,
       "stockQty": "",
