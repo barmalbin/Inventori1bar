@@ -52,7 +52,7 @@
       "id": "5",
       "name": "יוגורט",
       "category": "מוצרי חלב",
-      "inStock": false,
+      "inStock": true,
       "qty": 4,
       "store": "סופר"
     },
@@ -60,7 +60,7 @@
       "id": "6",
       "name": "קוטג׳",
       "category": "מוצרי חלב",
-      "inStock": false,
+      "inStock": true,
       "qty": 2,
       "store": "סופר"
     },
@@ -68,7 +68,7 @@
       "id": "7",
       "name": "בננות",
       "category": "ירקות ופירות",
-      "inStock": false,
+      "inStock": true,
       "qty": 4,
       "store": "ירקן",
       "stockQty": ""
@@ -87,7 +87,8 @@
       "category": "ירקות ופירות",
       "inStock": true,
       "qty": 3,
-      "store": "ירקן"
+      "store": "סופר",
+      "stockQty": ""
     },
     {
       "id": "10",
@@ -310,33 +311,6 @@
       "qty": 1
     },
     {
-      "id": "1798276186404",
-      "name": "דנונה יווני",
-      "category": "מוצרי חלב",
-      "store": "סופר",
-      "inStock": true,
-      "stockQty": "",
-      "qty": 1
-    },
-    {
-      "id": "1798276188494",
-      "name": "יופלה",
-      "category": "מוצרי חלב",
-      "store": "סופר",
-      "inStock": true,
-      "stockQty": "",
-      "qty": 1
-    },
-    {
-      "id": "1798276207498",
-      "name": "גמדים",
-      "category": "מוצרי חלב",
-      "store": "סופר",
-      "inStock": true,
-      "stockQty": "",
-      "qty": 1
-    },
-    {
       "id": "1798276209660",
       "name": "מילקי",
       "category": "מוצרי חלב",
@@ -403,7 +377,7 @@
       "id": "1798276254787",
       "name": "תפוח אדמה",
       "category": "ירקות ופירות",
-      "store": "ירקן",
+      "store": "סופר",
       "inStock": true,
       "stockQty": "",
       "qty": 1
@@ -421,7 +395,7 @@
       "id": "1798276263715",
       "name": "פלפל אדום",
       "category": "ירקות ופירות",
-      "store": "ירקן",
+      "store": "סופר",
       "inStock": true,
       "stockQty": "",
       "qty": 1
@@ -439,7 +413,7 @@
       "id": "1798276285620",
       "name": "אגסים",
       "category": "ירקות ופירות",
-      "store": "ירקן",
+      "store": "סופר",
       "inStock": true,
       "stockQty": "",
       "qty": 1
@@ -456,15 +430,6 @@
     {
       "id": "1798276294742",
       "name": "ענבים",
-      "category": "ירקות ופירות",
-      "store": "ירקן",
-      "inStock": true,
-      "stockQty": "",
-      "qty": 1
-    },
-    {
-      "id": "1798276299244",
-      "name": "פטריות",
       "category": "ירקות ופירות",
       "store": "ירקן",
       "inStock": true,
@@ -862,7 +827,7 @@
       "id": "1798276595013",
       "name": "מגבוני האגיס",
       "category": "פארם",
-      "store": "סופר פארם",
+      "store": "סופר",
       "inStock": true,
       "stockQty": "",
       "qty": 1
@@ -1420,6 +1385,24 @@
       "id": "1798280756859",
       "name": "משחת שיניים 2-6",
       "category": "פארם",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798284069276",
+      "name": "דנונה תות עם קורנפלקס",
+      "category": "מוצרי חלב",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798284208978",
+      "name": "פלפל צהוב",
+      "category": "ירקות ופירות",
       "store": "סופר",
       "inStock": true,
       "stockQty": "",
