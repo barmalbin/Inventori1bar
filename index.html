@@ -969,4 +969,82 @@
         path: document.getElementById('gh-path').value.trim() || 'data.json',
         token: document.getElementById('gh-token').value.trim()
       };
-      localStorage.
+      localStorage.setItem(GH_KEY, JSON.stringify(cfg));
+      return cfg;
+    }
+
+    function toBase64Utf8(str) {
+      return btoa(unescape(encodeURIComponent(str)));
+    }
+
+    function fromBase64Utf8(b64) {
+      return decodeURIComponent(escape(atob(b64.replace(/\n/g, ''))));
+    }
+
+    document.getElementById('gh-save-btn').addEventListener('click', async () => {
+      const { owner, repo, path, token } = getGhConfig();
+      if (!owner || !repo || !token) return showToast('יש למלא את כל פרטי GitHub');
+      const url = `https://api.github.com/repos/${owner}/${repo}/contents/${path}`;
+      const headers = {
+        Authorization: `Bearer ${token}`,
+        Accept: 'application/vnd.github+json',
+        'Content-Type': 'application/json'
+      };
+      try {
+        let sha;
+        const getRes = await fetch(url, { headers, cache: 'no-store' });
+        if (getRes.ok) {
+          const data = await getRes.json();
+          sha = data.sha;
+        }
+        const putRes = await fetch(url, {
+          method: 'PUT',
+          headers,
+          body: JSON.stringify({
+            message: 'Update inventory data',
+            content: toBase64Utf8(JSON.stringify(state, null, 2)),
+            ...(sha ? { sha } : {})
+          })
+        });
+        if (putRes.ok) {
+          showToast('נשמר ל-GitHub בהצלחה');
+        } else {
+          const err = await putRes.json().catch(() => ({}));
+          alert(`שגיאה ${putRes.status}: ${err.message || 'לא ידוע'}`);
+        }
+      } catch (e) {
+        alert(`שגיאת חיבור: ${e.message}`);
+      }
+    });
+
+    document.getElementById('gh-load-btn').addEventListener('click', async () => {
+      const { owner, repo, path, token } = getGhConfig();
+      if (!owner || !repo || !token) return showToast('יש למלא את כל פרטי GitHub');
+      const url = `https://api.github.com/repos/${owner}/${repo}/contents/${path}`;
+      try {
+        const res = await fetch(url, {
+          headers: {
+            Authorization: `Bearer ${token}`,
+            Accept: 'application/vnd.github+json'
+          },
+          cache: 'no-store'
+        });
+        if (!res.ok) return showToast('לא נמצא קובץ גיבוי');
+        const data = await res.json();
+        const parsed = JSON.parse(fromBase64Utf8(data.content));
+        if (Array.isArray(parsed.categories) && Array.isArray(parsed.items)) {
+          state = parsed;
+          saveState();
+          renderAll();
+          showToast('נטען מ-GitHub בהצלחה');
+        }
+      } catch {
+        showToast('שגיאה בטעינה');
+      }
+    });
+
+    loadGhConfig();
+    renderAll();
+  </script>
+</body>
+</html>
