@@ -1,283 +1,108 @@
 {
   "categories": [
-    "מוצרי חלב",
+    "חלב וביצים",
     "ירקות ופירות",
-    "מזווה ויבשים",
-    "מקפיא",
-    "שתיה חמה",
-    "אפיה",
-    "קטניות",
-    "בשר",
-    "חטיפים ומתוקים",
-    "ניקיון",
-    "פארם",
-    "כביסה"
+    "מזווה",
+    "ניקיון ופארם"
   ],
   "items": [
     {
       "id": "1",
-      "name": "ביצים",
-      "category": "מוצרי חלב",
-      "inStock": true,
-      "qty": 1,
-      "store": "ירקן"
-    },
-    {
-      "id": "2",
-      "name": "גבינה לבנה",
-      "category": "מוצרי חלב",
-      "inStock": true,
-      "qty": 1,
-      "store": "סופר"
-    },
-    {
-      "id": "3",
       "name": "חלב",
-      "category": "מוצרי חלב",
-      "inStock": true,
-      "qty": 2,
-      "store": "סופר"
-    },
-    {
-      "id": "4",
-      "name": "חמאה",
-      "category": "מוצרי חלב",
-      "inStock": true,
-      "qty": 1,
-      "store": "סופר"
-    },
-    {
-      "id": "5",
-      "name": "יוגורט",
-      "category": "מוצרי חלב",
-      "inStock": false,
-      "qty": 4,
-      "store": "סופר"
-    },
-    {
-      "id": "6",
-      "name": "קוטג׳",
-      "category": "מוצרי חלב",
-      "inStock": false,
-      "qty": 2,
-      "store": "סופר"
-    },
-    {
-      "id": "7",
-      "name": "בננות",
-      "category": "ירקות ופירות",
-      "inStock": false,
-      "qty": 4,
-      "store": "ירקן",
-      "stockQty": ""
-    },
-    {
-      "id": "8",
-      "name": "בצל",
-      "category": "ירקות ופירות",
-      "inStock": true,
-      "qty": 3,
-      "store": "ירקן"
-    },
-    {
-      "id": "9",
-      "name": "לימון",
-      "category": "ירקות ופירות",
-      "inStock": true,
-      "qty": 3,
-      "store": "ירקן"
-    },
-    {
-      "id": "10",
-      "name": "מלפפונים",
-      "category": "ירקות ופירות",
-      "inStock": true,
-      "qty": 5,
-      "store": "ירקן"
-    },
-    {
-      "id": "11",
-      "name": "עגבניות",
-      "category": "ירקות ופירות",
-      "inStock": true,
-      "qty": 5,
-      "store": "ירקן"
-    },
-    {
-      "id": "12",
-      "name": "תפוחים",
-      "category": "ירקות ופירות",
-      "inStock": true,
-      "qty": 4,
-      "store": "ירקן"
-    },
-    {
-      "id": "13",
-      "name": "אורז",
-      "category": "מזווה ויבשים",
-      "inStock": true,
-      "qty": 1,
-      "store": "סופר"
-    },
-    {
-      "id": "14",
-      "name": "טונה",
-      "category": "מזווה ויבשים",
-      "inStock": true,
-      "qty": 2,
-      "store": "סופר"
-    },
-    {
-      "id": "15",
-      "name": "פסטה",
-      "category": "מזווה ויבשים",
-      "inStock": true,
-      "qty": 2,
-      "store": "סופר"
-    },
-    {
-      "id": "16",
-      "name": "קמח",
-      "category": "מזווה ויבשים",
-      "inStock": true,
-      "qty": 1,
-      "store": "סופר"
-    },
-    {
-      "id": "17",
-      "name": "רוטב עגבניות",
-      "category": "מזווה ויבשים",
-      "inStock": true,
-      "qty": 2,
-      "store": "סופר"
-    },
-    {
-      "id": "18",
-      "name": "שמן זית",
-      "category": "מזווה ויבשים",
-      "inStock": true,
-      "qty": 1,
-      "store": "סופר"
-    },
-    {
-      "id": "19",
-      "name": "מרכך כביסה",
-      "category": "כביסה",
-      "inStock": true,
-      "qty": 1,
-      "store": "סופר"
-    },
-    {
-      "id": "20",
-      "name": "משחת שיניים",
-      "category": "פארם",
-      "inStock": true,
-      "qty": 1,
-      "store": "סופר"
-    },
-    {
-      "id": "21",
-      "name": "נייר טואלט",
-      "category": "פארם",
-      "inStock": true,
-      "qty": 1,
-      "store": "סופר"
-    },
-    {
-      "id": "22",
-      "name": "סבון כלים",
-      "category": "ניקיון",
-      "inStock": true,
-      "qty": 1,
-      "store": "סופר"
-    },
-    {
-      "id": "23",
-      "name": "שמפו",
-      "category": "פארם",
-      "inStock": true,
-      "qty": 1,
-      "store": "סופר"
-    },
-    {
-      "id": "24",
-      "name": "אפונה קפואה",
-      "category": "מקפיא",
-      "inStock": true,
-      "qty": 1,
-      "store": "סופר"
-    },
-    {
-      "id": "25",
-      "name": "בורקס קפוא",
-      "category": "מקפיא",
-      "inStock": true,
-      "qty": 1,
-      "store": "סופר"
-    },
-    {
-      "id": "26",
-      "name": "שניצל",
-      "category": "בשר",
-      "inStock": true,
-      "qty": 1,
-      "store": "סופר",
-      "stockQty": ""
-    },
-    {
-      "id": "27",
-      "name": "תירס קפוא",
-      "category": "מקפיא",
-      "inStock": true,
-      "qty": 1,
-      "store": "סופר"
-    },
-    {
-      "id": "i_1798232284576_hu2l",
-      "name": "גבינה צהובה 400 גרם",
-      "category": "מוצרי חלב",
-      "inStock": true,
-      "qty": 1,
-      "store": "סופר"
-    },
-    {
-      "id": "i_1798232315660_y63v",
-      "name": "טיטולים האגיס מידה 5",
-      "category": "פארם",
-      "inStock": true,
-      "qty": 1,
-      "store": "סופר פארם"
-    },
-    {
-      "id": "i_1798232336378_l85l",
-      "name": "תחתוני לילה מידה 13+",
-      "category": "פארם",
-      "inStock": true,
-      "qty": 1,
-      "store": "סופר"
-    },
-    {
-      "id": "i_1798232363605_jvuw",
-      "name": "תחתוני לילה 4-7",
-      "category": "פארם",
-      "inStock": true,
-      "qty": 1,
-      "store": "סופר פארם"
-    },
-    {
-      "id": "1798266952447",
-      "name": "קטשופ",
-      "category": "מזווה ויבשים",
+      "category": "חלב וביצים",
       "store": "סופר",
       "inStock": true,
+      "stockQty": "2",
       "qty": 1
     },
     {
-      "id": "1798266960202",
-      "name": "מיונז",
-      "category": "מזווה ויבשים",
+      "id": "2",
+      "name": "ביצים",
+      "category": "חלב וביצים",
       "store": "סופר",
       "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "3",
+      "name": "מלפפון",
+      "category": "ירקות ופירות",
+      "store": "ירקן",
+      "inStock": false,
+      "stockQty": "",
+      "qty": 5
+    },
+    {
+      "id": "4",
+      "name": "עגבנייה",
+      "category": "ירקות ופירות",
+      "store": "ירקן",
+      "inStock": true,
+      "stockQty": "4",
+      "qty": 4
+    },
+    {
+      "id": "5",
+      "name": "אורז",
+      "category": "מזווה",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "6",
+      "name": "שמפו",
+      "category": "ניקיון ופארם",
+      "store": "סופר פארם",
+      "inStock": false,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798275597161",
+      "name": "גבינה לבנה 5%",
+      "category": "חלב וביצים",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798275613649",
+      "name": "קוטג' 5%",
+      "category": "חלב וביצים",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798275615918",
+      "name": "גבינה צהובה עמק",
+      "category": "חלב וביצים",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798275618186",
+      "name": "גבינה בולגרית",
+      "category": "חלב וביצים",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798275958134",
+      "name": "גבינת שמנת",
+      "category": "חלב וביצים",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
       "qty": 1
     }
   ]
