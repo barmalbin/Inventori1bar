@@ -73,7 +73,7 @@
       margin-bottom: 10px;
     }
 
-    input[type="text"], select {
+    input[type="text"], input[type="number"], select {
       font-family: inherit;
       font-size: 13px;
       padding: 7px 10px;
@@ -84,7 +84,7 @@
       outline: none;
     }
 
-    input[type="text"]:focus, select:focus {
+    input[type="text"]:focus, input[type="number"]:focus, select:focus {
       border-color: var(--accent);
     }
 
@@ -169,6 +169,7 @@
       display: flex;
       align-items: center;
       gap: 4px;
+      cursor: pointer;
     }
 
     .item-name {
@@ -190,8 +191,9 @@
     }
 
     .status-btn {
-      min-width: 44px;
-      padding: 5px 8px;
+      min-width: 48px;
+      min-height: 26px;
+      padding: 4px 8px;
       border-radius: 8px;
       border: none;
       font-family: inherit;
@@ -199,9 +201,11 @@
       font-weight: 700;
       cursor: pointer;
       flex-shrink: 0;
+      text-align: center;
     }
 
-    .status-in { background: var(--ok-bg); color: var(--ok-text); }
+    .status-qty { background: var(--ok-bg); color: var(--ok-text); }
+    .status-empty { background: transparent; color: var(--muted); }
     .status-out { background: var(--out-bg); color: var(--out-text); }
 
     /* Shopping Page */
@@ -457,7 +461,7 @@
       <h3>סנכרון וגיבוי ל-GitHub</h3>
       <div class="stack">
         <input type="text" id="gh-owner" placeholder="שם משתמש (למשל barmalbin)" />
-        <input type="text" id="gh-repo" placeholder="שם מאגר (למשל inventorybar)" />
+        <input type="text" id="gh-repo" placeholder="שם מאגר (למשל Inventori1bar)" />
         <input type="text" id="gh-path" placeholder="שם קובץ גיבוי (למשל data.json)" />
         <input type="text" id="gh-token" placeholder="Personal Access Token" />
         <div class="row">
@@ -505,6 +509,13 @@
             <option value="סופר פארם">סופר פארם</option>
           </select>
         </div>
+        <div>
+          <label class="label">כמות במלאי (השאירי ריק כדי שלא יהיה כתוב כלום)</label>
+          <div class="row" style="align-items:center;">
+            <input type="number" id="modal-stock-qty" min="0" inputmode="numeric" placeholder="למשל: 2" style="flex:1;" />
+            <button type="button" class="btn btn-danger" id="modal-add-list-btn">הוסף לרשימה</button>
+          </div>
+        </div>
         <div class="row" style="margin-top:6px; justify-content:space-between;">
           <div class="row">
             <button class="btn" id="modal-save-btn">שמור</button>
@@ -526,12 +537,12 @@
     const defaultState = {
       categories: ['חלב וביצים', 'ירקות ופירות', 'מזווה', 'ניקיון ופארם'],
       items: [
-        { id: '1', name: 'חלב', category: 'חלב וביצים', store: 'סופר', inStock: true, qty: 1 },
-        { id: '2', name: 'ביצים', category: 'חלב וביצים', store: 'סופר', inStock: true, qty: 1 },
-        { id: '3', name: 'מלפפון', category: 'ירקות ופירות', store: 'ירקן', inStock: false, qty: 5 },
-        { id: '4', name: 'עגבנייה', category: 'ירקות ופירות', store: 'ירקן', inStock: true, qty: 4 },
-        { id: '5', name: 'אורז', category: 'מזווה', store: 'סופר', inStock: true, qty: 1 },
-        { id: '6', name: 'שמפו', category: 'ניקיון ופארם', store: 'סופר פארם', inStock: false, qty: 1 }
+        { id: '1', name: 'חלב', category: 'חלב וביצים', store: 'סופר', inStock: true, stockQty: '2', qty: 1 },
+        { id: '2', name: 'ביצים', category: 'חלב וביצים', store: 'סופר', inStock: true, stockQty: '', qty: 1 },
+        { id: '3', name: 'מלפפון', category: 'ירקות ופירות', store: 'ירקן', inStock: false, stockQty: '', qty: 5 },
+        { id: '4', name: 'עגבנייה', category: 'ירקות ופירות', store: 'ירקן', inStock: true, stockQty: '4', qty: 4 },
+        { id: '5', name: 'אורז', category: 'מזווה', store: 'סופר', inStock: true, stockQty: '', qty: 1 },
+        { id: '6', name: 'שמפו', category: 'ניקיון ופארם', store: 'סופר פארם', inStock: false, stockQty: '', qty: 1 }
       ]
     };
 
@@ -611,17 +622,29 @@
         );
 
         const rowsHtml = items.length
-          ? items.map(it => `
-            <div class="item-row" data-id="${escapeHtml(it.id)}">
-              <div class="item-name-wrap">
-                <span class="item-name" title="${escapeHtml(it.name)}">${escapeHtml(it.name)}</span>
-                <button class="edit-btn" data-action="edit" data-id="${escapeHtml(it.id)}" title="ערוך">✏️</button>
-              </div>
-              <button class="status-btn ${it.inStock ? 'status-in' : 'status-out'}" data-action="toggle" data-id="${escapeHtml(it.id)}">
-                ${it.inStock ? 'יש' : 'אין'}
-              </button>
-            </div>
-          `).join('')
+          ? items.map(it => {
+              let badgeClass = 'status-empty';
+              let badgeText = '';
+              if (!it.inStock) {
+                badgeClass = 'status-out';
+                badgeText = 'ברשימה';
+              } else if (it.stockQty !== undefined && it.stockQty !== null && String(it.stockQty).trim() !== '') {
+                badgeClass = 'status-qty';
+                badgeText = escapeHtml(String(it.stockQty).trim());
+              }
+
+              return `
+                <div class="item-row" data-id="${escapeHtml(it.id)}">
+                  <div class="item-name-wrap" data-action="edit" data-id="${escapeHtml(it.id)}">
+                    <span class="item-name" title="${escapeHtml(it.name)}">${escapeHtml(it.name)}</span>
+                    <button class="edit-btn" data-action="edit" data-id="${escapeHtml(it.id)}" title="ערוך">✏️</button>
+                  </div>
+                  <button class="status-btn ${badgeClass}" data-action="edit" data-id="${escapeHtml(it.id)}">
+                    ${badgeText}
+                  </button>
+                </div>
+              `;
+            }).join('')
           : `<div class="empty-note">אין פריטים</div>`;
 
         return `
@@ -653,7 +676,7 @@
               return `
                 <div class="shop-row">
                   <div class="shop-left">
-                    <button class="check-circle" data-action="restock" data-id="${escapeHtml(it.id)}" title="סמן שיש במלאי"></button>
+                    <button class="check-circle" data-action="restock" data-id="${escapeHtml(it.id)}" title="סמן שחזר למלאי"></button>
                     <span class="item-name">${escapeHtml(it.name)}</span>
                   </div>
                   <select class="qty-select" data-action="qty" data-id="${escapeHtml(it.id)}">
@@ -698,20 +721,10 @@
 
     // Event Delegation: Inventory
     document.getElementById('excel-board').addEventListener('click', e => {
-      const btn = e.target.closest('button[data-action]');
-      if (!btn) return;
-      const id = btn.dataset.id;
-      const item = state.items.find(x => x.id === id);
-      if (!item) return;
-
-      if (btn.dataset.action === 'toggle') {
-        item.inStock = !item.inStock;
-        if (!item.inStock && !item.qty) item.qty = 1;
-        saveState();
-        renderAll();
-      } else if (btn.dataset.action === 'edit') {
-        openModal(item);
-      }
+      const target = e.target.closest('[data-action="edit"]');
+      if (!target) return;
+      const item = state.items.find(x => x.id === target.dataset.id);
+      if (item) openModal(item);
     });
 
     // Event Delegation: Shopping
@@ -726,7 +739,7 @@
           item.inStock = true;
           saveState();
           renderAll();
-          showToast(`${item.name} חזר למלאי`);
+          showToast(`${item.name} הוסר מהרשימה`);
         }
       } else if (btn.dataset.action === 'copy') {
         const store = btn.dataset.store;
@@ -756,6 +769,8 @@
     const modalName = document.getElementById('modal-name');
     const modalCat = document.getElementById('modal-cat');
     const modalStore = document.getElementById('modal-store');
+    const modalStockQty = document.getElementById('modal-stock-qty');
+    const modalAddListBtn = document.getElementById('modal-add-list-btn');
     const modalDelete = document.getElementById('modal-delete-btn');
 
     function openModal(item = null) {
@@ -766,12 +781,16 @@
         modalName.value = item.name;
         modalCat.value = item.category;
         modalStore.value = item.store;
+        modalStockQty.value = (item.inStock && item.stockQty !== undefined && item.stockQty !== null) ? item.stockQty : '';
+        modalAddListBtn.style.display = 'inline-block';
         modalDelete.style.display = 'inline-block';
       } else {
         editingItemId = null;
         modalTitle.textContent = 'הוספת פריט חדש';
         modalName.value = '';
         modalStore.value = 'סופר';
+        modalStockQty.value = '';
+        modalAddListBtn.style.display = 'inline-block';
         modalDelete.style.display = 'none';
       }
       backdrop.classList.add('open');
@@ -785,7 +804,43 @@
     document.getElementById('open-add-modal').addEventListener('click', () => openModal(null));
     document.getElementById('modal-cancel-btn').addEventListener('click', closeModal);
 
+    // שמירת פריט (מעביר אוטומטית למצב "במלאי" עם הכמות שהוזנה או ריק)
     document.getElementById('modal-save-btn').addEventListener('click', () => {
+      const name = modalName.value.trim();
+      if (!name) return showToast('יש להזין שם פריט');
+      const category = modalCat.value;
+      const store = modalStore.value;
+      const stockQty = modalStockQty.value.trim();
+
+      if (editingItemId) {
+        const item = state.items.find(x => x.id === editingItemId);
+        if (item) {
+          item.name = name;
+          item.category = category;
+          item.store = store;
+          item.stockQty = stockQty;
+          item.inStock = true;
+        }
+        showToast('הפריט עודכן');
+      } else {
+        state.items.push({
+          id: String(Date.now()),
+          name,
+          category,
+          store,
+          inStock: true,
+          stockQty,
+          qty: 1
+        });
+        showToast('הפריט נוסף');
+      }
+      saveState();
+      renderAll();
+      closeModal();
+    });
+
+    // כפתור "הוסף לרשימה" בתוך עריכת הפריט
+    modalAddListBtn.addEventListener('click', () => {
       const name = modalName.value.trim();
       if (!name) return showToast('יש להזין שם פריט');
       const category = modalCat.value;
@@ -797,22 +852,25 @@
           item.name = name;
           item.category = category;
           item.store = store;
+          item.inStock = false;
+          item.stockQty = '';
+          if (!item.qty) item.qty = 1;
         }
-        showToast('הפריט עודכן');
       } else {
         state.items.push({
           id: String(Date.now()),
           name,
           category,
           store,
-          inStock: true,
+          inStock: false,
+          stockQty: '',
           qty: 1
         });
-        showToast('הפריט נוסף');
       }
       saveState();
       renderAll();
       closeModal();
+      showToast(`${name} נוסף לרשימה`);
     });
 
     modalDelete.addEventListener('click', () => {
@@ -916,47 +974,53 @@
     }
 
     document.getElementById('gh-save-btn').addEventListener('click', async () => {
-  const { owner, repo, path, token } = getGhConfig();
-  if (!owner || !repo || !token) return showToast('יש למלא את כל פרטי GitHub');
-  const url = `https://api.github.com/repos/${owner}/${repo}/contents/${path}`;
-  const headers = {
-    Authorization: `Bearer ${token}`,
-    Accept: 'application/vnd.github+json',
-    'Content-Type': 'application/json'
-  };
-  try {
-    let sha;
-    const getRes = await fetch(url, { headers, cache: 'no-store' });
-    if (getRes.ok) {
-      const data = await getRes.json();
-      sha = data.sha;
-    }
-    const putRes = await fetch(url, {
-      method: 'PUT',
-      headers,
-      body: JSON.stringify({
-        message: 'Update inventory data',
-        content: toBase64Utf8(JSON.stringify(state, null, 2)),
-        ...(sha ? { sha } : {})
-      })
+      const { owner, repo, path, token } = getGhConfig();
+      if (!owner || !repo || !token) return showToast('יש למלא את כל פרטי GitHub');
+      const url = `https://api.github.com/repos/${owner}/${repo}/contents/${path}`;
+      const headers = {
+        Authorization: `Bearer ${token}`,
+        Accept: 'application/vnd.github+json',
+        'Content-Type': 'application/json'
+      };
+      try {
+        let sha;
+        const getRes = await fetch(url, { headers, cache: 'no-store' });
+        if (getRes.ok) {
+          const data = await getRes.json();
+          sha = data.sha;
+        }
+        const putRes = await fetch(url, {
+          method: 'PUT',
+          headers,
+          body: JSON.stringify({
+            message: 'Update inventory data',
+            content: toBase64Utf8(JSON.stringify(state, null, 2)),
+            ...(sha ? { sha } : {})
+          })
+        });
+        if (putRes.ok) {
+          showToast('נשמר ל-GitHub בהצלחה');
+        } else {
+          const err = await putRes.json().catch(() => ({}));
+          alert(`שגיאה ${putRes.status}: ${err.message || 'לא ידוע'}`);
+        }
+      } catch (e) {
+        alert(`שגיאת חיבור: ${e.message}`);
+      }
     });
-    if (putRes.ok) {
-      showToast('נשמר ל-GitHub בהצלחה');
-    } else {
-      const err = await putRes.json().catch(() => ({}));
-      alert(`שגיאה ${putRes.status}: ${err.message || 'לא ידוע'}`);
-    }
-  } catch (e) {
-    alert(`שגיאת חיבור: ${e.message}`);
-  }
-});
 
     document.getElementById('gh-load-btn').addEventListener('click', async () => {
       const { owner, repo, path, token } = getGhConfig();
       if (!owner || !repo || !token) return showToast('יש למלא את כל פרטי GitHub');
       const url = `https://api.github.com/repos/${owner}/${repo}/contents/${path}`;
       try {
-        const res = await fetch(url, { headers: { Authorization: `token ${token}` } });
+        const res = await fetch(url, {
+          headers: {
+            Authorization: `Bearer ${token}`,
+            Accept: 'application/vnd.github+json'
+          },
+          cache: 'no-store'
+        });
         if (!res.ok) return showToast('לא נמצא קובץ גיבוי');
         const data = await res.json();
         const parsed = JSON.parse(fromBase64Utf8(data.content));
