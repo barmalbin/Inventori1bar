@@ -141,11 +141,12 @@
     },
     {
       "id": "16",
-      "name": "קמח",
-      "category": "מזווה ויבשים",
+      "name": "קמח רגיל",
+      "category": "אפיה",
       "inStock": true,
       "qty": 1,
-      "store": "סופר"
+      "store": "סופר",
+      "stockQty": ""
     },
     {
       "id": "17",
@@ -1207,6 +1208,159 @@
       "id": "1798277892277",
       "name": "פסטה לינגוויני",
       "category": "פסטות",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798279620888",
+      "name": "קמח תופח",
+      "category": "אפיה",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798279632972",
+      "name": "אבקת סוכר",
+      "category": "אפיה",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798279640901",
+      "name": "אבקת אפיה",
+      "category": "אפיה",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798279644315",
+      "name": "קורנפלור",
+      "category": "אפיה",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798279648559",
+      "name": "קקאו",
+      "category": "אפיה",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798279652417",
+      "name": "סוכר וניל",
+      "category": "אפיה",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798279656274",
+      "name": "שמרים יבשים",
+      "category": "אפיה",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798279668992",
+      "name": "עגבניות שרי",
+      "category": "ירקות ופירות",
+      "store": "ירקן",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798279672997",
+      "name": "שוקולית",
+      "category": "שתיה חמה",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798279676945",
+      "name": "תה ליפטון",
+      "category": "שתיה חמה",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798279680986",
+      "name": "תה ארל גריי",
+      "category": "שתיה חמה",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798279684823",
+      "name": "תה קמומיל",
+      "category": "שתיה חמה",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798279688990",
+      "name": "תה לימונית לואיזה",
+      "category": "שתיה חמה",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798279692939",
+      "name": "רכז תפוזים קפוא",
+      "category": "מקפיא",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798279696739",
+      "name": "קוביות מנגו",
+      "category": "מקפיא",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798279700566",
+      "name": "לחם אחיד",
+      "category": "מקפיא",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798279704571",
+      "name": "פיתות מיני",
+      "category": "מקפיא",
       "store": "סופר",
       "inStock": true,
       "stockQty": "",
