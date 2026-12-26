@@ -573,7 +573,7 @@
     },
     {
       "id": "1798276408309",
-      "name": "פפריקה",
+      "name": "פפריקה מתוקה",
       "category": "תבלינים",
       "store": "סופר",
       "inStock": true,
@@ -1403,6 +1403,60 @@
       "id": "1798284208978",
       "name": "פלפל צהוב",
       "category": "ירקות ופירות",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798286029916",
+      "name": "מלח גס",
+      "category": "תבלינים",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798286035455",
+      "name": "אבקת שום",
+      "category": "תבלינים",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798286036983",
+      "name": "גריל עוף",
+      "category": "תבלינים",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798286038400",
+      "name": "אורגנו",
+      "category": "תבלינים",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798286039878",
+      "name": "בזיליקום",
+      "category": "תבלינים",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798286052047",
+      "name": "שום גבישי",
+      "category": "תבלינים",
       "store": "סופר",
       "inStock": true,
       "stockQty": "",
