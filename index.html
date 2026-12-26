@@ -31,6 +31,7 @@
       --warn-bg: #fff4d6;
       --warn-text: #7a4f00;
       --focus-ring: #1d4ed8;
+      --bottom-nav-height: 68px;
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -45,11 +46,10 @@
       color: var(--text);
       font-size: 14px;
       line-height: 1.4;
-      height: 100%;
+      min-height: 100%;
     }
 
     body {
-      padding-bottom: 84px;
       overflow-x: hidden;
     }
 
@@ -117,7 +117,12 @@
     .sync-dirty { background: var(--warn-bg); color: var(--warn-text); }
     .sync-none { background: var(--out-bg); color: var(--out-text); }
 
-    .page { display: none; padding: 12px; max-width: 720px; margin: 0 auto; }
+    .page {
+      display: none;
+      padding: 12px 12px calc(var(--bottom-nav-height) + env(safe-area-inset-bottom) + 24px);
+      max-width: 720px;
+      margin: 0 auto;
+    }
     .page.active { display: block; }
 
     /* Toolbar */
@@ -527,7 +532,7 @@
       bottom: 0;
       right: 0;
       left: 0;
-      height: 68px;
+      height: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom));
       background: rgba(255, 255, 255, 0.98);
       backdrop-filter: blur(10px);
       border-top: 1px solid var(--border);
@@ -634,7 +639,7 @@
     /* Toast with Undo */
     .toast {
       position: fixed;
-      bottom: 80px;
+      bottom: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom) + 12px);
       left: 50%;
       transform: translateX(-50%);
       max-width: calc(100vw - 24px);
@@ -969,7 +974,6 @@
     function updateGhSaveButtonState() {
       const btn = document.getElementById('gh-save-btn');
       const hint = document.getElementById('gh-save-hint');
-      const canSave = hasInventoryData() && Boolean(syncMeta.hasLoadedOnce || syncMeta.lastSyncedAt);
 
       if (!hasInventoryData()) {
         btn.disabled = true;
@@ -1095,23 +1099,6 @@
       bulkSelect.innerHTML = state.categories
         .map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`)
         .join('');
-
-      if (!state.items.length && !state.categories.length) {
-        container.innerHTML = `
-          <div class="empty-state">
-            <p>המלאי ריק — טען מ-GitHub בהגדרות או הוסף פריט ראשון</p>
-            <div class="row" style="justify-content:center;">
-              <button type="button" class="btn" id="empty-add-btn">+ הוסף פריט ראשון</button>
-              <button type="button" class="btn btn-soft" id="empty-go-settings-btn">עבור להגדרות</button>
-            </div>
-          </div>
-        `;
-        document.getElementById('empty-add-btn').onclick = () => openItemModal(null);
-        document.getElementById('empty-go-settings-btn').onclick = () => {
-          document.querySelector('.nav-btn[data-page="settings"]').click();
-        };
-        return;
-      }
 
       if (!state.items.length) {
         container.innerHTML = `
@@ -1412,6 +1399,7 @@
     function openItemModal(item = null) {
       duplicateMatchId = null;
       dupWarning.style.display = 'none';
+      delete dupWarning.dataset.confirmed;
 
       if (item) {
         editingItemId = item.id;
