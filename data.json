@@ -116,7 +116,7 @@
     },
     {
       "id": "13",
-      "name": "אורז",
+      "name": "אורז בסמטי",
       "category": "מגירת מזווה",
       "inStock": true,
       "qty": 1,
@@ -1466,6 +1466,60 @@
       "id": "1798286124371",
       "name": "תבלין פיצה",
       "category": "תבלינים",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798286279758",
+      "name": "שקדי מרק",
+      "category": "מגירת מזווה",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798286284896",
+      "name": "קרוטונים",
+      "category": "מגירת מזווה",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798286286784",
+      "name": "נודלס בינוני",
+      "category": "מגירת מזווה",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798286290534",
+      "name": "שומשום",
+      "category": "מגירת מזווה",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798286292516",
+      "name": "משמש משומר",
+      "category": "מגירת מזווה",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798286311117",
+      "name": "עגבניות מרוסקות מוטי",
+      "category": "מגירת מזווה",
       "store": "סופר",
       "inStock": true,
       "stockQty": "",
