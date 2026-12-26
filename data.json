@@ -1461,6 +1461,15 @@
       "inStock": true,
       "stockQty": "",
       "qty": 1
+    },
+    {
+      "id": "1798286124371",
+      "name": "תבלין פיצה",
+      "category": "תבלינים",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
     }
   ]
 }
