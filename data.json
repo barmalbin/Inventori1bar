@@ -1524,6 +1524,123 @@
       "inStock": true,
       "stockQty": "",
       "qty": 1
+    },
+    {
+      "id": "1798393534664",
+      "name": "טורטיות Papa Tortilla",
+      "category": "מגירת מזווה",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798393539152",
+      "name": "קמח מצה",
+      "category": "אפיה",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798393541167",
+      "name": "גבינת מוצרלה אצבעות תנובה",
+      "category": "מוצרי חלב",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798393543042",
+      "name": "טוסטוס",
+      "category": "מגירת חטיפים",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798393544758",
+      "name": "סלמי יחיעם",
+      "category": "בשר",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798393548952",
+      "name": "פסטרמה הודו מעושנת טירת צבי",
+      "category": "בשר",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798393550757",
+      "name": "סמירנוף אייס",
+      "category": "מגירת בקבוקים",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798393553439",
+      "name": "משקה שיבולת שועל תנובה Alternative",
+      "category": "מוצרי חלב",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798393555319",
+      "name": "דפי אורז למילוי מנת השף",
+      "category": "מגירת מזווה",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798393559473",
+      "name": "קוקה־קולה",
+      "category": "מגירת בקבוקים",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798393562815",
+      "name": "רוטב אלף האיים",
+      "category": "מגירת בקבוקים",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798393568283",
+      "name": "מיץ תפוחים טבעי",
+      "category": "מגירת בקבוקים",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798393578902",
+      "name": "מיץ לימון",
+      "category": "מגירת בקבוקים",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
     }
   ],
   "tempShopping": [
