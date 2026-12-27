@@ -1668,6 +1668,78 @@
       "inStock": true,
       "stockQty": "",
       "qty": 1
+    },
+    {
+      "id": "1798394182676",
+      "name": "שוקולד השחר",
+      "category": "מגירת מזווה",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798394189913",
+      "name": "שוקולד השחר פרווה",
+      "category": "מגירת מזווה",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798394191312",
+      "name": "ממרח תמרים",
+      "category": "מגירת מזווה",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798394193798",
+      "name": "חמאת בוטנים טבעית",
+      "category": "מגירת מזווה",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798394196433",
+      "name": "מלפפון חמוץ",
+      "category": "מגירת מזווה",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798394202642",
+      "name": "חומוס",
+      "category": "מוצרי חלב",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798394204103",
+      "name": "גבינת נעמה",
+      "category": "מוצרי חלב",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798394206911",
+      "name": "ברוקולי קפוא",
+      "category": "מקפיא",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
     }
   ],
   "tempShopping": [
