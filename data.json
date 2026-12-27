@@ -1641,6 +1641,42 @@
       "inStock": true,
       "stockQty": "",
       "qty": 1
+    },
+    {
+      "id": "1798393725472",
+      "name": "מיץ תפוזים סחוט",
+      "category": "מגירת בקבוקים",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798393728882",
+      "name": "סודה",
+      "category": "מגירת בקבוקים",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798393732657",
+      "name": "ויטמינצ'יק פטל",
+      "category": "מגירת בקבוקים",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798393772178",
+      "name": "עוגיות עבאדי",
+      "category": "מגירת חטיפים",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
     }
   ],
   "tempShopping": [
