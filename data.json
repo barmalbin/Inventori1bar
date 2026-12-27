@@ -36,7 +36,7 @@
       "id": "3",
       "name": "חלב",
       "category": "מוצרי חלב",
-      "inStock": true,
+      "inStock": false,
       "qty": 2,
       "store": "סופר"
     },
@@ -77,7 +77,7 @@
       "id": "8",
       "name": "בצל",
       "category": "ירקות ופירות",
-      "inStock": true,
+      "inStock": false,
       "qty": 3,
       "store": "ירקן"
     },
@@ -94,7 +94,7 @@
       "id": "10",
       "name": "מלפפונים",
       "category": "ירקות ופירות",
-      "inStock": true,
+      "inStock": false,
       "qty": 5,
       "store": "ירקן"
     },
@@ -297,7 +297,7 @@
       "name": "גבינה בולגרית",
       "category": "מוצרי חלב",
       "store": "סופר",
-      "inStock": true,
+      "inStock": false,
       "stockQty": "",
       "qty": 1
     },
@@ -1242,7 +1242,7 @@
       "name": "עגבניות שרי",
       "category": "ירקות ופירות",
       "store": "ירקן",
-      "inStock": true,
+      "inStock": false,
       "stockQty": "",
       "qty": 1
     },
@@ -1524,6 +1524,33 @@
       "inStock": true,
       "stockQty": "",
       "qty": 1
+    },
+    {
+      "id": "1798367899636",
+      "name": "תפוזים",
+      "category": "ירקות ופירות",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    }
+  ],
+  "tempShopping": [
+    {
+      "id": "t_1798367781767",
+      "name": "עפרונות מחקים",
+      "store": "מקס סטוק",
+      "note": "",
+      "bought": false,
+      "createdAt": 1798367781767
+    },
+    {
+      "id": "t_1798367808755",
+      "name": "להחליף פיגמות בדלתא לחמימית לרוני וליה",
+      "store": "דלתא",
+      "note": "",
+      "bought": false,
+      "createdAt": 1798367808755
     }
   ]
 }
