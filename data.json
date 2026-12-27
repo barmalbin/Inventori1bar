@@ -1533,6 +1533,14 @@
       "note": "",
       "bought": false,
       "createdAt": 1798367808755
+    },
+    {
+      "id": "t_1798376243802",
+      "name": "קופסת תרופות",
+      "store": "הסטוק",
+      "note": "",
+      "bought": false,
+      "createdAt": 1798376243802
     }
   ]
 }
