@@ -60,7 +60,7 @@
       "id": "6",
       "name": "קוטג׳",
       "category": "מוצרי חלב",
-      "inStock": true,
+      "inStock": false,
       "qty": 2,
       "store": "סופר"
     },
@@ -147,15 +147,6 @@
       "category": "אפיה",
       "inStock": true,
       "qty": 1,
-      "store": "סופר",
-      "stockQty": ""
-    },
-    {
-      "id": "17",
-      "name": "רוטב עגבניות",
-      "category": "מגירת מזווה",
-      "inStock": true,
-      "qty": 2,
       "store": "סופר",
       "stockQty": ""
     },
@@ -281,7 +272,7 @@
       "store": "סופר",
       "inStock": true,
       "qty": 1,
-      "stockQty": ""
+      "stockQty": "1"
     },
     {
       "id": "1798266960202",
@@ -332,33 +323,6 @@
       "id": "1798276214046",
       "name": "משקה GO",
       "category": "מוצרי חלב",
-      "store": "סופר",
-      "inStock": true,
-      "stockQty": "",
-      "qty": 1
-    },
-    {
-      "id": "1798276223799",
-      "name": "לחם אחיד פרוס",
-      "category": "מגירת מזווה",
-      "store": "סופר",
-      "inStock": true,
-      "stockQty": "",
-      "qty": 1
-    },
-    {
-      "id": "1798276241533",
-      "name": "פיתות",
-      "category": "מגירת מזווה",
-      "store": "סופר",
-      "inStock": true,
-      "stockQty": "",
-      "qty": 1
-    },
-    {
-      "id": "1798276245435",
-      "name": "לחמניות",
-      "category": "מגירת מזווה",
       "store": "סופר",
       "inStock": true,
       "stockQty": "",
@@ -644,18 +608,9 @@
       "qty": 1
     },
     {
-      "id": "1798276450775",
-      "name": "מייפל טבעי",
-      "category": "מגירת מזווה",
-      "store": "סופר",
-      "inStock": true,
-      "stockQty": "",
-      "qty": 1
-    },
-    {
       "id": "1798276463362",
-      "name": "שיבולת שועל",
-      "category": "מגירת מזווה",
+      "name": "שיבולת שועל עבה",
+      "category": "אפיה",
       "store": "סופר",
       "inStock": true,
       "stockQty": "",
@@ -762,7 +717,7 @@
     },
     {
       "id": "1798276531881",
-      "name": "טבעול",
+      "name": "שניצל תירס",
       "category": "מקפיא",
       "store": "סופר",
       "inStock": true,
@@ -816,7 +771,7 @@
     },
     {
       "id": "1798276584776",
-      "name": "סמוצ'י פירות",
+      "name": "פריפלצת אפרסק בננה מנגו",
       "category": "מגירת חטיפים",
       "store": "סופר",
       "inStock": true,
@@ -846,7 +801,7 @@
       "name": "מגבונים לאסלה",
       "category": "פארם",
       "store": "סופר פארם",
-      "inStock": true,
+      "inStock": false,
       "stockQty": "",
       "qty": 1
     },
@@ -855,7 +810,7 @@
       "name": "שקיות אשפה",
       "category": "ניקיון",
       "store": "סופר פארם",
-      "inStock": true,
+      "inStock": false,
       "stockQty": "",
       "qty": 1
     },
@@ -864,7 +819,7 @@
       "name": "נייר סופג",
       "category": "ניקיון",
       "store": "סופר פארם",
-      "inStock": true,
+      "inStock": false,
       "stockQty": "",
       "qty": 1
     },
@@ -963,7 +918,7 @@
       "name": "זעתר",
       "category": "תבלינים",
       "store": "סופר",
-      "inStock": true,
+      "inStock": false,
       "stockQty": "",
       "qty": 1
     },
@@ -1071,7 +1026,7 @@
       "name": "סלים דליס חלב",
       "category": "מגירת חטיפים",
       "store": "סופר",
-      "inStock": true,
+      "inStock": false,
       "stockQty": "",
       "qty": 1
     },
@@ -1089,7 +1044,7 @@
       "name": "סלים דליס שוקולד לבן",
       "category": "מגירת חטיפים",
       "store": "סופר",
-      "inStock": true,
+      "inStock": false,
       "stockQty": "",
       "qty": 1
     },
@@ -1269,7 +1224,7 @@
       "name": "תה ארל גריי",
       "category": "שתיה חמה",
       "store": "סופר",
-      "inStock": true,
+      "inStock": false,
       "stockQty": "",
       "qty": 1
     },
@@ -1359,7 +1314,7 @@
       "name": "דזיטול",
       "category": "כביסה",
       "store": "סופר",
-      "inStock": true,
+      "inStock": false,
       "stockQty": "",
       "qty": 1
     },
@@ -1404,7 +1359,7 @@
       "name": "פלפל צהוב",
       "category": "ירקות ופירות",
       "store": "סופר",
-      "inStock": true,
+      "inStock": false,
       "stockQty": "",
       "qty": 1
     },
@@ -1529,6 +1484,33 @@
       "id": "1798367899636",
       "name": "תפוזים",
       "category": "ירקות ופירות",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798372507790",
+      "name": "תותים",
+      "category": "ירקות ופירות",
+      "store": "ירקן",
+      "inStock": false,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798372551839",
+      "name": "גבינה צהובה מגורדת",
+      "category": "מוצרי חלב",
+      "store": "ירקן",
+      "inStock": true,
+      "stockQty": "2",
+      "qty": 1
+    },
+    {
+      "id": "1798373071621",
+      "name": "שיבולת שועל דקה",
+      "category": "אפיה",
       "store": "סופר",
       "inStock": true,
       "stockQty": "",
