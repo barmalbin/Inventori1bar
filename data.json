@@ -1515,6 +1515,15 @@
       "inStock": true,
       "stockQty": "",
       "qty": 1
+    },
+    {
+      "id": "1798393062601",
+      "name": "קסמי אזניים",
+      "category": "פארם",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
     }
   ],
   "tempShopping": [
