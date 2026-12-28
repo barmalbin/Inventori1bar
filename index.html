@@ -31,8 +31,9 @@
       --out-text: #9e1b34;
       --warn-bg: #fff4d6;
       --warn-text: #7a4f00;
+      --warn-border: #e6cb7a;
       --focus-ring: #1d4ed8;
-      --bottom-nav-height: 68px;
+      --bottom-nav-height: 64px;
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -45,8 +46,8 @@
       font-family: 'Rubik', -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg);
       color: var(--text);
-      font-size: 14px;
-      line-height: 1.4;
+      font-size: 12.5px;
+      line-height: 1.35;
       min-height: 100vh;
       height: auto;
     }
@@ -66,7 +67,7 @@
       z-index: 20;
       background: rgba(253, 242, 246, 0.96);
       backdrop-filter: blur(10px);
-      padding: 10px 14px 8px;
+      padding: 8px 12px 6px;
       border-bottom: 1px solid var(--border);
     }
 
@@ -79,7 +80,7 @@
 
     header h1 {
       margin: 0;
-      font-size: 19px;
+      font-size: 16.5px;
       font-weight: 700;
       color: var(--accent);
     }
@@ -87,16 +88,16 @@
     .total-badge {
       background: var(--accent-soft);
       color: var(--accent);
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 3px 9px;
       border-radius: 999px;
       white-space: nowrap;
     }
 
     .sync-bar {
-      margin-top: 6px;
-      font-size: 12px;
+      margin-top: 4px;
+      font-size: 11px;
       color: var(--muted);
       display: flex;
       align-items: center;
@@ -112,7 +113,7 @@
       padding: 2px 8px;
       border-radius: 999px;
       font-weight: 600;
-      font-size: 11.5px;
+      font-size: 10.5px;
     }
 
     .sync-ok { background: var(--ok-bg); color: var(--ok-text); }
@@ -121,14 +122,14 @@
 
     .page {
       display: none;
-      padding: 12px 12px 140px;
+      padding: 10px 10px 130px;
       max-width: 720px;
       margin: 0 auto;
     }
     .page.active { display: block; }
 
     .scroll-spacer {
-      height: 120px;
+      height: 110px;
       width: 100%;
       flex-shrink: 0;
     }
@@ -136,15 +137,15 @@
     /* Toolbar */
     .toolbar {
       display: flex;
-      gap: 8px;
-      margin-bottom: 8px;
+      gap: 6px;
+      margin-bottom: 6px;
       align-items: center;
     }
 
     .toolbar-sub {
       display: flex;
-      gap: 8px;
-      margin-bottom: 12px;
+      gap: 6px;
+      margin-bottom: 10px;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
@@ -156,9 +157,9 @@
     textarea,
     select {
       font-family: inherit;
-      font-size: 14px;
-      min-height: 44px;
-      padding: 8px 12px;
+      font-size: 12.5px;
+      min-height: 40px;
+      padding: 6px 10px;
       border: 1.5px solid var(--border);
       border-radius: 10px;
       background: #fff;
@@ -166,7 +167,7 @@
     }
 
     textarea {
-      min-height: 76px;
+      min-height: 68px;
       resize: vertical;
     }
 
@@ -180,10 +181,10 @@
 
     .btn {
       font-family: inherit;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 600;
       min-height: 44px;
-      padding: 8px 14px;
+      padding: 6px 12px;
       border-radius: 10px;
       border: none;
       background: var(--accent);
@@ -192,7 +193,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 5px;
       white-space: nowrap;
     }
 
@@ -205,6 +206,12 @@
       border: 1px solid var(--border);
     }
 
+    .btn-warn {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border: 1px solid var(--warn-border);
+    }
+
     .btn-danger {
       background: var(--out-bg);
       color: var(--out-text);
@@ -214,21 +221,21 @@
     .btn-sm {
       min-height: 44px;
       min-width: 44px;
-      padding: 6px 10px;
-      font-size: 12.5px;
+      padding: 4px 8px;
+      font-size: 11.5px;
     }
 
     /* Bulk action bar */
     .bulk-bar {
       background: var(--warn-bg);
-      border: 1px solid #e6cb7a;
+      border: 1px solid var(--warn-border);
       color: var(--warn-text);
       border-radius: 12px;
-      padding: 10px;
-      margin-bottom: 12px;
+      padding: 8px 10px;
+      margin-bottom: 10px;
       display: none;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
     }
 
     .bulk-bar.open { display: flex; }
@@ -237,26 +244,26 @@
     .accordion-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
 
     .cat-section {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 12px;
       overflow: hidden;
-      box-shadow: 0 2px 6px rgba(158, 42, 85, 0.05);
+      box-shadow: 0 2px 5px rgba(158, 42, 85, 0.04);
     }
 
     .cat-header-btn {
       width: 100%;
-      min-height: 48px;
+      min-height: 44px;
       background: var(--accent-soft);
       color: var(--accent);
       border: none;
-      padding: 10px 14px;
+      padding: 8px 12px;
       font-family: inherit;
-      font-size: 15px;
+      font-size: 13.5px;
       font-weight: 700;
       display: flex;
       justify-content: space-between;
@@ -268,8 +275,8 @@
     .cat-header-meta {
       display: flex;
       align-items: center;
-      gap: 8px;
-      font-size: 12.5px;
+      gap: 7px;
+      font-size: 11.5px;
       color: var(--muted);
       font-weight: 600;
     }
@@ -285,17 +292,17 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      padding: 6px 10px;
+      gap: 6px;
+      padding: 4px 8px;
       border-bottom: 1px solid #f4e1ea;
-      min-height: 52px;
+      min-height: 48px;
     }
 
     .item-row:last-child { border-bottom: none; }
 
     .item-select-cb {
-      width: 22px;
-      height: 22px;
+      width: 20px;
+      height: 20px;
       accent-color: var(--accent);
       flex-shrink: 0;
       cursor: pointer;
@@ -307,13 +314,13 @@
       min-height: 44px;
       background: none;
       border: none;
-      padding: 4px 6px;
+      padding: 3px 4px;
       font-family: inherit;
       color: var(--text);
       display: flex;
       align-items: center;
       justify-content: flex-start;
-      gap: 8px;
+      gap: 6px;
       cursor: pointer;
       text-align: right;
       border-radius: 8px;
@@ -321,9 +328,24 @@
 
     .item-main-btn:hover { background: #fff5f9; }
 
+    .item-name-wrap {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      gap: 1px;
+    }
+
     .item-name {
-      font-size: 14.5px;
+      font-size: 13px;
       font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .item-sub-meta {
+      font-size: 10.5px;
+      color: var(--muted);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -332,21 +354,33 @@
     .qty-badge {
       background: var(--ok-bg);
       color: var(--ok-text);
-      font-size: 12px;
+      font-size: 10.5px;
       font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 6px;
+      padding: 2px 6px;
+      border-radius: 5px;
       flex-shrink: 0;
+    }
+
+    .low-badge {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border: 1px solid var(--warn-border);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      flex-shrink: 0;
+      white-space: nowrap;
     }
 
     .list-btn {
       font-family: inherit;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
       min-height: 44px;
-      min-width: 96px;
-      padding: 6px 10px;
-      border-radius: 10px;
+      min-width: 84px;
+      padding: 4px 8px;
+      border-radius: 9px;
       border: none;
       cursor: pointer;
       flex-shrink: 0;
@@ -367,38 +401,68 @@
       border: 1px solid #f4bcc6;
     }
 
+    /* Amber highlight when low stock */
+    .list-btn-low {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border: 1.5px solid #d9a726;
+    }
+
     /* Empty State */
     .empty-state {
       background: var(--card);
       border: 2px dashed var(--border);
-      border-radius: 16px;
-      padding: 28px 18px;
+      border-radius: 14px;
+      padding: 22px 14px;
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
     .empty-state p {
       margin: 0;
-      font-size: 15px;
+      font-size: 13px;
       color: var(--text);
       font-weight: 500;
     }
 
     /* Shopping Page */
+    .low-suggest-card {
+      background: var(--warn-bg);
+      border: 1.5px solid var(--warn-border);
+      border-radius: 12px;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+
+    .low-suggest-header {
+      padding: 8px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid var(--warn-border);
+    }
+
+    .low-suggest-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--warn-text);
+    }
+
     .shop-card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      margin-bottom: 12px;
+      border-radius: 12px;
+      margin-bottom: 10px;
       overflow: hidden;
     }
 
     .shop-header {
       background: var(--accent-soft);
-      padding: 10px 12px;
+      padding: 8px 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -407,7 +471,7 @@
     }
 
     .shop-title {
-      font-size: 15px;
+      font-size: 13.5px;
       font-weight: 700;
       color: var(--accent);
     }
@@ -416,10 +480,10 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      padding: 6px 12px;
+      gap: 6px;
+      padding: 4px 10px;
       border-bottom: 1px solid #f4e1ea;
-      min-height: 52px;
+      min-height: 48px;
     }
 
     .shop-row:last-child { border-bottom: none; }
@@ -427,7 +491,7 @@
     .shop-left {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex: 1;
       min-width: 0;
     }
@@ -447,8 +511,8 @@
 
     .check-circle::before {
       content: '';
-      width: 24px;
-      height: 24px;
+      width: 22px;
+      height: 22px;
       border-radius: 50%;
       border: 2.5px solid var(--accent);
       background: #fff;
@@ -461,7 +525,7 @@
       border-color: var(--ok-text);
       color: var(--ok-text);
       font-weight: 700;
-      font-size: 14px;
+      font-size: 13px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -473,11 +537,11 @@
       flex-direction: column;
       min-width: 0;
       flex: 1;
-      gap: 2px;
+      gap: 1px;
     }
 
     .temp-item-name {
-      font-size: 14.5px;
+      font-size: 13px;
       font-weight: 600;
       word-break: break-word;
     }
@@ -488,32 +552,32 @@
     }
 
     .temp-item-note {
-      font-size: 12.5px;
+      font-size: 11px;
       color: var(--muted);
       word-break: break-word;
     }
 
     .temp-actions {
       display: flex;
-      gap: 4px;
+      gap: 3px;
       flex-shrink: 0;
     }
 
     .filter-chips {
       display: flex;
-      gap: 6px;
+      gap: 5px;
       overflow-x: auto;
       padding-bottom: 4px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       -webkit-overflow-scrolling: touch;
     }
 
     .chip-btn {
       font-family: inherit;
-      font-size: 12.5px;
+      font-size: 11.5px;
       font-weight: 600;
       min-height: 36px;
-      padding: 6px 12px;
+      padding: 4px 10px;
       border-radius: 999px;
       border: 1px solid var(--border);
       background: #fff;
@@ -530,60 +594,99 @@
     }
 
     .qty-select {
-      width: 68px;
+      width: 62px;
       min-height: 44px;
       text-align: center;
       font-weight: 600;
     }
 
     .empty-note {
-      padding: 14px;
+      padding: 12px;
       text-align: center;
       color: var(--muted);
-      font-size: 13px;
+      font-size: 12px;
     }
 
     /* Settings */
     .settings-card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 12px;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .settings-card-accordion {
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .settings-accordion-btn {
+      width: 100%;
+      min-height: 46px;
+      background: var(--card);
+      color: var(--accent);
+      border: none;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      text-align: right;
+    }
+
+    .settings-accordion-body {
+      display: none;
+      padding: 0 12px 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .settings-card-accordion.open .settings-accordion-body {
+      display: block;
+      padding-top: 10px;
     }
 
     .settings-card h2 {
-      margin: 0 0 10px;
-      font-size: 16px;
+      margin: 0 0 8px;
+      font-size: 14px;
       color: var(--accent);
     }
 
     .stack {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
 
     .row {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
       align-items: center;
     }
 
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
     .helper-text {
-      font-size: 12.5px;
+      font-size: 11px;
       color: var(--muted);
       background: #fff7fa;
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 10px;
+      border-radius: 9px;
+      padding: 7px 9px;
       margin: 0;
     }
 
     .password-wrap {
       display: flex;
-      gap: 6px;
+      gap: 5px;
       align-items: center;
     }
 
@@ -592,26 +695,26 @@
     .cat-manage-list {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      margin-top: 8px;
+      gap: 6px;
+      margin-top: 6px;
     }
 
     .cat-manage-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 5px;
       background: #fff7fa;
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 6px 8px;
+      border-radius: 9px;
+      padding: 4px 7px;
     }
 
     .cat-manage-name {
       flex: 1;
       min-width: 0;
       font-weight: 600;
-      font-size: 14px;
+      font-size: 12.5px;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -642,7 +745,7 @@
       border: none;
       background: none;
       font-family: inherit;
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 700;
       color: var(--muted);
       display: flex;
@@ -651,7 +754,7 @@
       justify-content: center;
       gap: 2px;
       cursor: pointer;
-      padding: 2px 4px;
+      padding: 2px 3px;
       white-space: nowrap;
     }
 
@@ -662,7 +765,7 @@
       align-items: center;
       justify-content: center;
     }
-    .nav-icon { font-size: 19px; line-height: 1; }
+    .nav-icon { font-size: 17px; line-height: 1; }
 
     .nav-badge {
       position: absolute;
@@ -670,10 +773,10 @@
       left: -12px;
       background: var(--accent);
       color: #fff;
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 700;
-      min-width: 17px;
-      height: 17px;
+      min-width: 16px;
+      height: 16px;
       padding: 0 4px;
       border-radius: 999px;
       display: inline-flex;
@@ -700,7 +803,7 @@
       max-width: 520px;
       max-height: 92vh;
       background: #fff;
-      border-radius: 20px 20px 0 0;
+      border-radius: 18px 18px 0 0;
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -708,13 +811,13 @@
     }
 
     .modal-dialog {
-      border-radius: 16px;
-      margin: auto 16px;
+      border-radius: 14px;
+      margin: auto 14px;
       max-height: 85vh;
     }
 
     .modal-header {
-      padding: 14px 16px;
+      padding: 12px 14px;
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
@@ -723,54 +826,54 @@
 
     .modal-header h2 {
       margin: 0;
-      font-size: 17px;
+      font-size: 15px;
       color: var(--accent);
     }
 
     .modal-body {
-      padding: 14px 16px;
+      padding: 12px 14px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
     .modal-footer {
-      padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
       border-top: 1px solid var(--border);
       background: #fff;
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 6px;
       justify-content: space-between;
       align-items: center;
     }
 
     .label {
-      font-size: 12.5px;
+      font-size: 11.5px;
       font-weight: 700;
       color: var(--muted);
-      margin-bottom: 4px;
+      margin-bottom: 3px;
       display: block;
     }
 
     /* Toast with Undo */
     .toast {
       position: fixed;
-      bottom: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom) + 12px);
+      bottom: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom) + 10px);
       left: 50%;
       transform: translateX(-50%);
-      max-width: calc(100vw - 24px);
+      max-width: calc(100vw - 20px);
       background: #22141a;
       color: #fff;
-      padding: 10px 16px;
-      border-radius: 12px;
-      font-size: 13px;
+      padding: 9px 14px;
+      border-radius: 11px;
+      font-size: 12px;
       font-weight: 500;
       z-index: 80;
       display: none;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
     }
 
@@ -780,11 +883,11 @@
       background: #f9e1eb;
       color: #7f1e43;
       border: none;
-      border-radius: 8px;
-      min-height: 36px;
-      padding: 4px 12px;
+      border-radius: 7px;
+      min-height: 34px;
+      padding: 3px 10px;
       font-family: inherit;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
     }
@@ -834,13 +937,14 @@
 
   <!-- Page 2: Shopping -->
   <main id="page-shopping" class="page" aria-label="רשימת קניות">
+    <div id="low-stock-suggestions"></div>
     <div id="shopping-container"></div>
     <div class="scroll-spacer" aria-hidden="true"></div>
   </main>
 
   <!-- Page 3: Temporary Shopping -->
   <main id="page-temp" class="page" aria-label="קניות זמניות">
-    <div class="toolbar-sub" style="margin-bottom:10px;">
+    <div class="toolbar-sub" style="margin-bottom:8px;">
       <button type="button" class="btn" id="open-temp-add-btn">+ הוסף פריט זמני</button>
       <button type="button" class="btn btn-soft" id="clear-bought-temp-btn">נקה פריטים שנקנו</button>
     </div>
@@ -851,18 +955,26 @@
 
   <!-- Page 4: Settings -->
   <main id="page-settings" class="page" aria-label="הגדרות">
-    <section class="settings-card">
-      <h2>ניהול קטגוריות</h2>
-      <div class="row" style="margin-bottom:8px;">
-        <input type="text" id="new-cat-input" placeholder="שם קטגוריה חדשה..." aria-label="שם קטגוריה חדשה" style="flex:1;" />
-        <button class="btn" id="add-cat-btn">הוסף</button>
+    <section id="cats-manage-card" class="settings-card settings-card-accordion">
+      <button type="button" id="cats-manage-toggle" class="settings-accordion-btn" aria-expanded="false">
+        <span>ניהול קטגוריות</span>
+        <span class="cat-header-meta">
+          <span id="cats-manage-count">0</span>
+          <span id="cats-manage-arrow" aria-hidden="true">▼</span>
+        </span>
+      </button>
+      <div class="settings-accordion-body">
+        <div class="row" style="margin-bottom:6px;">
+          <input type="text" id="new-cat-input" placeholder="שם קטגוריה חדשה..." aria-label="שם קטגוריה חדשה" style="flex:1;" />
+          <button class="btn" id="add-cat-btn">הוסף</button>
+        </div>
+        <div id="cats-manage-list" class="cat-manage-list"></div>
       </div>
-      <div id="cats-manage-list" class="cat-manage-list"></div>
     </section>
 
     <section class="settings-card">
       <h2>סנכרון וגיבוי ל-GitHub</h2>
-      <p class="helper-text" style="margin-bottom:10px;">
+      <p class="helper-text" style="margin-bottom:8px;">
         אבטחה: מומלץ להשתמש ב־<strong>Fine-grained token</strong> שמוגבל רק למאגר הזה ורק להרשאת <strong>Contents (Read and write)</strong>.
       </p>
       <div class="stack">
@@ -940,7 +1052,7 @@
       <div class="modal-body">
         <div>
           <label class="label" for="modal-name">שם הפריט</label>
-          <input type="text" id="modal-name" placeholder="למשל: חלב, מלפפון..." style="width:100%;" />
+          <input type="text" id="modal-name" placeholder="למשל: חלב, טבליות מדיח..." style="width:100%;" />
         </div>
         <div>
           <label class="label" for="modal-cat">קטגוריה</label>
@@ -958,8 +1070,26 @@
           <label class="label" for="modal-stock-qty">כמות במלאי (השאירי ריק אם לא רלוונטי)</label>
           <input type="number" id="modal-stock-qty" min="0" inputmode="numeric" placeholder="למשל: 2" style="width:100%;" />
         </div>
-        <div id="dup-warning" class="helper-text" style="display:none; background:var(--warn-bg); color:var(--warn-text); border-color:#e6cb7a;">
-          <p id="dup-warning-text" style="margin:0 0 8px; font-weight:600;"></p>
+
+        <div style="border-top:1px solid var(--border); padding-top:8px;">
+          <label class="label" style="color:var(--accent); margin-bottom:6px;">קצב שימוש והתראת מלאי נמוך (אופציונלי)</label>
+          <div class="two-col">
+            <div>
+              <label class="label" for="modal-usage-qty">כמות (למשל: 60)</label>
+              <input type="number" id="modal-usage-qty" min="0" step="any" inputmode="decimal" placeholder="למשל: 60" style="width:100%;" />
+            </div>
+            <div>
+              <label class="label" for="modal-usage-days">מספיק ל־ (ימים)</label>
+              <input type="number" id="modal-usage-days" min="1" inputmode="numeric" placeholder="למשל: 60" style="width:100%;" />
+            </div>
+          </div>
+          <p id="modal-usage-hint" class="helper-text" style="margin-top:6px;">
+            כשנשארים 7 ימים או פחות עד שהמוצר צפוי להיגמר, תופיע התראת "מלאי נמוך".
+          </p>
+        </div>
+
+        <div id="dup-warning" class="helper-text" style="display:none; background:var(--warn-bg); color:var(--warn-text); border-color:var(--warn-border);">
+          <p id="dup-warning-text" style="margin:0 0 6px; font-weight:600;"></p>
           <button type="button" class="btn btn-soft" id="dup-edit-existing-btn">ערוך את הפריט הקיים במקום</button>
         </div>
       </div>
@@ -1018,7 +1148,7 @@
         <button type="button" class="btn btn-soft btn-sm" id="confirm-close-x" aria-label="סגור חלון אישור">×</button>
       </div>
       <div class="modal-body">
-        <p id="confirm-message" style="margin:0; font-size:14.5px; line-height:1.5;"></p>
+        <p id="confirm-message" style="margin:0; font-size:13px; line-height:1.5;"></p>
         <div id="confirm-extra"></div>
       </div>
       <div class="modal-footer" id="confirm-buttons"></div>
@@ -1038,6 +1168,7 @@
     const PREFS_KEY = 'marbi_ui_prefs';
     const STORES = ['סופר', 'ירקן', 'סופר פארם'];
     const DEFAULT_TEMP_STORE_LABEL = 'כללי / לא צוין';
+    const LOW_STOCK_DAYS_THRESHOLD = 7;
 
     let state = loadState();
     let syncMeta = loadMeta();
@@ -1133,13 +1264,42 @@
       });
     }
 
+    // Usage rate & low stock calculation
+    function hasUsageRate(item) {
+      const days = Number(item.usageDays);
+      return Number.isFinite(days) && days > 0;
+    }
+
+    function getDaysRemaining(item) {
+      if (!item || !item.inStock || !hasUsageRate(item)) return null;
+      const days = Number(item.usageDays);
+      const startTs = Number(item.stockStartDate);
+      if (!Number.isFinite(startTs) || startTs <= 0) return null;
+      const elapsedDays = (Date.now() - startTs) / (1000 * 60 * 60 * 24);
+      return Math.ceil(days - elapsedDays);
+    }
+
+    function isItemLowStock(item) {
+      const rem = getDaysRemaining(item);
+      return rem !== null && rem <= LOW_STOCK_DAYS_THRESHOLD;
+    }
+
+    function getLowStockItems() {
+      return sortHeb(state.items.filter(isItemLowStock), it => it.name);
+    }
+
+    function formatLowStockLabel(rem) {
+      if (rem <= 0) return 'מלאי נמוך (אזל)';
+      if (rem === 1) return 'מלאי נמוך (יום)';
+      return `מלאי נמוך (${rem} ימים)`;
+    }
+
     function renderSyncStatus() {
       const pill = document.getElementById('sync-status-pill');
       const dirtyLabel = document.getElementById('sync-dirty-label');
       const totalBadge = document.getElementById('total-count-badge');
       totalBadge.textContent = `${state.items.length} פריטים`;
 
-      // Update temporary shopping open-items badge on nav
       const openTempCount = state.tempShopping.filter(it => !it.bought).length;
       const tempNavBadge = document.getElementById('temp-nav-badge');
       if (openTempCount > 0) {
@@ -1323,16 +1483,28 @@
         const rowsHtml = items.length
           ? items.map(it => {
               const hasQty = it.inStock && it.stockQty !== undefined && it.stockQty !== null && String(it.stockQty).trim() !== '';
+              const daysRem = getDaysRemaining(it);
+              const isLow = daysRem !== null && daysRem <= LOW_STOCK_DAYS_THRESHOLD;
               const checked = selectedIds.has(it.id) ? 'checked' : '';
+              const btnClass = !it.inStock ? 'list-btn-in' : (isLow ? 'list-btn-low' : 'list-btn-add');
+              const btnLabel = !it.inStock ? 'ברשימה' : (isLow ? 'מלאי נמוך' : 'הוסף לרשימה');
+              const usageMeta = it.inStock && daysRem !== null
+                ? (isLow ? formatLowStockLabel(daysRem) : `נשארו ${daysRem} ימים`)
+                : '';
+
               return `
                 <div class="item-row">
                   ${bulkMode ? `<input type="checkbox" class="item-select-cb" data-action="select-item" data-id="${escapeHtml(it.id)}" ${checked} aria-label="בחר ${escapeHtml(it.name)}" />` : ''}
-                  <button type="button" class="item-main-btn" data-action="edit-item" data-id="${escapeHtml(it.id)}" aria-label="ערוך ${escapeHtml(it.name)}${hasQty ? ', כמות ' + escapeHtml(String(it.stockQty).trim()) : ''}${!it.inStock ? ', ברשימת הקניות' : ''}">
-                    <span class="item-name">${escapeHtml(it.name)}</span>
+                  <button type="button" class="item-main-btn" data-action="edit-item" data-id="${escapeHtml(it.id)}" aria-label="ערוך ${escapeHtml(it.name)}">
+                    <div class="item-name-wrap">
+                      <span class="item-name">${escapeHtml(it.name)}</span>
+                      ${usageMeta ? `<span class="item-sub-meta">${escapeHtml(usageMeta)}</span>` : ''}
+                    </div>
                     ${hasQty ? `<span class="qty-badge">${escapeHtml(String(it.stockQty).trim())}</span>` : ''}
+                    ${isLow ? `<span class="low-badge">!</span>` : ''}
                   </button>
-                  <button type="button" class="list-btn ${it.inStock ? 'list-btn-add' : 'list-btn-in'}" data-action="toggle-list" data-id="${escapeHtml(it.id)}" aria-label="${it.inStock ? 'הוסף לרשימה את ' : 'הסר מהרשימה את '}${escapeHtml(it.name)}">
-                    ${it.inStock ? 'הוסף לרשימה' : 'ברשימה'}
+                  <button type="button" class="list-btn ${btnClass}" data-action="toggle-list" data-id="${escapeHtml(it.id)}" aria-label="${it.inStock ? 'הוסף לרשימה את ' : 'הסר מהרשימה את '}${escapeHtml(it.name)}">
+                    ${btnLabel}
                   </button>
                 </div>
               `;
@@ -1370,8 +1542,38 @@
       btn.textContent = allOpen ? 'כווץ הכל' : 'הרחב הכל';
     }
 
-    // Render Shopping
+    // Render Shopping (with Low Stock Suggestions)
     function renderShopping() {
+      const suggestEl = document.getElementById('low-stock-suggestions');
+      const lowItems = getLowStockItems();
+
+      if (lowItems.length > 0) {
+        suggestEl.innerHTML = `
+          <section class="low-suggest-card">
+            <div class="low-suggest-header">
+              <span class="low-suggest-title">⚠️ הצעות: מלאי נמוך (${lowItems.length})</span>
+              <button type="button" class="btn btn-warn" id="add-all-low-btn">הוסף הכל לרשימה</button>
+            </div>
+            <div>
+              ${lowItems.map(it => {
+                const rem = getDaysRemaining(it);
+                return `
+                  <div class="shop-row">
+                    <div class="temp-item-text">
+                      <span class="item-name">${escapeHtml(it.name)}</span>
+                      <span class="temp-item-note">${escapeHtml(it.store || 'סופר')} · ${escapeHtml(formatLowStockLabel(rem))}</span>
+                    </div>
+                    <button type="button" class="btn btn-warn btn-sm" data-action="add-low" data-id="${escapeHtml(it.id)}">+ הוסף</button>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </section>
+        `;
+      } else {
+        suggestEl.innerHTML = '';
+      }
+
       const container = document.getElementById('shopping-container');
       container.innerHTML = STORES.map(store => {
         const items = sortHeb(
@@ -1485,8 +1687,26 @@
       }).join('');
     }
 
-    // Render Settings Categories Management
+    // Render Settings Categories Management (Collapsible Accordion)
+    function applyCatsAccordionState() {
+      const card = document.getElementById('cats-manage-card');
+      const btn = document.getElementById('cats-manage-toggle');
+      const arrow = document.getElementById('cats-manage-arrow');
+      const isOpen = Boolean(uiPrefs.catsManageOpen);
+      card.classList.toggle('open', isOpen);
+      btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      arrow.textContent = isOpen ? '▲' : '▼';
+    }
+
+    document.getElementById('cats-manage-toggle').addEventListener('click', () => {
+      uiPrefs.catsManageOpen = !uiPrefs.catsManageOpen;
+      savePrefs();
+      applyCatsAccordionState();
+    });
+
     function renderSettings() {
+      applyCatsAccordionState();
+      document.getElementById('cats-manage-count').textContent = String(state.categories.length);
       const list = document.getElementById('cats-manage-list');
       if (!state.categories.length) {
         list.innerHTML = '<div class="empty-note">אין קטגוריות עדיין</div>';
@@ -1570,10 +1790,13 @@
         const item = state.items.find(x => x.id === target.dataset.id);
         if (!item) return;
         item.inStock = !item.inStock;
+        if (item.inStock && hasUsageRate(item)) {
+          item.stockStartDate = Date.now();
+        }
         if (!item.inStock && !item.qty) item.qty = 1;
         saveState();
         renderAll();
-        showToast(item.inStock ? `"${item.name}" הוסר מהרשימה` : `"${item.name}" נוסף לרשימה`);
+        showToast(item.inStock ? `"${item.name}" הוסר מהרשימה וחזר למלאי` : `"${item.name}" נוסף לרשימה`);
       }
     });
 
@@ -1585,6 +1808,30 @@
       document.getElementById('bulk-count').textContent = `נבחרו ${selectedIds.size} פריטים`;
     });
 
+    // Low stock suggestion interactions
+    document.getElementById('low-stock-suggestions').addEventListener('click', e => {
+      if (e.target.closest('#add-all-low-btn')) {
+        const lowItems = getLowStockItems();
+        lowItems.forEach(it => {
+          it.inStock = false;
+          if (!it.qty) it.qty = 1;
+        });
+        saveState();
+        renderAll();
+        showToast(`${lowItems.length} מוצרים נוספו לרשימת הקניות`);
+        return;
+      }
+      const btn = e.target.closest('button[data-action="add-low"]');
+      if (!btn) return;
+      const item = state.items.find(x => x.id === btn.dataset.id);
+      if (!item) return;
+      item.inStock = false;
+      if (!item.qty) item.qty = 1;
+      saveState();
+      renderAll();
+      showToast(`"${item.name}" נוסף לרשימת הקניות`);
+    });
+
     // Shopping interactions
     const shopContainer = document.getElementById('shopping-container');
     shopContainer.addEventListener('click', e => {
@@ -1594,6 +1841,9 @@
         const item = state.items.find(x => x.id === btn.dataset.id);
         if (item) {
           item.inStock = true;
+          if (hasUsageRate(item)) {
+            item.stockStartDate = Date.now();
+          }
           saveState();
           renderAll();
           showToast(`"${item.name}" הוסר מהרשימה וחזר למלאי`);
@@ -1794,6 +2044,9 @@
     const modalCat = document.getElementById('modal-cat');
     const modalStore = document.getElementById('modal-store');
     const modalStockQty = document.getElementById('modal-stock-qty');
+    const modalUsageQty = document.getElementById('modal-usage-qty');
+    const modalUsageDays = document.getElementById('modal-usage-days');
+    const modalUsageHint = document.getElementById('modal-usage-hint');
     const modalSaveAddBtn = document.getElementById('modal-save-add-btn');
     const modalDeleteBtn = document.getElementById('modal-delete-btn');
     const dupWarning = document.getElementById('dup-warning');
@@ -1843,6 +2096,16 @@
         modalName.value = item.name;
         modalStore.value = item.store || 'סופר';
         modalStockQty.value = item.stockQty ?? '';
+        modalUsageQty.value = item.usageQty ?? '';
+        modalUsageDays.value = item.usageDays ?? '';
+        const rem = getDaysRemaining(item);
+        if (rem !== null) {
+          modalUsageHint.textContent = rem <= 0
+            ? 'לפי קצב השימוש, המוצר צפוי להיות כבר חסר.'
+            : `לפי קצב השימוש, נשארו בערך ${rem} ימים (הספירה התחילה ב־${new Date(item.stockStartDate).toLocaleDateString('he-IL')}).`;
+        } else {
+          modalUsageHint.textContent = 'כשנשארים 7 ימים או פחות עד שהמוצר צפוי להיגמר, תופיע התראת "מלאי נמוך".';
+        }
         modalSaveAddBtn.style.display = 'none';
         modalDeleteBtn.style.display = 'inline-flex';
       } else {
@@ -1852,6 +2115,9 @@
         modalName.value = '';
         modalStore.value = uiPrefs.lastStore || 'סופר';
         modalStockQty.value = '';
+        modalUsageQty.value = '';
+        modalUsageDays.value = '';
+        modalUsageHint.textContent = 'כשנשארים 7 ימים או פחות עד שהמוצר צפוי להיגמר, תופיע התראת "מלאי נמוך".';
         modalSaveAddBtn.style.display = 'inline-flex';
         modalDeleteBtn.style.display = 'none';
       }
@@ -1873,6 +2139,10 @@
       const category = modalCat.value;
       const store = modalStore.value;
       const stockQty = modalStockQty.value.trim();
+      const usageQtyRaw = modalUsageQty.value.trim();
+      const usageDaysRaw = modalUsageDays.value.trim();
+      const usageDaysNum = usageDaysRaw ? Number(usageDaysRaw) : 0;
+      const usageQtyVal = usageQtyRaw ? Number(usageQtyRaw) : null;
 
       const dup = findDuplicateItem(name, editingItemId);
       if (dup && !dupWarning.dataset.confirmed) {
@@ -1894,10 +2164,24 @@
           item.category = category;
           item.store = store;
           item.stockQty = stockQty;
+
+          if (usageDaysNum > 0) {
+            const changedDays = Number(item.usageDays) !== usageDaysNum;
+            item.usageDays = usageDaysNum;
+            if (usageQtyVal !== null && usageQtyVal > 0) item.usageQty = usageQtyVal;
+            else delete item.usageQty;
+            if (item.inStock && (!item.stockStartDate || changedDays)) {
+              item.stockStartDate = Date.now();
+            }
+          } else {
+            delete item.usageDays;
+            delete item.usageQty;
+            delete item.stockStartDate;
+          }
         }
         showToast(`"${name}" עודכן`);
       } else {
-        state.items.push({
+        const newItem = {
           id: String(Date.now()),
           name,
           category,
@@ -1905,7 +2189,13 @@
           inStock: true,
           stockQty,
           qty: 1
-        });
+        };
+        if (usageDaysNum > 0) {
+          newItem.usageDays = usageDaysNum;
+          if (usageQtyVal !== null && usageQtyVal > 0) newItem.usageQty = usageQtyVal;
+          newItem.stockStartDate = Date.now();
+        }
+        state.items.push(newItem);
         expandedCats.add(category);
         showToast(`"${name}" נוסף לקטגוריה "${category}"`);
       }
@@ -1916,6 +2206,8 @@
       if (keepOpen) {
         modalName.value = '';
         modalStockQty.value = '';
+        modalUsageQty.value = '';
+        modalUsageDays.value = '';
         dupWarning.style.display = 'none';
         duplicateMatchId = null;
         modalName.focus();
@@ -2309,4 +2601,3 @@
   </script>
 </body>
 </html>
-
