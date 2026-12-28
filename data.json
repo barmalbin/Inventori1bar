@@ -255,7 +255,8 @@
       "category": "פארם",
       "inStock": true,
       "qty": 1,
-      "store": "סופר פארם"
+      "store": "סופר פארם",
+      "stockQty": "180"
     },
     {
       "id": "i_1798232336378_l85l",
@@ -263,7 +264,11 @@
       "category": "פארם",
       "inStock": true,
       "qty": 1,
-      "store": "סופר"
+      "store": "סופר",
+      "stockQty": "40",
+      "usageQty": 1,
+      "usageDays": 1,
+      "stockStartDate": 1798480727611
     },
     {
       "id": "i_1798232363605_jvuw",
@@ -271,7 +276,11 @@
       "category": "פארם",
       "inStock": true,
       "qty": 1,
-      "store": "סופר פארם"
+      "store": "סופר פארם",
+      "stockQty": "16",
+      "usageQty": 1,
+      "usageDays": 1,
+      "stockStartDate": 1798480715729
     },
     {
       "id": "1798266952447",
@@ -1287,8 +1296,11 @@
       "category": "מקפיא",
       "store": "סופר",
       "inStock": true,
-      "stockQty": "",
-      "qty": 1
+      "stockQty": "2",
+      "qty": 1,
+      "usageQty": 1,
+      "usageDays": 1,
+      "stockStartDate": 1798480278673
     },
     {
       "id": "1798280717643",
@@ -1760,6 +1772,15 @@
       "usageDays": 1,
       "usageQty": 1,
       "stockStartDate": 1798480075256
+    },
+    {
+      "id": "1798480234601",
+      "name": "מחמאה",
+      "category": "מוצרי חלב",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
     }
   ],
   "tempShopping": [
