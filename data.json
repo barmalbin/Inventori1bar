@@ -1748,7 +1748,10 @@
       "store": "סופר",
       "inStock": true,
       "stockQty": "",
-      "qty": 1
+      "qty": 1,
+      "usageDays": 60,
+      "usageQty": 60,
+      "stockStartDate": 1798477901205
     }
   ],
   "tempShopping": [
