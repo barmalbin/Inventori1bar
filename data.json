@@ -22,7 +22,11 @@
       "category": "מוצרי חלב",
       "inStock": true,
       "qty": 1,
-      "store": "ירקן"
+      "store": "ירקן",
+      "stockQty": "15",
+      "usageQty": 30,
+      "usageDays": 14,
+      "stockStartDate": 1798479861263
     },
     {
       "id": "2",
@@ -38,7 +42,8 @@
       "category": "מוצרי חלב",
       "inStock": false,
       "qty": 2,
-      "store": "סופר"
+      "store": "סופר",
+      "stockQty": "3"
     },
     {
       "id": "4",
@@ -96,7 +101,10 @@
       "category": "ירקות ופירות",
       "inStock": false,
       "qty": 5,
-      "store": "ירקן"
+      "store": "ירקן",
+      "stockQty": "10",
+      "usageQty": 2,
+      "usageDays": 1
     },
     {
       "id": "11",
@@ -1751,7 +1759,7 @@
       "qty": 1,
       "usageDays": 1,
       "usageQty": 1,
-      "stockStartDate": 1798479684972
+      "stockStartDate": 1798480075256
     }
   ],
   "tempShopping": [
