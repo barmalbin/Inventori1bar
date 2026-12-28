@@ -668,10 +668,23 @@
       align-items: center;
     }
 
-    .two-col {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
+    .freq-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: nowrap;
+    }
+
+    .freq-row input {
+      width: 72px;
+      text-align: center;
+    }
+
+    .freq-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
     }
 
     .helper-text {
@@ -1068,23 +1081,19 @@
         </div>
         <div>
           <label class="label" for="modal-stock-qty">כמות במלאי (השאירי ריק אם לא רלוונטי)</label>
-          <input type="number" id="modal-stock-qty" min="0" inputmode="numeric" placeholder="למשל: 2" style="width:100%;" />
+          <input type="number" id="modal-stock-qty" min="0" step="any" inputmode="decimal" placeholder="למשל: 60" style="width:100%;" />
         </div>
 
         <div style="border-top:1px solid var(--border); padding-top:8px;">
-          <label class="label" style="color:var(--accent); margin-bottom:6px;">קצב שימוש והתראת מלאי נמוך (אופציונלי)</label>
-          <div class="two-col">
-            <div>
-              <label class="label" for="modal-usage-qty">כמות (למשל: 60)</label>
-              <input type="number" id="modal-usage-qty" min="0" step="any" inputmode="decimal" placeholder="למשל: 60" style="width:100%;" />
-            </div>
-            <div>
-              <label class="label" for="modal-usage-days">מספיק ל־ (ימים)</label>
-              <input type="number" id="modal-usage-days" min="1" inputmode="numeric" placeholder="למשל: 60" style="width:100%;" />
-            </div>
+          <label class="label" style="color:var(--accent); margin-bottom:6px;">תדירות שימוש לפי ימים (אופציונלי)</label>
+          <div class="freq-row">
+            <input type="number" id="modal-usage-qty" min="0" step="any" inputmode="decimal" placeholder="1" aria-label="כמות יחידות בשימוש" />
+            <span class="freq-label">יחידות בכל</span>
+            <input type="number" id="modal-usage-days" min="1" step="1" inputmode="numeric" placeholder="1" aria-label="מספר ימים" />
+            <span class="freq-label">ימים</span>
           </div>
           <p id="modal-usage-hint" class="helper-text" style="margin-top:6px;">
-            כשנשארים 7 ימים או פחות עד שהמוצר צפוי להיגמר, תופיע התראת "מלאי נמוך".
+            לדוגמה: 1 יחידה בכל 1 ימים, או 2 יחידות בכל 7 ימים. כשנשארים 7 ימים או פחות עד שהמלאי צפוי להיגמר, תופיע התראת "מלאי נמוך".
           </p>
         </div>
 
@@ -1264,19 +1273,34 @@
       });
     }
 
-    // Usage rate & low stock calculation
+    // Usage frequency & low stock calculation
+    // Calculates total days the current stockQty lasts based on (usageQty units every usageDays days)
     function hasUsageRate(item) {
+      const qty = Number(item.usageQty);
       const days = Number(item.usageDays);
-      return Number.isFinite(days) && days > 0;
+      return Number.isFinite(qty) && qty > 0 && Number.isFinite(days) && days > 0;
+    }
+
+    function getTotalDurationDays(item) {
+      if (!hasUsageRate(item)) return null;
+      const usageQty = Number(item.usageQty);
+      const usageDays = Number(item.usageDays);
+      const stockQtyRaw = item.stockQty !== undefined && item.stockQty !== null && String(item.stockQty).trim() !== ''
+        ? Number(item.stockQty)
+        : 1;
+      const stockQty = Number.isFinite(stockQtyRaw) && stockQtyRaw > 0 ? stockQtyRaw : 1;
+      const unitsPerDay = usageQty / usageDays;
+      return stockQty / unitsPerDay;
     }
 
     function getDaysRemaining(item) {
       if (!item || !item.inStock || !hasUsageRate(item)) return null;
-      const days = Number(item.usageDays);
+      const totalDays = getTotalDurationDays(item);
+      if (totalDays === null) return null;
       const startTs = Number(item.stockStartDate);
       if (!Number.isFinite(startTs) || startTs <= 0) return null;
       const elapsedDays = (Date.now() - startTs) / (1000 * 60 * 60 * 24);
-      return Math.ceil(days - elapsedDays);
+      return Math.ceil(totalDays - elapsedDays);
     }
 
     function isItemLowStock(item) {
@@ -1489,7 +1513,7 @@
               const btnClass = !it.inStock ? 'list-btn-in' : (isLow ? 'list-btn-low' : 'list-btn-add');
               const btnLabel = !it.inStock ? 'ברשימה' : (isLow ? 'מלאי נמוך' : 'הוסף לרשימה');
               const usageMeta = it.inStock && daysRem !== null
-                ? (isLow ? formatLowStockLabel(daysRem) : `נשארו ${daysRem} ימים`)
+                ? (isLow ? formatLowStockLabel(daysRem) : `נשארו כ־${daysRem} ימים`)
                 : '';
 
               return `
@@ -2101,10 +2125,10 @@
         const rem = getDaysRemaining(item);
         if (rem !== null) {
           modalUsageHint.textContent = rem <= 0
-            ? 'לפי קצב השימוש, המוצר צפוי להיות כבר חסר.'
-            : `לפי קצב השימוש, נשארו בערך ${rem} ימים (הספירה התחילה ב־${new Date(item.stockStartDate).toLocaleDateString('he-IL')}).`;
+            ? 'לפי תדירות השימוש והכמות במלאי, המוצר צפוי להיות כבר חסר.'
+            : `לפי תדירות השימוש (${item.usageQty} יחידות בכל ${item.usageDays} ימים), נשארו כ־${rem} ימים (הספירה התחילה ב־${new Date(item.stockStartDate).toLocaleDateString('he-IL')}).`;
         } else {
-          modalUsageHint.textContent = 'כשנשארים 7 ימים או פחות עד שהמוצר צפוי להיגמר, תופיע התראת "מלאי נמוך".';
+          modalUsageHint.textContent = 'לדוגמה: 1 יחידה בכל 1 ימים, או 2 יחידות בכל 7 ימים. כשנשארים 7 ימים או פחות עד שהמלאי צפוי להיגמר, תופיע התראת "מלאי נמוך".';
         }
         modalSaveAddBtn.style.display = 'none';
         modalDeleteBtn.style.display = 'inline-flex';
@@ -2117,7 +2141,7 @@
         modalStockQty.value = '';
         modalUsageQty.value = '';
         modalUsageDays.value = '';
-        modalUsageHint.textContent = 'כשנשארים 7 ימים או פחות עד שהמוצר צפוי להיגמר, תופיע התראת "מלאי נמוך".';
+        modalUsageHint.textContent = 'לדוגמה: 1 יחידה בכל 1 ימים, או 2 יחידות בכל 7 ימים. כשנשארים 7 ימים או פחות עד שהמלאי צפוי להיגמר, תופיע התראת "מלאי נמוך".';
         modalSaveAddBtn.style.display = 'inline-flex';
         modalDeleteBtn.style.display = 'none';
       }
@@ -2141,8 +2165,9 @@
       const stockQty = modalStockQty.value.trim();
       const usageQtyRaw = modalUsageQty.value.trim();
       const usageDaysRaw = modalUsageDays.value.trim();
+      const usageQtyNum = usageQtyRaw ? Number(usageQtyRaw) : 0;
       const usageDaysNum = usageDaysRaw ? Number(usageDaysRaw) : 0;
-      const usageQtyVal = usageQtyRaw ? Number(usageQtyRaw) : null;
+      const hasValidFreq = usageQtyNum > 0 && usageDaysNum > 0;
 
       const dup = findDuplicateItem(name, editingItemId);
       if (dup && !dupWarning.dataset.confirmed) {
@@ -2160,22 +2185,22 @@
       if (editingItemId) {
         const item = state.items.find(x => x.id === editingItemId);
         if (item) {
+          const changedStockQty = String(item.stockQty ?? '') !== stockQty;
           item.name = name;
           item.category = category;
           item.store = store;
           item.stockQty = stockQty;
 
-          if (usageDaysNum > 0) {
-            const changedDays = Number(item.usageDays) !== usageDaysNum;
+          if (hasValidFreq) {
+            const changedFreq = Number(item.usageQty) !== usageQtyNum || Number(item.usageDays) !== usageDaysNum;
+            item.usageQty = usageQtyNum;
             item.usageDays = usageDaysNum;
-            if (usageQtyVal !== null && usageQtyVal > 0) item.usageQty = usageQtyVal;
-            else delete item.usageQty;
-            if (item.inStock && (!item.stockStartDate || changedDays)) {
+            if (item.inStock && (!item.stockStartDate || changedFreq || changedStockQty)) {
               item.stockStartDate = Date.now();
             }
           } else {
-            delete item.usageDays;
             delete item.usageQty;
+            delete item.usageDays;
             delete item.stockStartDate;
           }
         }
@@ -2190,9 +2215,9 @@
           stockQty,
           qty: 1
         };
-        if (usageDaysNum > 0) {
+        if (hasValidFreq) {
+          newItem.usageQty = usageQtyNum;
           newItem.usageDays = usageDaysNum;
-          if (usageQtyVal !== null && usageQtyVal > 0) newItem.usageQty = usageQtyVal;
           newItem.stockStartDate = Date.now();
         }
         state.items.push(newItem);
