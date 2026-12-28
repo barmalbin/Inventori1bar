@@ -1747,11 +1747,11 @@
       "category": "ניקיון",
       "store": "סופר",
       "inStock": true,
-      "stockQty": "",
+      "stockQty": "12",
       "qty": 1,
-      "usageDays": 60,
-      "usageQty": 60,
-      "stockStartDate": 1798477901205
+      "usageDays": 1,
+      "usageQty": 1,
+      "stockStartDate": 1798479684972
     }
   ],
   "tempShopping": [
