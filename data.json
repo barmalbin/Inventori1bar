@@ -1574,10 +1574,10 @@
     },
     {
       "id": "1798393544758",
-      "name": "סלמי יחיעם",
+      "name": "נקניק סלמי",
       "category": "בשר",
       "store": "סופר",
-      "inStock": true,
+      "inStock": false,
       "stockQty": "",
       "qty": 1
     },
@@ -1586,7 +1586,7 @@
       "name": "פסטרמה הודו מעושנת טירת צבי",
       "category": "בשר",
       "store": "סופר",
-      "inStock": true,
+      "inStock": false,
       "stockQty": "",
       "qty": 1
     },
