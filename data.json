@@ -1295,7 +1295,7 @@
       "name": "פיתות מיני",
       "category": "מקפיא",
       "store": "סופר",
-      "inStock": true,
+      "inStock": false,
       "stockQty": "2",
       "qty": 1,
       "usageQty": 1,
@@ -1831,6 +1831,14 @@
       "note": "",
       "bought": false,
       "createdAt": 1798461472915
+    },
+    {
+      "id": "t_1798480957823",
+      "name": "צבע לעץ",
+      "store": "מקס סטוק",
+      "note": "",
+      "bought": false,
+      "createdAt": 1798480957823
     }
   ]
 }
