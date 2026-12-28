@@ -68,7 +68,7 @@
       "id": "7",
       "name": "בננות",
       "category": "ירקות ופירות",
-      "inStock": true,
+      "inStock": false,
       "qty": 4,
       "store": "ירקן",
       "stockQty": ""
@@ -102,7 +102,7 @@
       "id": "11",
       "name": "עגבניות",
       "category": "ירקות ופירות",
-      "inStock": true,
+      "inStock": false,
       "qty": 5,
       "store": "ירקן"
     },
@@ -800,7 +800,7 @@
       "id": "1798276625544",
       "name": "מגבונים לאסלה",
       "category": "פארם",
-      "store": "סופר פארם",
+      "store": "סופר",
       "inStock": false,
       "stockQty": "",
       "qty": 1
@@ -810,7 +810,7 @@
       "name": "שקיות אשפה",
       "category": "ניקיון",
       "store": "סופר פארם",
-      "inStock": false,
+      "inStock": true,
       "stockQty": "",
       "qty": 1
     },
@@ -818,7 +818,7 @@
       "id": "1798276646164",
       "name": "נייר סופג",
       "category": "ניקיון",
-      "store": "סופר פארם",
+      "store": "סופר",
       "inStock": false,
       "stockQty": "",
       "qty": 1
