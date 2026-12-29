@@ -52,9 +52,7 @@
       height: auto;
     }
 
-    body {
-      overflow-x: hidden;
-    }
+    body { overflow-x: hidden; }
 
     :focus-visible {
       outline: 3px solid var(--focus-ring);
@@ -134,7 +132,6 @@
       flex-shrink: 0;
     }
 
-    /* Toolbar */
     .toolbar {
       display: flex;
       gap: 6px;
@@ -225,7 +222,6 @@
       font-size: 11.5px;
     }
 
-    /* Bulk action bar */
     .bulk-bar {
       background: var(--warn-bg);
       border: 1px solid var(--warn-border);
@@ -240,7 +236,6 @@
 
     .bulk-bar.open { display: flex; }
 
-    /* Single-column Accordion Categories */
     .accordion-list {
       display: flex;
       flex-direction: column;
@@ -361,6 +356,12 @@
       flex-shrink: 0;
     }
 
+    .qty-badge-zero {
+      background: var(--out-bg);
+      color: var(--out-text);
+      border: 1px solid #f4bcc6;
+    }
+
     .low-badge {
       background: var(--warn-bg);
       color: var(--warn-text);
@@ -368,6 +369,17 @@
       font-size: 10px;
       font-weight: 700;
       padding: 1px 6px;
+      border-radius: 999px;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .out-badge {
+      background: #9e1b34;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
       border-radius: 999px;
       flex-shrink: 0;
       white-space: nowrap;
@@ -387,28 +399,30 @@
       white-space: nowrap;
     }
 
-    /* Green when in stock ("הוסף לרשימה") */
     .list-btn-add {
       background: var(--ok-bg);
       color: var(--ok-text);
       border: 1px solid var(--ok-border);
     }
 
-    /* Alert color when missing / in shopping list ("ברשימה") */
     .list-btn-in {
       background: var(--out-bg);
       color: var(--out-text);
       border: 1px solid #f4bcc6;
     }
 
-    /* Amber highlight when low stock */
     .list-btn-low {
       background: var(--warn-bg);
       color: var(--warn-text);
       border: 1.5px solid #d9a726;
     }
 
-    /* Empty State */
+    .list-btn-out {
+      background: #fde2e6;
+      color: #9e1b34;
+      border: 1.5px solid #9e1b34;
+    }
+
     .empty-state {
       background: var(--card);
       border: 2px dashed var(--border);
@@ -428,7 +442,6 @@
       font-weight: 500;
     }
 
-    /* Shopping Page */
     .low-suggest-card {
       background: var(--warn-bg);
       border: 1.5px solid var(--warn-border);
@@ -607,7 +620,6 @@
       font-size: 12px;
     }
 
-    /* Settings */
     .settings-card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -733,7 +745,6 @@
       white-space: nowrap;
     }
 
-    /* Bottom Navigation */
     nav {
       position: fixed;
       bottom: 0;
@@ -798,7 +809,6 @@
       line-height: 1;
     }
 
-    /* Fullscreen / Sheet Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -870,7 +880,6 @@
       display: block;
     }
 
-    /* Toast with Undo */
     .toast {
       position: fixed;
       bottom: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom) + 10px);
@@ -919,7 +928,6 @@
     </div>
   </header>
 
-  <!-- Page 1: Inventory -->
   <main id="page-inventory" class="page active" aria-label="עמוד מלאי">
     <div class="toolbar">
       <input type="text" id="search-input" placeholder="חיפוש מצרך..." aria-label="חיפוש מצרך" style="flex:1;" />
@@ -948,14 +956,12 @@
     <div class="scroll-spacer" aria-hidden="true"></div>
   </main>
 
-  <!-- Page 2: Shopping -->
   <main id="page-shopping" class="page" aria-label="רשימת קניות">
     <div id="low-stock-suggestions"></div>
     <div id="shopping-container"></div>
     <div class="scroll-spacer" aria-hidden="true"></div>
   </main>
 
-  <!-- Page 3: Temporary Shopping -->
   <main id="page-temp" class="page" aria-label="קניות זמניות">
     <div class="toolbar-sub" style="margin-bottom:8px;">
       <button type="button" class="btn" id="open-temp-add-btn">+ הוסף פריט זמני</button>
@@ -966,7 +972,6 @@
     <div class="scroll-spacer" aria-hidden="true"></div>
   </main>
 
-  <!-- Page 4: Settings -->
   <main id="page-settings" class="page" aria-label="הגדרות">
     <section id="cats-manage-card" class="settings-card settings-card-accordion">
       <button type="button" id="cats-manage-toggle" class="settings-accordion-btn" aria-expanded="false">
@@ -1032,7 +1037,6 @@
     <div class="scroll-spacer" aria-hidden="true"></div>
   </main>
 
-  <!-- Bottom Navigation -->
   <nav aria-label="ניווט ראשי">
     <button class="nav-btn active" data-page="inventory" aria-current="page">
       <span class="nav-icon-wrap"><span class="nav-icon" aria-hidden="true">📦</span></span>
@@ -1055,7 +1059,6 @@
     </button>
   </nav>
 
-  <!-- Full Add/Edit Item Modal -->
   <div id="item-modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal">
       <div class="modal-header">
@@ -1093,7 +1096,7 @@
             <span class="freq-label">ימים</span>
           </div>
           <p id="modal-usage-hint" class="helper-text" style="margin-top:6px;">
-            לדוגמה: 1 יחידה בכל 1 ימים, או 2 יחידות בכל 7 ימים. כשנשארים 7 ימים או פחות עד שהמלאי צפוי להיגמר, תופיע התראת "מלאי נמוך".
+            לדוגמה: 1 יחידה בכל 1 ימים, או 2 יחידות בכל 7 ימים. המלאי יופחת אוטומטית מדי יום לפי הקצב, וכשנשארים 7 ימים או פחות תופיע התראת "מלאי נמוך".
           </p>
         </div>
 
@@ -1115,7 +1118,6 @@
     </div>
   </div>
 
-  <!-- Full Add/Edit Temporary Shopping Item Modal -->
   <div id="temp-modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="temp-modal-title">
     <div class="modal">
       <div class="modal-header">
@@ -1149,7 +1151,6 @@
     </div>
   </div>
 
-  <!-- Generic Confirmation / Action Dialog -->
   <div id="confirm-backdrop" class="modal-backdrop" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title">
     <div class="modal modal-dialog">
       <div class="modal-header">
@@ -1164,7 +1165,6 @@
     </div>
   </div>
 
-  <!-- Toast Notification -->
   <div id="toast" class="toast" role="status" aria-live="polite">
     <span id="toast-text"></span>
     <button type="button" id="toast-action" class="toast-action" style="display:none;"></button>
@@ -1178,6 +1178,7 @@
     const STORES = ['סופר', 'ירקן', 'סופר פארם'];
     const DEFAULT_TEMP_STORE_LABEL = 'כללי / לא צוין';
     const LOW_STOCK_DAYS_THRESHOLD = 7;
+    const MS_PER_DAY = 1000 * 60 * 60 * 24;
 
     let state = loadState();
     let syncMeta = loadMeta();
@@ -1224,11 +1225,7 @@
     }
 
     function loadMeta() {
-      try {
-        return JSON.parse(localStorage.getItem(META_KEY) || '{}');
-      } catch {
-        return {};
-      }
+      try { return JSON.parse(localStorage.getItem(META_KEY) || '{}'); } catch { return {}; }
     }
 
     function saveMeta() {
@@ -1236,11 +1233,7 @@
     }
 
     function loadPrefs() {
-      try {
-        return JSON.parse(localStorage.getItem(PREFS_KEY) || '{}');
-      } catch {
-        return {};
-      }
+      try { return JSON.parse(localStorage.getItem(PREFS_KEY) || '{}'); } catch { return {}; }
     }
 
     function savePrefs() {
@@ -1263,57 +1256,99 @@
 
     function formatDateTime(ts) {
       if (!ts) return '';
-      const d = new Date(ts);
-      return d.toLocaleString('he-IL', {
-        day: '2-digit',
-        month: '2-digit',
-        year: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit'
+      return new Date(ts).toLocaleString('he-IL', {
+        day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit'
       });
     }
 
-    // Usage frequency & low stock calculation
-    // Calculates total days the current stockQty lasts based on (usageQty units every usageDays days)
+    function getLocalDayStart(ts = Date.now()) {
+      const d = new Date(ts);
+      d.setHours(0, 0, 0, 0);
+      return d.getTime();
+    }
+
+    function formatStockNumber(num) {
+      const n = Number(num);
+      if (!Number.isFinite(n)) return '';
+      const rounded = Math.round(n * 100) / 100;
+      return String(rounded);
+    }
+
     function hasUsageRate(item) {
       const qty = Number(item.usageQty);
       const days = Number(item.usageDays);
       return Number.isFinite(qty) && qty > 0 && Number.isFinite(days) && days > 0;
     }
 
-    function getTotalDurationDays(item) {
-      if (!hasUsageRate(item)) return null;
-      const usageQty = Number(item.usageQty);
-      const usageDays = Number(item.usageDays);
-      const stockQtyRaw = item.stockQty !== undefined && item.stockQty !== null && String(item.stockQty).trim() !== ''
-        ? Number(item.stockQty)
-        : 1;
-      const stockQty = Number.isFinite(stockQtyRaw) && stockQtyRaw > 0 ? stockQtyRaw : 1;
-      const unitsPerDay = usageQty / usageDays;
-      return stockQty / unitsPerDay;
+    function hasStockQtyValue(item) {
+      return item && item.stockQty !== undefined && item.stockQty !== null && String(item.stockQty).trim() !== '' && Number.isFinite(Number(item.stockQty));
+    }
+
+    // Automatically deducts stock based on whole calendar days passed since stockStartDate
+    function applyAutoStockDeduction() {
+      const todayStart = getLocalDayStart(Date.now());
+      let changed = false;
+
+      state.items.forEach(item => {
+        if (!item.inStock || !hasUsageRate(item) || !hasStockQtyValue(item)) return;
+        const startTs = Number(item.stockStartDate);
+        if (!Number.isFinite(startTs) || startTs <= 0) {
+          item.stockStartDate = todayStart;
+          changed = true;
+          return;
+        }
+        const startDay = getLocalDayStart(startTs);
+        const daysPassed = Math.floor((todayStart - startDay) / MS_PER_DAY);
+        if (daysPassed >= 1) {
+          const currentQty = Math.max(0, Number(item.stockQty));
+          const unitsPerDay = Number(item.usageQty) / Number(item.usageDays);
+          const deducted = unitsPerDay * daysPassed;
+          const nextQty = Math.max(0, Math.round((currentQty - deducted) * 100) / 100);
+          if (nextQty !== currentQty) {
+            item.stockQty = formatStockNumber(nextQty);
+            changed = true;
+          }
+          item.stockStartDate = todayStart;
+          changed = true;
+        }
+      });
+
+      if (changed) {
+        saveState({ markDirty: true });
+      }
+      return changed;
     }
 
     function getDaysRemaining(item) {
       if (!item || !item.inStock || !hasUsageRate(item)) return null;
-      const totalDays = getTotalDurationDays(item);
-      if (totalDays === null) return null;
-      const startTs = Number(item.stockStartDate);
-      if (!Number.isFinite(startTs) || startTs <= 0) return null;
-      const elapsedDays = (Date.now() - startTs) / (1000 * 60 * 60 * 24);
-      return Math.ceil(totalDays - elapsedDays);
+      const usageQty = Number(item.usageQty);
+      const usageDays = Number(item.usageDays);
+      const unitsPerDay = usageQty / usageDays;
+      const stockQty = hasStockQtyValue(item) ? Math.max(0, Number(item.stockQty)) : 1;
+      if (stockQty <= 0) return 0;
+      return Math.ceil(stockQty / unitsPerDay);
+    }
+
+    function isItemOutOfStockByQty(item) {
+      return Boolean(item && item.inStock && hasUsageRate(item) && hasStockQtyValue(item) && Number(item.stockQty) <= 0);
     }
 
     function isItemLowStock(item) {
+      if (!item || !item.inStock || !hasUsageRate(item)) return false;
+      if (isItemOutOfStockByQty(item)) return false;
       const rem = getDaysRemaining(item);
       return rem !== null && rem <= LOW_STOCK_DAYS_THRESHOLD;
     }
 
-    function getLowStockItems() {
-      return sortHeb(state.items.filter(isItemLowStock), it => it.name);
+    function getSuggestedShoppingItems() {
+      return sortHeb(
+        state.items.filter(it => it.inStock && (isItemOutOfStockByQty(it) || isItemLowStock(it))),
+        it => it.name
+      );
     }
 
     function formatLowStockLabel(rem) {
-      if (rem <= 0) return 'מלאי נמוך (אזל)';
+      if (rem <= 0) return 'נגמר';
       if (rem === 1) return 'מלאי נמוך (יום)';
       return `מלאי נמוך (${rem} ימים)`;
     }
@@ -1321,8 +1356,7 @@
     function renderSyncStatus() {
       const pill = document.getElementById('sync-status-pill');
       const dirtyLabel = document.getElementById('sync-dirty-label');
-      const totalBadge = document.getElementById('total-count-badge');
-      totalBadge.textContent = `${state.items.length} פריטים`;
+      document.getElementById('total-count-badge').textContent = `${state.items.length} פריטים`;
 
       const openTempCount = state.tempShopping.filter(it => !it.bought).length;
       const tempNavBadge = document.getElementById('temp-nav-badge');
@@ -1372,10 +1406,7 @@
       if (actionLabel && typeof onAction === 'function') {
         act.textContent = actionLabel;
         act.style.display = 'inline-flex';
-        act.onclick = () => {
-          t.classList.remove('show');
-          onAction();
-        };
+        act.onclick = () => { t.classList.remove('show'); onAction(); };
       } else {
         act.style.display = 'none';
         act.onclick = null;
@@ -1422,9 +1453,7 @@
     }
 
     function normalizeName(str) {
-      return String(str || '')
-        .toLowerCase()
-        .replace(/[\s"'׳״\-_.,!?]/g, '');
+      return String(str || '').toLowerCase().replace(/[\s"'׳״\-_.,!?]/g, '');
     }
 
     function findDuplicateItem(name, excludeId = null) {
@@ -1444,7 +1473,6 @@
       state.categories.forEach(c => expandedCats.add(c));
     }
 
-    // Navigation
     document.querySelectorAll('.nav-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const target = btn.dataset.page;
@@ -1460,7 +1488,6 @@
       });
     });
 
-    // Render Inventory
     function renderInventory() {
       const container = document.getElementById('inventory-container');
       const query = document.getElementById('search-input').value.trim().toLowerCase();
@@ -1470,9 +1497,7 @@
 
       bulkBar.classList.toggle('open', bulkMode);
       bulkCount.textContent = `נבחרו ${selectedIds.size} פריטים`;
-      bulkSelect.innerHTML = state.categories
-        .map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`)
-        .join('');
+      bulkSelect.innerHTML = state.categories.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
 
       if (!state.items.length) {
         container.innerHTML = `
@@ -1499,21 +1524,33 @@
           state.items.filter(it => it.category === cat && (!query || it.name.toLowerCase().includes(query))),
           it => it.name
         );
-
         if (query && items.length === 0) return;
         visibleCats++;
 
         const isOpen = query ? true : expandedCats.has(cat);
         const rowsHtml = items.length
           ? items.map(it => {
-              const hasQty = it.inStock && it.stockQty !== undefined && it.stockQty !== null && String(it.stockQty).trim() !== '';
+              const hasQty = it.inStock && hasStockQtyValue(it);
+              const isOutByQty = isItemOutOfStockByQty(it);
               const daysRem = getDaysRemaining(it);
-              const isLow = daysRem !== null && daysRem <= LOW_STOCK_DAYS_THRESHOLD;
+              const isLow = !isOutByQty && daysRem !== null && daysRem <= LOW_STOCK_DAYS_THRESHOLD;
               const checked = selectedIds.has(it.id) ? 'checked' : '';
-              const btnClass = !it.inStock ? 'list-btn-in' : (isLow ? 'list-btn-low' : 'list-btn-add');
-              const btnLabel = !it.inStock ? 'ברשימה' : (isLow ? 'מלאי נמוך' : 'הוסף לרשימה');
+
+              let btnClass = 'list-btn-add';
+              let btnLabel = 'הוסף לרשימה';
+              if (!it.inStock) {
+                btnClass = 'list-btn-in';
+                btnLabel = 'ברשימה';
+              } else if (isOutByQty) {
+                btnClass = 'list-btn-out';
+                btnLabel = 'נגמר';
+              } else if (isLow) {
+                btnClass = 'list-btn-low';
+                btnLabel = 'מלאי נמוך';
+              }
+
               const usageMeta = it.inStock && daysRem !== null
-                ? (isLow ? formatLowStockLabel(daysRem) : `נשארו כ־${daysRem} ימים`)
+                ? (isOutByQty ? 'הכמות הגיעה ל־0' : (isLow ? formatLowStockLabel(daysRem) : `נשארו כ־${daysRem} ימים`))
                 : '';
 
               return `
@@ -1524,8 +1561,8 @@
                       <span class="item-name">${escapeHtml(it.name)}</span>
                       ${usageMeta ? `<span class="item-sub-meta">${escapeHtml(usageMeta)}</span>` : ''}
                     </div>
-                    ${hasQty ? `<span class="qty-badge">${escapeHtml(String(it.stockQty).trim())}</span>` : ''}
-                    ${isLow ? `<span class="low-badge">!</span>` : ''}
+                    ${hasQty ? `<span class="qty-badge ${isOutByQty ? 'qty-badge-zero' : ''}">${escapeHtml(formatStockNumber(it.stockQty))}</span>` : ''}
+                    ${isOutByQty ? `<span class="out-badge">נגמר</span>` : (isLow ? `<span class="low-badge">!</span>` : '')}
                   </button>
                   <button type="button" class="list-btn ${btnClass}" data-action="toggle-list" data-id="${escapeHtml(it.id)}" aria-label="${it.inStock ? 'הוסף לרשימה את ' : 'הסר מהרשימה את '}${escapeHtml(it.name)}">
                     ${btnLabel}
@@ -1550,12 +1587,9 @@
       });
 
       html += '</div>';
-
-      if (query && visibleCats === 0) {
-        container.innerHTML = `<div class="empty-state"><p>לא נמצאו פריטים עבור "${escapeHtml(query)}"</p></div>`;
-      } else {
-        container.innerHTML = html;
-      }
+      container.innerHTML = (query && visibleCats === 0)
+        ? `<div class="empty-state"><p>לא נמצאו פריטים עבור "${escapeHtml(query)}"</p></div>`
+        : html;
 
       updateToggleAllBtnText();
     }
@@ -1566,28 +1600,29 @@
       btn.textContent = allOpen ? 'כווץ הכל' : 'הרחב הכל';
     }
 
-    // Render Shopping (with Low Stock Suggestions)
     function renderShopping() {
       const suggestEl = document.getElementById('low-stock-suggestions');
-      const lowItems = getLowStockItems();
+      const suggestedItems = getSuggestedShoppingItems();
 
-      if (lowItems.length > 0) {
+      if (suggestedItems.length > 0) {
         suggestEl.innerHTML = `
           <section class="low-suggest-card">
             <div class="low-suggest-header">
-              <span class="low-suggest-title">⚠️ הצעות: מלאי נמוך (${lowItems.length})</span>
+              <span class="low-suggest-title">⚠️ הצעות: מלאי נמוך / נגמר (${suggestedItems.length})</span>
               <button type="button" class="btn btn-warn" id="add-all-low-btn">הוסף הכל לרשימה</button>
             </div>
             <div>
-              ${lowItems.map(it => {
+              ${suggestedItems.map(it => {
+                const isOut = isItemOutOfStockByQty(it);
                 const rem = getDaysRemaining(it);
+                const label = isOut ? 'נגמר (0 במלאי)' : formatLowStockLabel(rem);
                 return `
                   <div class="shop-row">
                     <div class="temp-item-text">
                       <span class="item-name">${escapeHtml(it.name)}</span>
-                      <span class="temp-item-note">${escapeHtml(it.store || 'סופר')} · ${escapeHtml(formatLowStockLabel(rem))}</span>
+                      <span class="temp-item-note">${escapeHtml(it.store || 'סופר')} · ${escapeHtml(label)}</span>
                     </div>
-                    <button type="button" class="btn btn-warn btn-sm" data-action="add-low" data-id="${escapeHtml(it.id)}">+ הוסף</button>
+                    <button type="button" class="btn ${isOut ? 'btn-danger' : 'btn-warn'} btn-sm" data-action="add-low" data-id="${escapeHtml(it.id)}">+ הוסף</button>
                   </div>
                 `;
               }).join('')}
@@ -1600,11 +1635,7 @@
 
       const container = document.getElementById('shopping-container');
       container.innerHTML = STORES.map(store => {
-        const items = sortHeb(
-          state.items.filter(it => !it.inStock && it.store === store),
-          it => it.name
-        );
-
+        const items = sortHeb(state.items.filter(it => !it.inStock && it.store === store), it => it.name);
         const rowsHtml = items.length
           ? items.map(it => {
               const qtyOptions = Array.from({ length: 20 }, (_, i) => i + 1)
@@ -1636,7 +1667,6 @@
       }).join('');
     }
 
-    // Render Temporary Shopping
     function getTempStoreName(item) {
       const s = String(item.store || '').trim();
       return s || DEFAULT_TEMP_STORE_LABEL;
@@ -1663,9 +1693,7 @@
       }
 
       const uniqueStores = sortHeb(Array.from(new Set(state.tempShopping.map(getTempStoreName))));
-      if (tempFilterStore !== '__ALL__' && !uniqueStores.includes(tempFilterStore)) {
-        tempFilterStore = '__ALL__';
-      }
+      if (tempFilterStore !== '__ALL__' && !uniqueStores.includes(tempFilterStore)) tempFilterStore = '__ALL__';
 
       chipsEl.innerHTML = [
         `<button type="button" class="chip-btn ${tempFilterStore === '__ALL__' ? 'active' : ''}" data-filter="__ALL__">הכל (${state.tempShopping.length})</button>`,
@@ -1679,10 +1707,7 @@
       container.innerHTML = storesToShow.map(store => {
         const items = state.tempShopping
           .filter(it => getTempStoreName(it) === store)
-          .sort((a, b) => {
-            if (Boolean(a.bought) !== Boolean(b.bought)) return a.bought ? 1 : -1;
-            return String(a.name).localeCompare(String(b.name), 'he');
-          });
+          .sort((a, b) => (Boolean(a.bought) !== Boolean(b.bought)) ? (a.bought ? 1 : -1) : String(a.name).localeCompare(String(b.name), 'he'));
 
         const rowsHtml = items.map(it => `
           <div class="shop-row">
@@ -1702,16 +1727,13 @@
 
         return `
           <section class="shop-card">
-            <div class="shop-header">
-              <span class="shop-title">${escapeHtml(store)} (${items.length})</span>
-            </div>
+            <div class="shop-header"><span class="shop-title">${escapeHtml(store)} (${items.length})</span></div>
             <div>${rowsHtml}</div>
           </section>
         `;
       }).join('');
     }
 
-    // Render Settings Categories Management (Collapsible Accordion)
     function applyCatsAccordionState() {
       const card = document.getElementById('cats-manage-card');
       const btn = document.getElementById('cats-manage-toggle');
@@ -1759,7 +1781,6 @@
       renderSettings();
     }
 
-    // Inventory interactions
     document.getElementById('search-input').addEventListener('input', renderInventory);
 
     document.getElementById('toggle-all-btn').addEventListener('click', () => {
@@ -1785,9 +1806,7 @@
       if (selectedIds.size === 0) return showToast('יש לבחור לפחות פריט אחד');
       const targetCat = document.getElementById('bulk-target-cat').value;
       if (!targetCat) return;
-      state.items.forEach(it => {
-        if (selectedIds.has(it.id)) it.category = targetCat;
-      });
+      state.items.forEach(it => { if (selectedIds.has(it.id)) it.category = targetCat; });
       const moved = selectedIds.size;
       selectedIds.clear();
       bulkMode = false;
@@ -1815,7 +1834,7 @@
         if (!item) return;
         item.inStock = !item.inStock;
         if (item.inStock && hasUsageRate(item)) {
-          item.stockStartDate = Date.now();
+          item.stockStartDate = getLocalDayStart(Date.now());
         }
         if (!item.inStock && !item.qty) item.qty = 1;
         saveState();
@@ -1832,17 +1851,13 @@
       document.getElementById('bulk-count').textContent = `נבחרו ${selectedIds.size} פריטים`;
     });
 
-    // Low stock suggestion interactions
     document.getElementById('low-stock-suggestions').addEventListener('click', e => {
       if (e.target.closest('#add-all-low-btn')) {
-        const lowItems = getLowStockItems();
-        lowItems.forEach(it => {
-          it.inStock = false;
-          if (!it.qty) it.qty = 1;
-        });
+        const items = getSuggestedShoppingItems();
+        items.forEach(it => { it.inStock = false; if (!it.qty) it.qty = 1; });
         saveState();
         renderAll();
-        showToast(`${lowItems.length} מוצרים נוספו לרשימת הקניות`);
+        showToast(`${items.length} מוצרים נוספו לרשימת הקניות`);
         return;
       }
       const btn = e.target.closest('button[data-action="add-low"]');
@@ -1856,7 +1871,6 @@
       showToast(`"${item.name}" נוסף לרשימת הקניות`);
     });
 
-    // Shopping interactions
     const shopContainer = document.getElementById('shopping-container');
     shopContainer.addEventListener('click', e => {
       const btn = e.target.closest('button[data-action]');
@@ -1865,9 +1879,7 @@
         const item = state.items.find(x => x.id === btn.dataset.id);
         if (item) {
           item.inStock = true;
-          if (hasUsageRate(item)) {
-            item.stockStartDate = Date.now();
-          }
+          if (hasUsageRate(item)) item.stockStartDate = getLocalDayStart(Date.now());
           saveState();
           renderAll();
           showToast(`"${item.name}" הוסר מהרשימה וחזר למלאי`);
@@ -1885,13 +1897,9 @@
       const sel = e.target.closest('select[data-action="qty"]');
       if (!sel) return;
       const item = state.items.find(x => x.id === sel.dataset.id);
-      if (item) {
-        item.qty = Number(sel.value) || 1;
-        saveState();
-      }
+      if (item) { item.qty = Number(sel.value) || 1; saveState(); }
     });
 
-    // Temporary Shopping interactions
     document.getElementById('open-temp-add-btn').addEventListener('click', () => openTempModal(null));
 
     document.getElementById('clear-bought-temp-btn').addEventListener('click', () => {
@@ -1902,13 +1910,10 @@
         message: `למחוק ${boughtCount} פריטים שסומנו כנקנו מרשימת הקניות הזמניות?`,
         buttons: [
           {
-            label: 'נקה',
-            className: 'btn btn-danger',
+            label: 'נקה', className: 'btn btn-danger',
             onClick: () => {
               state.tempShopping = state.tempShopping.filter(it => !it.bought);
-              saveState();
-              renderAll();
-              showToast(`${boughtCount} פריטים שנקנו הוסרו`);
+              saveState(); renderAll(); showToast(`${boughtCount} פריטים שנקנו הוסרו`);
             }
           },
           { label: 'ביטול', className: 'btn btn-soft' }
@@ -1932,8 +1937,7 @@
 
       if (action === 'temp-toggle') {
         item.bought = !item.bought;
-        saveState();
-        renderAll();
+        saveState(); renderAll();
         showToast(item.bought ? `"${item.name}" סומן כנקנה` : `בוטל סימון הקנייה עבור "${item.name}"`);
       } else if (action === 'temp-edit') {
         openTempModal(item);
@@ -1943,13 +1947,10 @@
           message: `למחוק את "${item.name}" מרשימת הקניות הזמניות?`,
           buttons: [
             {
-              label: 'מחק',
-              className: 'btn btn-danger',
+              label: 'מחק', className: 'btn btn-danger',
               onClick: () => {
                 state.tempShopping = state.tempShopping.filter(x => x.id !== item.id);
-                saveState();
-                renderAll();
-                showToast(`"${item.name}" נמחק`);
+                saveState(); renderAll(); showToast(`"${item.name}" נמחק`);
               }
             },
             { label: 'ביטול', className: 'btn btn-soft' }
@@ -1958,7 +1959,6 @@
       }
     });
 
-    // Temp Modal Add/Edit
     const tempBackdrop = document.getElementById('temp-modal-backdrop');
     const tempModalTitle = document.getElementById('temp-modal-title');
     const tempModalName = document.getElementById('temp-modal-name');
@@ -1969,13 +1969,8 @@
 
     function populateTempStoreSuggestions() {
       const suggestions = new Set(['קניון', 'חנות בגדים', 'חנות כלי בית', 'טמבוריה / אייס']);
-      state.tempShopping.forEach(it => {
-        const s = String(it.store || '').trim();
-        if (s) suggestions.add(s);
-      });
-      tempDatalist.innerHTML = Array.from(suggestions)
-        .map(s => `<option value="${escapeHtml(s)}"></option>`)
-        .join('');
+      state.tempShopping.forEach(it => { const s = String(it.store || '').trim(); if (s) suggestions.add(s); });
+      tempDatalist.innerHTML = Array.from(suggestions).map(s => `<option value="${escapeHtml(s)}"></option>`).join('');
     }
 
     function openTempModal(item = null) {
@@ -1999,10 +1994,7 @@
       setTimeout(() => tempModalName.focus(), 60);
     }
 
-    function closeTempModal() {
-      tempBackdrop.classList.remove('open');
-    }
-
+    function closeTempModal() { tempBackdrop.classList.remove('open'); }
     document.getElementById('temp-modal-cancel-btn').addEventListener('click', closeTempModal);
     document.getElementById('temp-modal-close-x').addEventListener('click', closeTempModal);
 
@@ -2011,30 +2003,15 @@
       if (!name) return showToast('יש להזין שם פריט');
       const store = tempModalStore.value.trim();
       const note = tempModalNote.value.trim();
-
       if (editingTempId) {
         const item = state.tempShopping.find(x => x.id === editingTempId);
-        if (item) {
-          item.name = name;
-          item.store = store;
-          item.note = note;
-        }
+        if (item) { item.name = name; item.store = store; item.note = note; }
         showToast(`"${name}" עודכן`);
       } else {
-        state.tempShopping.push({
-          id: 't_' + String(Date.now()),
-          name,
-          store,
-          note,
-          bought: false,
-          createdAt: Date.now()
-        });
+        state.tempShopping.push({ id: 't_' + String(Date.now()), name, store, note, bought: false, createdAt: Date.now() });
         showToast(`"${name}" נוסף לקניות הזמניות`);
       }
-
-      saveState();
-      renderAll();
-      closeTempModal();
+      saveState(); renderAll(); closeTempModal();
     });
 
     tempModalDeleteBtn.addEventListener('click', () => {
@@ -2046,14 +2023,10 @@
         message: `למחוק את "${item.name}" מרשימת הקניות הזמניות?`,
         buttons: [
           {
-            label: 'מחק',
-            className: 'btn btn-danger',
+            label: 'מחק', className: 'btn btn-danger',
             onClick: () => {
               state.tempShopping = state.tempShopping.filter(x => x.id !== item.id);
-              saveState();
-              renderAll();
-              closeTempModal();
-              showToast(`"${item.name}" נמחק`);
+              saveState(); renderAll(); closeTempModal(); showToast(`"${item.name}" נמחק`);
             }
           },
           { label: 'ביטול', className: 'btn btn-soft' }
@@ -2061,7 +2034,6 @@
       });
     });
 
-    // Modal Add/Edit Item (Permanent Inventory)
     const backdrop = document.getElementById('item-modal-backdrop');
     const modalTitle = document.getElementById('modal-title');
     const modalName = document.getElementById('modal-name');
@@ -2077,13 +2049,8 @@
     const dupWarningText = document.getElementById('dup-warning-text');
 
     function populateModalCategories(selectedCat) {
-      if (!state.categories.length) {
-        state.categories.push('כללי');
-        expandedCats.add('כללי');
-      }
-      modalCat.innerHTML = state.categories
-        .map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`)
-        .join('');
+      if (!state.categories.length) { state.categories.push('כללי'); expandedCats.add('כללי'); }
+      modalCat.innerHTML = state.categories.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
       if (selectedCat && state.categories.includes(selectedCat)) modalCat.value = selectedCat;
       else if (uiPrefs.lastCat && state.categories.includes(uiPrefs.lastCat)) modalCat.value = uiPrefs.lastCat;
     }
@@ -2101,7 +2068,6 @@
     }
 
     modalName.addEventListener('input', checkDuplicateLive);
-
     document.getElementById('dup-edit-existing-btn').addEventListener('click', () => {
       if (!duplicateMatchId) return;
       const existing = state.items.find(x => x.id === duplicateMatchId);
@@ -2122,13 +2088,14 @@
         modalStockQty.value = item.stockQty ?? '';
         modalUsageQty.value = item.usageQty ?? '';
         modalUsageDays.value = item.usageDays ?? '';
+        const isOut = isItemOutOfStockByQty(item);
         const rem = getDaysRemaining(item);
-        if (rem !== null) {
-          modalUsageHint.textContent = rem <= 0
-            ? 'לפי תדירות השימוש והכמות במלאי, המוצר צפוי להיות כבר חסר.'
-            : `לפי תדירות השימוש (${item.usageQty} יחידות בכל ${item.usageDays} ימים), נשארו כ־${rem} ימים (הספירה התחילה ב־${new Date(item.stockStartDate).toLocaleDateString('he-IL')}).`;
+        if (isOut) {
+          modalUsageHint.textContent = 'הכמות במלאי הגיעה ל־0 (נגמר). עדכני כמות כדי להתחיל ספירה מחדש.';
+        } else if (rem !== null && item.stockStartDate) {
+          modalUsageHint.textContent = `לפי תדירות השימוש (${item.usageQty} יחידות בכל ${item.usageDays} ימים), נשארו כ־${rem} ימים. עדכון אחרון: ${new Date(item.stockStartDate).toLocaleDateString('he-IL')}.`;
         } else {
-          modalUsageHint.textContent = 'לדוגמה: 1 יחידה בכל 1 ימים, או 2 יחידות בכל 7 ימים. כשנשארים 7 ימים או פחות עד שהמלאי צפוי להיגמר, תופיע התראת "מלאי נמוך".';
+          modalUsageHint.textContent = 'לדוגמה: 1 יחידה בכל 1 ימים, או 2 יחידות בכל 7 ימים. המלאי יופחת אוטומטית מדי יום לפי הקצב.';
         }
         modalSaveAddBtn.style.display = 'none';
         modalDeleteBtn.style.display = 'inline-flex';
@@ -2141,7 +2108,7 @@
         modalStockQty.value = '';
         modalUsageQty.value = '';
         modalUsageDays.value = '';
-        modalUsageHint.textContent = 'לדוגמה: 1 יחידה בכל 1 ימים, או 2 יחידות בכל 7 ימים. כשנשארים 7 ימים או פחות עד שהמלאי צפוי להיגמר, תופיע התראת "מלאי נמוך".';
+        modalUsageHint.textContent = 'לדוגמה: 1 יחידה בכל 1 ימים, או 2 יחידות בכל 7 ימים. המלאי יופחת אוטומטית מדי יום לפי הקצב.';
         modalSaveAddBtn.style.display = 'inline-flex';
         modalDeleteBtn.style.display = 'none';
       }
@@ -2149,10 +2116,7 @@
       setTimeout(() => modalName.focus(), 60);
     }
 
-    function closeItemModal() {
-      backdrop.classList.remove('open');
-    }
-
+    function closeItemModal() { backdrop.classList.remove('open'); }
     document.getElementById('open-add-modal').addEventListener('click', () => openItemModal(null));
     document.getElementById('modal-cancel-btn').addEventListener('click', closeItemModal);
     document.getElementById('modal-close-x').addEventListener('click', closeItemModal);
@@ -2182,6 +2146,8 @@
       uiPrefs.lastStore = store;
       savePrefs();
 
+      const todayStart = getLocalDayStart(Date.now());
+
       if (editingItemId) {
         const item = state.items.find(x => x.id === editingItemId);
         if (item) {
@@ -2195,8 +2161,8 @@
             const changedFreq = Number(item.usageQty) !== usageQtyNum || Number(item.usageDays) !== usageDaysNum;
             item.usageQty = usageQtyNum;
             item.usageDays = usageDaysNum;
-            if (item.inStock && (!item.stockStartDate || changedFreq || changedStockQty)) {
-              item.stockStartDate = Date.now();
+            if (!item.stockStartDate || changedFreq || changedStockQty) {
+              item.stockStartDate = todayStart;
             }
           } else {
             delete item.usageQty;
@@ -2206,19 +2172,11 @@
         }
         showToast(`"${name}" עודכן`);
       } else {
-        const newItem = {
-          id: String(Date.now()),
-          name,
-          category,
-          store,
-          inStock: true,
-          stockQty,
-          qty: 1
-        };
+        const newItem = { id: String(Date.now()), name, category, store, inStock: true, stockQty, qty: 1 };
         if (hasValidFreq) {
           newItem.usageQty = usageQtyNum;
           newItem.usageDays = usageDaysNum;
-          newItem.stockStartDate = Date.now();
+          newItem.stockStartDate = todayStart;
         }
         state.items.push(newItem);
         expandedCats.add(category);
@@ -2254,23 +2212,18 @@
         message: `למחוק את הפריט "${item.name}" מהקטגוריה "${item.category}"?`,
         buttons: [
           {
-            label: 'מחק',
-            className: 'btn btn-danger',
+            label: 'מחק', className: 'btn btn-danger',
             onClick: () => {
               lastDeletedItem = structuredClone(item);
               state.items = state.items.filter(x => x.id !== item.id);
-              saveState();
-              renderAll();
-              closeItemModal();
+              saveState(); renderAll(); closeItemModal();
               showToast(`"${item.name}" נמחק`, {
-                duration: 6000,
-                actionLabel: 'בטל',
+                duration: 6000, actionLabel: 'בטל',
                 onAction: () => {
                   if (!lastDeletedItem) return;
                   state.items.push(lastDeletedItem);
                   lastDeletedItem = null;
-                  saveState();
-                  renderAll();
+                  saveState(); renderAll();
                   showToast('המחיקה בוטלה והפריט שוחזר');
                 }
               });
@@ -2281,7 +2234,6 @@
       });
     });
 
-    // Categories management
     document.getElementById('add-cat-btn').addEventListener('click', () => {
       const input = document.getElementById('new-cat-input');
       const val = input.value.trim();
@@ -2290,9 +2242,7 @@
       state.categories.push(val);
       expandedCats.add(val);
       input.value = '';
-      saveState();
-      renderAll();
-      showToast(`הקטגוריה "${val}" נוספה`);
+      saveState(); renderAll(); showToast(`הקטגוריה "${val}" נוספה`);
     });
 
     document.getElementById('cats-manage-list').addEventListener('click', e => {
@@ -2305,8 +2255,7 @@
         const swap = action === 'cat-up' ? idx - 1 : idx + 1;
         if (swap < 0 || swap >= state.categories.length) return;
         [state.categories[idx], state.categories[swap]] = [state.categories[swap], state.categories[idx]];
-        saveState();
-        renderAll();
+        saveState(); renderAll();
       } else if (action === 'cat-rename') {
         const oldName = btn.dataset.cat;
         openConfirm({
@@ -2315,8 +2264,7 @@
           extraHtml: `<input type="text" id="rename-cat-input" value="${escapeHtml(oldName)}" style="width:100%;" aria-label="שם קטגוריה חדש" />`,
           buttons: [
             {
-              label: 'שמור שם',
-              className: 'btn',
+              label: 'שמור שם', className: 'btn',
               onClick: extra => {
                 const newName = extra.querySelector('#rename-cat-input').value.trim();
                 if (!newName || newName === oldName) return;
@@ -2324,17 +2272,9 @@
                 const i = state.categories.indexOf(oldName);
                 if (i !== -1) state.categories[i] = newName;
                 state.items.forEach(it => { if (it.category === oldName) it.category = newName; });
-                if (expandedCats.has(oldName)) {
-                  expandedCats.delete(oldName);
-                  expandedCats.add(newName);
-                }
-                if (uiPrefs.lastCat === oldName) {
-                  uiPrefs.lastCat = newName;
-                  savePrefs();
-                }
-                saveState();
-                renderAll();
-                showToast(`שם הקטגוריה עודכן ל־"${newName}"`);
+                if (expandedCats.has(oldName)) { expandedCats.delete(oldName); expandedCats.add(newName); }
+                if (uiPrefs.lastCat === oldName) { uiPrefs.lastCat = newName; savePrefs(); }
+                saveState(); renderAll(); showToast(`שם הקטגוריה עודכן ל־"${newName}"`);
               }
             },
             { label: 'ביטול', className: 'btn btn-soft' }
@@ -2354,16 +2294,13 @@
             extraHtml: `<select id="move-cat-select" style="width:100%;" aria-label="קטגוריה חלופית">${opts}</select>`,
             buttons: [
               {
-                label: 'העבר ומחק קטגוריה',
-                className: 'btn btn-danger',
+                label: 'העבר ומחק קטגוריה', className: 'btn btn-danger',
                 onClick: extra => {
                   const target = extra.querySelector('#move-cat-select').value;
                   state.items.forEach(it => { if (it.category === cat) it.category = target; });
                   state.categories = state.categories.filter(c => c !== cat);
                   expandedCats.delete(cat);
-                  saveState();
-                  renderAll();
-                  showToast(`הפריטים הועברו ל־"${target}" והקטגוריה נמחקה`);
+                  saveState(); renderAll(); showToast(`הפריטים הועברו ל־"${target}" והקטגוריה נמחקה`);
                 }
               },
               { label: 'ביטול', className: 'btn btn-soft' }
@@ -2375,14 +2312,11 @@
             message: `למחוק את הקטגוריה הריקה "${cat}"?`,
             buttons: [
               {
-                label: 'מחק',
-                className: 'btn btn-danger',
+                label: 'מחק', className: 'btn btn-danger',
                 onClick: () => {
                   state.categories = state.categories.filter(c => c !== cat);
                   expandedCats.delete(cat);
-                  saveState();
-                  renderAll();
-                  showToast(`הקטגוריה "${cat}" נמחקה`);
+                  saveState(); renderAll(); showToast(`הקטגוריה "${cat}" נמחקה`);
                 }
               },
               { label: 'ביטול', className: 'btn btn-soft' }
@@ -2392,13 +2326,11 @@
       }
     });
 
-    // Token visibility toggle
     document.getElementById('toggle-token-btn').addEventListener('click', () => {
       const input = document.getElementById('gh-token');
       input.type = input.type === 'password' ? 'text' : 'password';
     });
 
-    // Backup / Restore / Reset
     document.getElementById('export-btn').addEventListener('click', () => {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
@@ -2418,9 +2350,8 @@
           if (Array.isArray(parsed.categories) && Array.isArray(parsed.items)) {
             state = parsed;
             state.categories.forEach(c => expandedCats.add(c));
-            saveState();
-            renderAll();
-            showToast('הגיבוי שוחזר בהצלחה');
+            applyAutoStockDeduction();
+            saveState(); renderAll(); showToast('הגיבוי שוחזר בהצלחה');
           } else {
             showToast('מבנה הקובץ אינו תקין');
           }
@@ -2437,15 +2368,12 @@
         message: `פעולה זו תמחק מהמכשיר את כל ${state.items.length} הפריטים, ${state.tempShopping.length} פריטי הקניות הזמניות ו־${state.categories.length} הקטגוריות. (הגיבוי ב-GitHub לא יימחק). להמשיך?`,
         buttons: [
           {
-            label: 'אפס הכל',
-            className: 'btn btn-danger',
+            label: 'אפס הכל', className: 'btn btn-danger',
             onClick: () => {
               state = { categories: [], items: [], tempShopping: [] };
               expandedCats.clear();
               syncMeta.dirty = false;
-              saveMeta();
-              saveState({ markDirty: false });
-              renderAll();
+              saveMeta(); saveState({ markDirty: false }); renderAll();
               showToast('הנתונים המקומיים אופסו');
             }
           },
@@ -2454,7 +2382,6 @@
       });
     });
 
-    // GitHub Sync
     function loadGhConfig() {
       try {
         const cfg = JSON.parse(localStorage.getItem(GH_KEY) || '{}');
@@ -2476,13 +2403,8 @@
       return cfg;
     }
 
-    function toBase64Utf8(str) {
-      return btoa(unescape(encodeURIComponent(str)));
-    }
-
-    function fromBase64Utf8(b64) {
-      return decodeURIComponent(escape(atob(b64.replace(/\n/g, ''))));
-    }
+    function toBase64Utf8(str) { return btoa(unescape(encodeURIComponent(str))); }
+    function fromBase64Utf8(b64) { return decodeURIComponent(escape(atob(b64.replace(/\n/g, '')))); }
 
     function describeGhError(status, message) {
       if (status === 401) return 'הטוקן שגוי או שפג תוקפו (שגיאה 401).';
@@ -2500,10 +2422,7 @@
       const url = `https://api.github.com/repos/${owner}/${repo}/contents/${path}`;
       try {
         const res = await fetch(url, {
-          headers: {
-            Authorization: `Bearer ${token}`,
-            Accept: 'application/vnd.github+json'
-          },
+          headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' },
           cache: 'no-store'
         });
         if (!res.ok) {
@@ -2520,9 +2439,10 @@
           syncMeta.hasLoadedOnce = true;
           syncMeta.dirty = false;
           saveMeta();
-          saveState({ markDirty: false });
+          const deducted = applyAutoStockDeduction();
+          if (!deducted) saveState({ markDirty: false });
           renderAll();
-          showToast('הנתונים נטענו מ-GitHub בהצלחה');
+          showToast(deducted ? 'הנתונים נטענו מ-GitHub ועודכנו לפי הימים שעברו' : 'הנתונים נטענו מ-GitHub בהצלחה');
         } else {
           showToast('קובץ הנתונים במאגר אינו בפורמט תקין');
         }
@@ -2577,20 +2497,14 @@
 
     document.getElementById('gh-save-btn').addEventListener('click', async () => {
       if (!hasInventoryData()) return showToast('המלאי ריק — השמירה חסומה כדי למנוע דריסה');
-      if (!syncMeta.hasLoadedOnce && !syncMeta.lastSyncedAt) {
-        return showToast('יש לבצע טעינה ראשונה מ-GitHub לפני שמירה');
-      }
+      if (!syncMeta.hasLoadedOnce && !syncMeta.lastSyncedAt) return showToast('יש לבצע טעינה ראשונה מ-GitHub לפני שמירה');
       if (!navigator.onLine) return showToast('אין חיבור לאינטרנט — נסי שוב כשיש רשת');
 
       const { owner, repo, path, token } = getGhConfig();
       if (!owner || !repo || !token) return showToast('יש למלא את כל פרטי GitHub');
 
       const url = `https://api.github.com/repos/${owner}/${repo}/contents/${path}`;
-      const headers = {
-        Authorization: `Bearer ${token}`,
-        Accept: 'application/vnd.github+json',
-        'Content-Type': 'application/json'
-      };
+      const headers = { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' };
 
       try {
         let remoteSha = null;
@@ -2622,6 +2536,7 @@
     });
 
     loadGhConfig();
+    applyAutoStockDeduction();
     renderAll();
   </script>
 </body>
