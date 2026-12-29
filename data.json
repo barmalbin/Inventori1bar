@@ -23,10 +23,10 @@
       "inStock": true,
       "qty": 1,
       "store": "ירקן",
-      "stockQty": "15",
+      "stockQty": "12.86",
       "usageQty": 30,
       "usageDays": 14,
-      "stockStartDate": 1798479861263
+      "stockStartDate": 1798495200000
     },
     {
       "id": "2",
@@ -57,7 +57,7 @@
       "id": "5",
       "name": "יוגורט",
       "category": "מוצרי חלב",
-      "inStock": true,
+      "inStock": false,
       "qty": 4,
       "store": "סופר"
     },
@@ -256,7 +256,10 @@
       "inStock": true,
       "qty": 1,
       "store": "סופר פארם",
-      "stockQty": "180"
+      "stockQty": "180",
+      "usageQty": 5,
+      "usageDays": 1,
+      "stockStartDate": 1798495200000
     },
     {
       "id": "i_1798232336378_l85l",
@@ -265,10 +268,10 @@
       "inStock": true,
       "qty": 1,
       "store": "סופר",
-      "stockQty": "40",
+      "stockQty": "39",
       "usageQty": 1,
       "usageDays": 1,
-      "stockStartDate": 1798480727611
+      "stockStartDate": 1798495200000
     },
     {
       "id": "i_1798232363605_jvuw",
@@ -277,10 +280,10 @@
       "inStock": true,
       "qty": 1,
       "store": "סופר פארם",
-      "stockQty": "16",
+      "stockQty": "15",
       "usageQty": 1,
       "usageDays": 1,
-      "stockStartDate": 1798480715729
+      "stockStartDate": 1798495200000
     },
     {
       "id": "1798266952447",
@@ -323,7 +326,7 @@
       "name": "מילקי",
       "category": "מוצרי חלב",
       "store": "סופר",
-      "inStock": true,
+      "inStock": false,
       "stockQty": "",
       "qty": 1
     },
@@ -584,7 +587,7 @@
       "name": "קינמון",
       "category": "תבלינים",
       "store": "סופר",
-      "inStock": true,
+      "inStock": false,
       "stockQty": "",
       "qty": 1
     },
@@ -701,7 +704,7 @@
       "name": "פריכיות",
       "category": "מגירת חטיפים",
       "store": "סופר",
-      "inStock": true,
+      "inStock": false,
       "stockQty": "",
       "qty": 1
     },
@@ -791,7 +794,7 @@
       "name": "פריפלצת אפרסק בננה מנגו",
       "category": "מגירת חטיפים",
       "store": "סופר",
-      "inStock": true,
+      "inStock": false,
       "stockQty": "",
       "qty": 1
     },
@@ -827,7 +830,7 @@
       "name": "שקיות אשפה",
       "category": "ניקיון",
       "store": "סופר",
-      "inStock": true,
+      "inStock": false,
       "stockQty": "",
       "qty": 1
     },
@@ -1300,7 +1303,7 @@
       "qty": 1,
       "usageQty": 1,
       "usageDays": 1,
-      "stockStartDate": 1798480278673
+      "stockStartDate": 1798495200000
     },
     {
       "id": "1798280717643",
@@ -1557,7 +1560,7 @@
     {
       "id": "1798393539152",
       "name": "קמח מצה",
-      "category": "אפיה",
+      "category": "מגירת מזווה",
       "store": "סופר",
       "inStock": true,
       "stockQty": "",
@@ -1604,7 +1607,7 @@
       "name": "משקה שיבולת שועל תנובה Alternative",
       "category": "מוצרי חלב",
       "store": "סופר",
-      "inStock": true,
+      "inStock": false,
       "stockQty": "",
       "qty": 1
     },
@@ -1767,11 +1770,11 @@
       "category": "ניקיון",
       "store": "סופר",
       "inStock": true,
-      "stockQty": "12",
+      "stockQty": "11",
       "qty": 1,
       "usageDays": 1,
       "usageQty": 1,
-      "stockStartDate": 1798480075256
+      "stockStartDate": 1798495200000
     },
     {
       "id": "1798480234601",
