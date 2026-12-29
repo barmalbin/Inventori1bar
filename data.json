@@ -1781,6 +1781,15 @@
       "inStock": true,
       "stockQty": "",
       "qty": 1
+    },
+    {
+      "id": "1798526764811",
+      "name": "מסטיק מנטה",
+      "category": "בשר",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
     }
   ],
   "tempShopping": [
