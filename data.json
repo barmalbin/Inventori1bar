@@ -23,10 +23,10 @@
       "inStock": true,
       "qty": 1,
       "store": "ירקן",
-      "stockQty": "12.86",
+      "stockQty": "10.72",
       "usageQty": 30,
       "usageDays": 14,
-      "stockStartDate": 1798495200000
+      "stockStartDate": 1798581600000
     },
     {
       "id": "2",
@@ -40,10 +40,13 @@
       "id": "3",
       "name": "חלב 3% תנובה 1 ליטר",
       "category": "מוצרי חלב",
-      "inStock": false,
+      "inStock": true,
       "qty": 2,
       "store": "סופר",
-      "stockQty": "3"
+      "stockQty": "6",
+      "usageQty": 1,
+      "usageDays": 3,
+      "stockStartDate": 1798581600000
     },
     {
       "id": "4",
@@ -57,19 +60,25 @@
       "id": "5",
       "name": "יוגורט ביו 3% תנובה 200 גרם",
       "category": "מוצרי חלב",
-      "inStock": false,
+      "inStock": true,
       "qty": 4,
       "store": "סופר",
-      "stockQty": ""
+      "stockQty": "2",
+      "usageQty": 1,
+      "usageDays": 3,
+      "stockStartDate": 1798581600000
     },
     {
       "id": "6",
       "name": "קוטג׳ 5% תנובה 250 גרם",
       "category": "מוצרי חלב",
-      "inStock": false,
+      "inStock": true,
       "qty": 2,
       "store": "סופר",
-      "stockQty": ""
+      "stockQty": "2",
+      "usageQty": 1,
+      "usageDays": 3,
+      "stockStartDate": 1798581600000
     },
     {
       "id": "7",
@@ -131,7 +140,7 @@
       "inStock": true,
       "qty": 1,
       "store": "סופר",
-      "stockQty": ""
+      "stockQty": "1"
     },
     {
       "id": "14",
@@ -258,10 +267,10 @@
       "inStock": true,
       "qty": 1,
       "store": "סופר פארם",
-      "stockQty": "180",
+      "stockQty": "175",
       "usageQty": 5,
       "usageDays": 1,
-      "stockStartDate": 1798495200000
+      "stockStartDate": 1798581600000
     },
     {
       "id": "i_1798232336378_l85l",
@@ -270,10 +279,10 @@
       "inStock": true,
       "qty": 1,
       "store": "סופר",
-      "stockQty": "39",
+      "stockQty": "38",
       "usageQty": 1,
       "usageDays": 1,
-      "stockStartDate": 1798495200000
+      "stockStartDate": 1798581600000
     },
     {
       "id": "i_1798232363605_jvuw",
@@ -282,10 +291,10 @@
       "inStock": true,
       "qty": 1,
       "store": "סופר פארם",
-      "stockQty": "15",
+      "stockQty": "14",
       "usageQty": 1,
       "usageDays": 1,
-      "stockStartDate": 1798495200000
+      "stockStartDate": 1798581600000
     },
     {
       "id": "1798266952447",
@@ -310,8 +319,8 @@
       "name": "גבינה בולגרית מסורתית 16% שופרסל 250 גרם",
       "category": "מוצרי חלב",
       "store": "סופר",
-      "inStock": false,
-      "stockQty": "",
+      "inStock": true,
+      "stockQty": "1",
       "qty": 1
     },
     {
@@ -328,8 +337,8 @@
       "name": "מיני מילקי שוקולד עם קצפת 90 מ״ל",
       "category": "מוצרי חלב",
       "store": "סופר",
-      "inStock": false,
-      "stockQty": "",
+      "inStock": true,
+      "stockQty": "2",
       "qty": 1
     },
     {
@@ -589,8 +598,8 @@
       "name": "קינמון טחון בשקית טעם וריח 50 גרם",
       "category": "תבלינים",
       "store": "סופר",
-      "inStock": false,
-      "stockQty": "",
+      "inStock": true,
+      "stockQty": "1",
       "qty": 1
     },
     {
@@ -706,8 +715,8 @@
       "name": "פריכיות הטעימות 3 דגנים אנרג׳י 135 גרם",
       "category": "מגירת חטיפים",
       "store": "סופר",
-      "inStock": false,
-      "stockQty": "",
+      "inStock": true,
+      "stockQty": "1",
       "qty": 1
     },
     {
@@ -779,7 +788,7 @@
       "category": "מגירת חטיפים",
       "store": "סופר",
       "inStock": true,
-      "stockQty": "",
+      "stockQty": "2",
       "qty": 1
     },
     {
@@ -796,8 +805,8 @@
       "name": "פריפלצת אפרסק בננה מנגו גרין 120 גרם",
       "category": "מגירת חטיפים",
       "store": "סופר",
-      "inStock": false,
-      "stockQty": "",
+      "inStock": true,
+      "stockQty": "6",
       "qty": 1
     },
     {
@@ -823,8 +832,8 @@
       "name": "נייר טואלט לח קידס לילי 4×40",
       "category": "פארם",
       "store": "סופר",
-      "inStock": false,
-      "stockQty": "",
+      "inStock": true,
+      "stockQty": "1",
       "qty": 1
     },
     {
@@ -832,18 +841,24 @@
       "name": "שקיות אשפה L ריחניות עם שרוך Lu 40 יחידות",
       "category": "ניקיון",
       "store": "סופר",
-      "inStock": false,
-      "stockQty": "",
-      "qty": 1
+      "inStock": true,
+      "stockQty": "40",
+      "qty": 1,
+      "usageQty": 1,
+      "usageDays": 1,
+      "stockStartDate": 1798581600000
     },
     {
       "id": "1798276646164",
       "name": "מגבות נייר XPO 6 גלילים",
       "category": "ניקיון",
       "store": "סופר",
-      "inStock": false,
-      "stockQty": "",
-      "qty": 1
+      "inStock": true,
+      "stockQty": "12",
+      "qty": 1,
+      "usageQty": 1,
+      "usageDays": 7,
+      "stockStartDate": 1798581600000
     },
     {
       "id": "1798276656182",
@@ -940,8 +955,8 @@
       "name": "זעתר בשקית טעם וריח 80 גרם",
       "category": "תבלינים",
       "store": "סופר",
-      "inStock": false,
-      "stockQty": "",
+      "inStock": true,
+      "stockQty": "1",
       "qty": 1
     },
     {
@@ -1048,8 +1063,8 @@
       "name": "סלים דליס מצופה שוקולד 6 יחידות",
       "category": "מגירת חטיפים",
       "store": "סופר",
-      "inStock": false,
-      "stockQty": "",
+      "inStock": true,
+      "stockQty": "1",
       "qty": 1
     },
     {
@@ -1066,8 +1081,8 @@
       "name": "סלים דליס לילדים שוקולד לבן עם סוכריות 6×20 גרם",
       "category": "מגירת חטיפים",
       "store": "סופר",
-      "inStock": false,
-      "stockQty": "",
+      "inStock": true,
+      "stockQty": "1",
       "qty": 1
     },
     {
@@ -1112,7 +1127,7 @@
       "category": "מגירת מזווה",
       "store": "סופר",
       "inStock": true,
-      "stockQty": "",
+      "stockQty": "1",
       "qty": 1
     },
     {
@@ -1121,7 +1136,7 @@
       "category": "מגירת מזווה",
       "store": "סופר",
       "inStock": true,
-      "stockQty": "",
+      "stockQty": "2",
       "qty": 1
     },
     {
@@ -1246,8 +1261,8 @@
       "name": "תה ארל גריי קלאסי ויסוצקי 25 שקיקים",
       "category": "שתיה חמה",
       "store": "סופר",
-      "inStock": false,
-      "stockQty": "",
+      "inStock": true,
+      "stockQty": "1",
       "qty": 1
     },
     {
@@ -1300,12 +1315,12 @@
       "name": "פיתות ביס שופרסל 10 יחידות",
       "category": "מקפיא",
       "store": "סופר",
-      "inStock": false,
-      "stockQty": "2",
+      "inStock": true,
+      "stockQty": "3",
       "qty": 1,
       "usageQty": 1,
       "usageDays": 1,
-      "stockStartDate": 1798495200000
+      "stockStartDate": 1798581600000
     },
     {
       "id": "1798280717643",
@@ -1339,8 +1354,8 @@
       "name": "דזיטול מחטא בגדים בכביסה 1 ליטר",
       "category": "כביסה",
       "store": "סופר",
-      "inStock": false,
-      "stockQty": "",
+      "inStock": true,
+      "stockQty": "1",
       "qty": 1
     },
     {
@@ -1384,8 +1399,8 @@
       "name": "פלפל צהוב ארוז קטיף",
       "category": "ירקות ופירות",
       "store": "סופר",
-      "inStock": false,
-      "stockQty": "",
+      "inStock": true,
+      "stockQty": "1",
       "qty": 1
     },
     {
@@ -1511,7 +1526,7 @@
       "category": "ירקות ופירות",
       "store": "סופר",
       "inStock": true,
-      "stockQty": "",
+      "stockQty": "1",
       "qty": 1
     },
     {
@@ -1582,8 +1597,8 @@
       "name": "סלמי מעושן איטלקי זוגלובק 300 גרם",
       "category": "בשר",
       "store": "סופר",
-      "inStock": false,
-      "stockQty": "",
+      "inStock": true,
+      "stockQty": "1",
       "qty": 1
     },
     {
@@ -1591,8 +1606,8 @@
       "name": "פסטרמה אקסטרה מעושנת דק־דק זוגלובק 120 גרם",
       "category": "בשר",
       "store": "סופר",
-      "inStock": false,
-      "stockQty": "",
+      "inStock": true,
+      "stockQty": "2",
       "qty": 1
     },
     {
@@ -1609,8 +1624,8 @@
       "name": "משקה שיבולת שועל תנובה Alternative 1 ליטר",
       "category": "מוצרי חלב",
       "store": "סופר",
-      "inStock": false,
-      "stockQty": "",
+      "inStock": true,
+      "stockQty": "1",
       "qty": 1
     },
     {
@@ -1772,11 +1787,11 @@
       "category": "ניקיון",
       "store": "סופר",
       "inStock": true,
-      "stockQty": "11",
+      "stockQty": "10",
       "qty": 1,
       "usageDays": 1,
       "usageQty": 1,
-      "stockStartDate": 1798495200000
+      "stockStartDate": 1798581600000
     },
     {
       "id": "1798480234601",
@@ -1802,7 +1817,43 @@
       "category": "מגירת מזווה",
       "store": "סופר",
       "inStock": true,
-      "stockQty": "",
+      "stockQty": "1",
+      "qty": 1
+    },
+    {
+      "id": "1798627771676",
+      "name": "ערגליות שוקו 300 גרם",
+      "category": "מגירת חטיפים",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "2",
+      "qty": 1
+    },
+    {
+      "id": "1798627788173",
+      "name": "קליק עוגי 65 גרם",
+      "category": "מגירת חטיפים",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "1",
+      "qty": 1
+    },
+    {
+      "id": "1798627797845",
+      "name": "קליק קורנפלקס 65 גרם",
+      "category": "מגירת חטיפים",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "2",
+      "qty": 1
+    },
+    {
+      "id": "1798627895452",
+      "name": "ג׳ל ניקוי אסלה אקונומיקה אסטוניש 750 מ״ל",
+      "category": "ניקיון",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "1",
       "qty": 1
     }
   ],
