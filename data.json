@@ -418,7 +418,7 @@
       "name": "אוכמניות",
       "category": "ירקות ופירות",
       "store": "ירקן",
-      "inStock": true,
+      "inStock": false,
       "stockQty": "",
       "qty": 1
     },
