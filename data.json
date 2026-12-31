@@ -43,10 +43,10 @@
       "inStock": true,
       "qty": 2,
       "store": "סופר",
-      "stockQty": "6",
+      "stockQty": "5.67",
       "usageQty": 1,
       "usageDays": 3,
-      "stockStartDate": 1798581600000
+      "stockStartDate": 1798668000000
     },
     {
       "id": "4",
@@ -63,10 +63,10 @@
       "inStock": true,
       "qty": 4,
       "store": "סופר",
-      "stockQty": "2",
+      "stockQty": "1.67",
       "usageQty": 1,
       "usageDays": 3,
-      "stockStartDate": 1798581600000
+      "stockStartDate": 1798668000000
     },
     {
       "id": "6",
@@ -75,10 +75,10 @@
       "inStock": true,
       "qty": 2,
       "store": "סופר",
-      "stockQty": "2",
+      "stockQty": "1.67",
       "usageQty": 1,
       "usageDays": 3,
-      "stockStartDate": 1798581600000
+      "stockStartDate": 1798668000000
     },
     {
       "id": "7",
@@ -267,10 +267,10 @@
       "inStock": true,
       "qty": 1,
       "store": "סופר פארם",
-      "stockQty": "175",
+      "stockQty": "170",
       "usageQty": 5,
       "usageDays": 1,
-      "stockStartDate": 1798581600000
+      "stockStartDate": 1798668000000
     },
     {
       "id": "i_1798232336378_l85l",
@@ -279,10 +279,10 @@
       "inStock": true,
       "qty": 1,
       "store": "סופר",
-      "stockQty": "38",
+      "stockQty": "37",
       "usageQty": 1,
       "usageDays": 1,
-      "stockStartDate": 1798581600000
+      "stockStartDate": 1798668000000
     },
     {
       "id": "i_1798232363605_jvuw",
@@ -291,10 +291,10 @@
       "inStock": true,
       "qty": 1,
       "store": "סופר פארם",
-      "stockQty": "14",
+      "stockQty": "13",
       "usageQty": 1,
       "usageDays": 1,
-      "stockStartDate": 1798581600000
+      "stockStartDate": 1798668000000
     },
     {
       "id": "1798266952447",
@@ -842,11 +842,11 @@
       "category": "ניקיון",
       "store": "סופר",
       "inStock": true,
-      "stockQty": "40",
+      "stockQty": "39",
       "qty": 1,
       "usageQty": 1,
       "usageDays": 1,
-      "stockStartDate": 1798581600000
+      "stockStartDate": 1798668000000
     },
     {
       "id": "1798276646164",
@@ -854,11 +854,11 @@
       "category": "ניקיון",
       "store": "סופר",
       "inStock": true,
-      "stockQty": "12",
+      "stockQty": "11.86",
       "qty": 1,
       "usageQty": 1,
       "usageDays": 7,
-      "stockStartDate": 1798581600000
+      "stockStartDate": 1798668000000
     },
     {
       "id": "1798276656182",
@@ -1316,11 +1316,11 @@
       "category": "מקפיא",
       "store": "סופר",
       "inStock": true,
-      "stockQty": "10",
+      "stockQty": "9",
       "qty": 1,
       "usageQty": 1,
       "usageDays": 1,
-      "stockStartDate": 1798581600000
+      "stockStartDate": 1798668000000
     },
     {
       "id": "1798280717643",
@@ -1787,11 +1787,11 @@
       "category": "ניקיון",
       "store": "סופר",
       "inStock": true,
-      "stockQty": "10",
+      "stockQty": "9",
       "qty": 1,
       "usageDays": 1,
       "usageQty": 1,
-      "stockStartDate": 1798581600000
+      "stockStartDate": 1798668000000
     },
     {
       "id": "1798480234601",
@@ -1863,7 +1863,7 @@
       "name": "עפרונות מחקים",
       "store": "מקס סטוק",
       "note": "",
-      "bought": false,
+      "bought": true,
       "createdAt": 1798367781767
     },
     {
