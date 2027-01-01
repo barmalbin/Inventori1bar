@@ -23,9 +23,9 @@
       "inStock": true,
       "qty": 1,
       "store": "ירקן",
-      "stockQty": "40.72",
-      "usageQty": 30,
-      "usageDays": 14,
+      "stockQty": "32",
+      "usageQty": 2,
+      "usageDays": 1,
       "stockStartDate": 1798754400000
     },
     {
