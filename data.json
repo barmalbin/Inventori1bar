@@ -43,10 +43,10 @@
       "inStock": true,
       "qty": 2,
       "store": "סופר",
-      "stockQty": "5.67",
+      "stockQty": "5.34",
       "usageQty": 1,
       "usageDays": 3,
-      "stockStartDate": 1798668000000
+      "stockStartDate": 1798754400000
     },
     {
       "id": "4",
@@ -63,10 +63,10 @@
       "inStock": true,
       "qty": 4,
       "store": "סופר",
-      "stockQty": "1.67",
+      "stockQty": "1.34",
       "usageQty": 1,
       "usageDays": 3,
-      "stockStartDate": 1798668000000
+      "stockStartDate": 1798754400000
     },
     {
       "id": "6",
@@ -75,10 +75,10 @@
       "inStock": true,
       "qty": 2,
       "store": "סופר",
-      "stockQty": "1.67",
+      "stockQty": "1.34",
       "usageQty": 1,
       "usageDays": 3,
-      "stockStartDate": 1798668000000
+      "stockStartDate": 1798754400000
     },
     {
       "id": "7",
@@ -267,10 +267,10 @@
       "inStock": true,
       "qty": 1,
       "store": "סופר פארם",
-      "stockQty": "170",
+      "stockQty": "165",
       "usageQty": 5,
       "usageDays": 1,
-      "stockStartDate": 1798668000000
+      "stockStartDate": 1798754400000
     },
     {
       "id": "i_1798232336378_l85l",
@@ -279,10 +279,10 @@
       "inStock": true,
       "qty": 1,
       "store": "סופר",
-      "stockQty": "37",
+      "stockQty": "36",
       "usageQty": 1,
       "usageDays": 1,
-      "stockStartDate": 1798668000000
+      "stockStartDate": 1798754400000
     },
     {
       "id": "i_1798232363605_jvuw",
@@ -291,10 +291,10 @@
       "inStock": true,
       "qty": 1,
       "store": "סופר פארם",
-      "stockQty": "13",
+      "stockQty": "12",
       "usageQty": 1,
       "usageDays": 1,
-      "stockStartDate": 1798668000000
+      "stockStartDate": 1798754400000
     },
     {
       "id": "1798266952447",
@@ -842,11 +842,11 @@
       "category": "ניקיון",
       "store": "סופר",
       "inStock": true,
-      "stockQty": "39",
+      "stockQty": "38",
       "qty": 1,
       "usageQty": 1,
       "usageDays": 1,
-      "stockStartDate": 1798668000000
+      "stockStartDate": 1798754400000
     },
     {
       "id": "1798276646164",
@@ -854,11 +854,11 @@
       "category": "ניקיון",
       "store": "סופר",
       "inStock": true,
-      "stockQty": "11.86",
+      "stockQty": "11.72",
       "qty": 1,
       "usageQty": 1,
       "usageDays": 7,
-      "stockStartDate": 1798668000000
+      "stockStartDate": 1798754400000
     },
     {
       "id": "1798276656182",
@@ -1316,11 +1316,11 @@
       "category": "מקפיא",
       "store": "סופר",
       "inStock": true,
-      "stockQty": "9",
+      "stockQty": "8",
       "qty": 1,
       "usageQty": 1,
       "usageDays": 1,
-      "stockStartDate": 1798668000000
+      "stockStartDate": 1798754400000
     },
     {
       "id": "1798280717643",
@@ -1787,11 +1787,11 @@
       "category": "ניקיון",
       "store": "סופר",
       "inStock": true,
-      "stockQty": "9",
+      "stockQty": "168",
       "qty": 1,
       "usageDays": 1,
       "usageQty": 1,
-      "stockStartDate": 1798668000000
+      "stockStartDate": 1798754400000
     },
     {
       "id": "1798480234601",
