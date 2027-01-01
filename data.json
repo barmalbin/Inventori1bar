@@ -20,13 +20,13 @@
       "id": "1",
       "name": "ביצים",
       "category": "מוצרי חלב",
-      "inStock": false,
+      "inStock": true,
       "qty": 1,
       "store": "ירקן",
-      "stockQty": "10.72",
+      "stockQty": "40.72",
       "usageQty": 30,
       "usageDays": 14,
-      "stockStartDate": 1798581600000
+      "stockStartDate": 1798754400000
     },
     {
       "id": "2",
@@ -84,18 +84,19 @@
       "id": "7",
       "name": "בננות",
       "category": "ירקות ופירות",
-      "inStock": false,
+      "inStock": true,
       "qty": 4,
       "store": "ירקן",
-      "stockQty": ""
+      "stockQty": "4"
     },
     {
       "id": "8",
       "name": "בצל",
       "category": "ירקות ופירות",
-      "inStock": false,
+      "inStock": true,
       "qty": 8,
-      "store": "ירקן"
+      "store": "ירקן",
+      "stockQty": "8"
     },
     {
       "id": "9",
@@ -110,20 +111,22 @@
       "id": "10",
       "name": "מלפפונים",
       "category": "ירקות ופירות",
-      "inStock": false,
+      "inStock": true,
       "qty": 12,
       "store": "ירקן",
-      "stockQty": "10",
+      "stockQty": "22",
       "usageQty": 2,
-      "usageDays": 1
+      "usageDays": 1,
+      "stockStartDate": 1798754400000
     },
     {
       "id": "11",
       "name": "עגבניות",
       "category": "ירקות ופירות",
-      "inStock": false,
+      "inStock": true,
       "qty": 5,
-      "store": "ירקן"
+      "store": "ירקן",
+      "stockQty": "5"
     },
     {
       "id": "12",
@@ -1234,8 +1237,8 @@
       "name": "עגבניות שרי",
       "category": "ירקות ופירות",
       "store": "ירקן",
-      "inStock": false,
-      "stockQty": "",
+      "inStock": true,
+      "stockQty": "1",
       "qty": 1
     },
     {
@@ -1534,8 +1537,8 @@
       "name": "תותים",
       "category": "ירקות ופירות",
       "store": "ירקן",
-      "inStock": false,
-      "stockQty": "",
+      "inStock": true,
+      "stockQty": "1",
       "qty": 1
     },
     {
