@@ -1858,6 +1858,24 @@
       "inStock": true,
       "stockQty": "1",
       "qty": 1
+    },
+    {
+      "id": "1798866227157",
+      "name": "קורנפלקס כריות",
+      "category": "מגירת מזווה",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
+    },
+    {
+      "id": "1798866241630",
+      "name": "קורנפלקס קוקו שוקו",
+      "category": "מגירת מזווה",
+      "store": "סופר",
+      "inStock": true,
+      "stockQty": "",
+      "qty": 1
     }
   ],
   "tempShopping": [
